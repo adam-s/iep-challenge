@@ -1,0 +1,23 @@
+{
+  "tenantId": "3826ca36-9a19-45db-8cba-11044e606e15",
+  "personas": {
+    "diana": "9263c335-8a04-4de6-acda-297b47b8c82c",
+    "sarah": "788e6960-2f46-4400-9582-02ca0afb95d3",
+    "yvette": "fd79001d-4645-4420-8ccf-3b464771de77",
+    "adminAlice": "dc1a63e6-15a4-41f6-ad5b-29cb565d3e32",
+    "evalElaine": "42168a7a-0a0b-47fa-8e84-94d0e5c0e727",
+    "parentJordan": "6ceb9a78-fd2f-4f05-9595-e8f9a2d49b18"
+  },
+  "students": {
+    "riley": "4dfedfd5-3b86-4d3d-8e78-a68d567ce076",
+    "jordan": "e2ec8f7c-6b57-47ff-875c-76e04651c657",
+    "maya": "5ef150d7-9968-48bf-8f22-c212cb6dd898",
+    "tomas": "05c3c6b9-ed12-4f8a-b0d5-798c7f60a8fe",
+    "aisha": "e7cd68e6-635f-4f7c-9f31-30b241259569"
+  },
+  "threads": {
+    "tMayaOt": "5cbceede-1e6f-48aa-a9fb-dd832f851d35",
+    "tJordanArd": "69ac238f-1a88-4264-9191-97ff34a0a8ad",
+    "tTomasBhp": "bf73d617-0d93-48e3-a22f-b0591b177a33"
+  }
+}

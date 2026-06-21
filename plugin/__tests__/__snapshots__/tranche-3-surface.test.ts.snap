@@ -1,0 +1,48 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tranche-3 surface > matches the committed tranche-3 surface snapshot 1`] = `
+{
+  "navItems": [
+    "Config|/admin/audiences",
+    "Config|/admin/gates",
+    "Config|/admin/personas",
+    "Config|/admin/routing",
+    "Config|/admin/templates",
+    "Meetings|/admin/citations",
+    "Meetings|/admin/district",
+    "Meetings|/admin/factors",
+    "Meetings|/admin/meeting-gates",
+    "Meetings|/admin/pwn-fields",
+    "Meetings|/admin/roles",
+    "Meetings|/admin/terminology",
+    "Meetings|/admin/timelines",
+    "System|/admin/directory",
+  ],
+  "plugins": [
+    "audiences",
+    "consumer",
+    "directory",
+    "example",
+    "meetings-config",
+    "personas",
+    "routing",
+    "templates",
+  ],
+  "sections": [
+    "audiences",
+    "citations",
+    "directory",
+    "district",
+    "factors",
+    "gates",
+    "meeting-gates",
+    "personas",
+    "pwn-fields",
+    "roles",
+    "routing",
+    "templates",
+    "terminology",
+    "timelines",
+  ],
+}
+`;

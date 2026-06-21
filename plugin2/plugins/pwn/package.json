@@ -1,0 +1,35 @@
+{
+  "name": "@plugin/plugin-pwn",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PWN — Prior Written Notice. First Tier-2 document-type plugin. Contributes the 'pwn' DocumentTypeDefinition to the @plugin/document type registry.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.0",
+    "xstate": "^5.18.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

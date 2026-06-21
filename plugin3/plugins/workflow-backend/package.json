@@ -1,0 +1,32 @@
+{
+  "name": "@keystone/plugin-workflow-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The workflow primitive's backend — substrate-level CRUD on the workflows table, exposed as a plugin-scoped serviceRef (workflowServiceRef) that downstream FLOW/DOC plugins (pwn, consent, iep-meeting…) inject. No tRPC router or UI yet; this is the low-/no-UI half (folded first per the atomic-first lift). The serviceRef + WorkflowService interface are backend-to-backend coupling, so they live here, not in -common.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-workflow-common": "workspace:*",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@keystone/dev-tools": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0"
+  }
+}

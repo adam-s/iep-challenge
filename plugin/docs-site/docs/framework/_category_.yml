@@ -1,0 +1,11 @@
+position: 4
+label: Framework
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /framework/generated-index
+  title: Framework
+  description: Plugin, module, extension, service, and access-control architecture.
+customProps:
+  description: Plugin, module, extension, service, and access-control architecture.

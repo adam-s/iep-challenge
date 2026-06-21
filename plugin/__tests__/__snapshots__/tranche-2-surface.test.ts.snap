@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tranche-2 surface > matches the committed tranche-2 surface snapshot 1`] = `
+{
+  "apiRefs": [
+    "core.accessControl",
+    "plugin.audiences",
+    "plugin.directory",
+    "plugin.example.gates",
+    "plugin.personas",
+    "plugin.routing",
+    "plugin.templates",
+  ],
+  "extensionPoints": [
+    "plugin.audiences.resolvers",
+    "plugin.example.gateRenderers",
+    "plugin.templates.formatters",
+  ],
+  "plugins": [
+    "audiences",
+    "audiences-module-rights-graph",
+    "consumer",
+    "directory",
+    "example",
+    "personas",
+    "routing",
+    "templates",
+    "templates-module-markdown",
+  ],
+  "realtimeTopics": [
+    "audiences.broadcastSent",
+    "example.gateChanged",
+  ],
+  "serverActions": [
+    "audiences.sendBroadcast",
+    "directory.addPerson",
+    "example.recordAck",
+  ],
+  "tables": [
+    "audiences_broadcasts",
+    "directory_added_persons",
+    "example_meetings",
+  ],
+}
+`;

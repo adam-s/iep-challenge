@@ -1,0 +1,32 @@
+{
+  "name": "@keystone/plugin-directory-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The directory's edge substrate — the directory_edges table + DirectoryService (the production edge SOURCE the access-control edge() predicate evaluates against). Exposed as a plugin-scoped serviceRef downstream plugins inject to load a principal's ACTIVE relationship edges, which they pass to accessControl.canPerform. Edges are temporal: a revoked/expired edge is excluded so it can't grant (FERPA). Edge-only for now; Party/personaKinds richness + directory pages are UI-last.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@keystone/dev-tools": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0"
+  }
+}

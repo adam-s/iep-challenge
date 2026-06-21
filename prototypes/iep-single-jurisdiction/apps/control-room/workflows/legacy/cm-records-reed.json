@@ -1,0 +1,94 @@
+{
+  "id": "cm-records-reed-v1",
+  "title": "Case manager records REED — admin, teacher, guardian see the eval in flight",
+  "cast": ["admin", "case_manager", "teacher", "guardian"],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-evaluations",
+      "kind": "navigate",
+      "actor": "admin",
+      "path": "/evaluations"
+    },
+    {
+      "id": "00c-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00d-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-cm-to-new-eval",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/evaluations/new"
+    },
+    {
+      "id": "02-cm-creates-evaluation",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.create" },
+      "values": {
+        "studentId": "label:Ada Lovelace",
+        "evaluationType": "initial_fie",
+        "consentReceivedAt": "2026-05-15"
+      }
+    },
+    {
+      "id": "03-baseline-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        { "actor": "admin",        "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "case_manager", "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "teacher",      "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "guardian",     "kind": "queue.contains", "queueKind": "evaluation-consent_pending" }
+      ]
+    },
+    {
+      "id": "04-cm-opens-reed",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.start-reed" }
+    },
+    {
+      "id": "05-cm-records-reed",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.record-reed" },
+      "values": {
+        "reed_area_cognitive_decision": "no_additional_data_needed",
+        "reed_area_academic_decision": "additional_assessment_needed",
+        "parentInformedAt": "2026-05-15"
+      }
+    },
+    {
+      "id": "05b-cm-back-to-queue",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/evaluations"
+    },
+    {
+      "id": "06-after-reed-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        { "actor": "admin",        "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "case_manager", "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "teacher",      "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "guardian",     "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "admin",        "kind": "badge.contains", "badgeKind": "reed-captured" },
+        { "actor": "case_manager", "kind": "badge.contains", "badgeKind": "reed-captured" },
+        { "actor": "teacher",      "kind": "badge.contains", "badgeKind": "reed-captured" },
+        { "actor": "guardian",     "kind": "badge.contains", "badgeKind": "reed-captured" }
+      ]
+    }
+  ]
+}

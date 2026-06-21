@@ -1,0 +1,342 @@
+# Federal floor — the strictest baseline. district.yml overlays on top.
+# severity is .floor() — district cannot loosen.
+gates:
+  - id: OBL-007
+    severity: block
+  - id: OBL-008
+    severity: block
+# Audiences. predicate.scope is .floor() inside the keyed-list item;
+# district cannot loosen broadcast scope below "all".
+audiences:
+  - id: everyone
+    label: Everyone
+    active: true
+    predicate:
+      kind: all_students
+      scope: all
+# Dev directory — the people the persona switcher can impersonate.
+# Owned by @plugin/plugin-directory. One seeded persona per kind
+# (9 kinds after iter 1). Replaced by the synced messages
+# people-table in Tranche 4 (same shape, different source).
+#
+# Naming convention: id prefix matches kind ("cm" case_manager, "set"
+# sped teacher, "get" gen-ed teacher, "rsp" related service provider,
+# "fam" family, "stu" student, "adm" admin, "eva" evaluator, "aud"
+# auditor). DisplayName is plain English; the persona switcher renders
+# the kind separately so we don't repeat it in parens.
+directory:
+  # Iter 25: expanded directory to district-realistic scale so the
+  # compliance dashboard + caseload distribution + persona-scoped
+  # rosters all show meaningful counts. 4 case managers, 4 sped
+  # teachers, 4 gen-ed teachers, 3 related-service providers,
+  # 10 family personas, 1 student persona, 2 administrators,
+  # 1 evaluator, 1 auditor — 30 total. Names span cultural
+  # backgrounds so the demo doesn't read as monocultural. Each
+  # persona's caseload/family/classroom is wired in the
+  # /api/meetings/seed generator.
+  - id: cm1
+    kind: case_manager
+    displayName: "Casey Liu"
+  - id: cm2
+    kind: case_manager
+    displayName: "Maya Patel"
+  - id: cm3
+    kind: case_manager
+    displayName: "Jordan Wright"
+  - id: cm4
+    kind: case_manager
+    displayName: "Elena Sandoval"
+  - id: set1
+    kind: special_ed_teacher
+    displayName: "Sam Davies"
+  - id: set2
+    kind: special_ed_teacher
+    displayName: "Marcus Chen"
+  - id: set3
+    kind: special_ed_teacher
+    displayName: "Diana Okonkwo"
+  - id: set4
+    kind: special_ed_teacher
+    displayName: "Kenji Tanaka"
+  - id: get1
+    kind: gen_ed_teacher
+    displayName: "Tia Brooks"
+  - id: get2
+    kind: gen_ed_teacher
+    displayName: "Sara Martinez"
+  - id: get3
+    kind: gen_ed_teacher
+    displayName: "Tyler Johnson"
+  - id: get4
+    kind: gen_ed_teacher
+    displayName: "Aisha Williams"
+  - id: rsp1
+    kind: related_service_provider
+    displayName: "Robin Park (SLP)"
+  - id: rsp2
+    kind: related_service_provider
+    displayName: "Dr. Priya Sharma (OT)"
+  - id: rsp3
+    kind: related_service_provider
+    displayName: "Alex Rivera (PT)"
+  - id: fam1
+    kind: family
+    displayName: "Pat Rivera"
+  - id: fam2
+    kind: family
+    displayName: "Linh Nguyen"
+  - id: fam3
+    kind: family
+    displayName: "Marcus Bennett"
+  - id: fam4
+    kind: family
+    displayName: "Yasmin Hassan"
+  - id: fam5
+    kind: family
+    displayName: "Chen Wei"
+  - id: fam6
+    kind: family
+    displayName: "Rosa Delgado"
+  - id: fam7
+    kind: family
+    displayName: "David Goldstein"
+  - id: fam8
+    kind: family
+    displayName: "Amara Okafor"
+  - id: fam9
+    kind: family
+    displayName: "Hiroshi Yamamoto"
+  - id: fam10
+    kind: family
+    displayName: "Sofia Castellanos"
+  - id: stu1
+    kind: student
+    displayName: "Annie Kowalski"
+  - id: adm1
+    kind: administrator
+    displayName: "Avery Singh"
+  - id: adm2
+    kind: administrator
+    displayName: "Dr. Renee Coleman"
+  - id: eva1
+    kind: evaluator
+    displayName: "Dr. Morgan Chen"
+  - id: aud1
+    kind: auditor
+    displayName: "Jordan Patel"
+# Templates — per-audience body strings rendered through
+# Mustache-style {{path}} interpolation. Lifted in shape from
+# apps/messages/config/templates.yml.
+templates:
+  - id: pwn_sent
+    bodies:
+      - audienceId: ""
+        body: "Prior Written Notice sent for {{student.firstName}}."
+      - audienceId: family_plus_team
+        body: "{{actor.firstName}} sent a Prior Written Notice for {{student.firstName}}."
+  - id: pwn_acknowledged
+    bodies:
+      - audienceId: ""
+        body: "PWN acknowledged for {{student.firstName}}."
+  - id: meeting_notice
+    bodies:
+      - audienceId: ""
+        body: "An ARD meeting notice was sent. Current state: {{state}}."
+  - id: meeting_convened
+    bodies:
+      - audienceId: ""
+        body: "An ARD meeting was convened. State: {{state}}."
+# Routing — event_type → (audience, template) bindings. Lifted in
+# shape from apps/messages/config/routing.yml. Tranche 5.10 added
+# the meeting.* bindings so plugin-meetings's domain events fan out
+# through plugin-routing → plugin-messages.
+routing:
+  - eventType: meetings.pwn.sent
+    targets:
+      - audienceId: everyone
+        templateId: pwn_sent
+  - eventType: meetings.pwn.acknowledged
+    targets:
+      - audienceId: everyone
+        templateId: pwn_acknowledged
+  - eventType: meeting.notice_sent
+    targets:
+      - audienceId: everyone
+        templateId: meeting_notice
+  - eventType: meeting.convened
+    targets:
+      - audienceId: everyone
+        templateId: meeting_convened
+# Personas — per-kind display labels + author affordances. Lifted
+# from apps/messages/config/personas.yml. Iter 1 (IEP product loop)
+# expanded from 6 to 9 kinds; affordances reflect per-persona UX
+# commitments from the strategic analysis.
+personas:
+  - id: case_manager
+    label: "Case manager"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: special_ed_teacher
+    label: "Special education teacher"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: gen_ed_teacher
+    label: "General education teacher"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: related_service_provider
+    label: "Related service provider"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: family
+    label: "Family / guardian"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: student
+    label: "Student"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: administrator
+    label: "Administrator"
+    canAuthorThreads: true
+    canAuthorBroadcasts: true
+  - id: evaluator
+    label: "Evaluator"
+    canAuthorThreads: true
+    canAuthorBroadcasts: false
+  - id: auditor
+    label: "Auditor"
+    canAuthorThreads: false
+    canAuthorBroadcasts: false
+# Meetings config — federal floor. Lifted in spirit from
+# apps/meetings/config/profiles/federal.yml; full field set lands at
+# Tranche 5 cutover. Floor-marked fields (severity, required, days)
+# can't be loosened by district overlay.
+district:
+  name: "Lincoln Elementary"
+  jurisdiction: federal
+  schoolYearLabel: "2025–26"
+terminology:
+  meetingTeamName: "IEP team"
+  meetingTerm: "IEP team meeting"
+  finalizedTerm: "Finalized"
+  caseManagerTerm: "Case manager"
+  leaRepTerm: "LEA representative"
+  parentTerm: "Parent / guardian"
+  studentTerm: "Student"
+  noticeTerm: "Notice of meeting"
+  pwnTerm: "Prior Written Notice"
+  safeguardsTerm: "Procedural Safeguards Notice"
+roles:
+  # Iter 73 — `eligibleKinds` declares which directory persona-kinds
+  # the role accepts on an IEP team. §300.321(d) lets one agency
+  # member fill two slots when qualifications match, so the lists
+  # have overlap by design (a special_ed_teacher may serve as
+  # evaluator, etc.). See D-0050.
+  - id: lea_representative
+    label: "LEA representative"
+    required: true
+    citation: "34 CFR §300.321(a)(4)"
+    eligibleKinds:
+      - administrator
+      - case_manager
+  - id: case_manager
+    label: "Case manager"
+    required: true
+    citation: "34 CFR §300.321(a)(3)"
+    eligibleKinds:
+      - case_manager
+      - special_ed_teacher
+  - id: parent
+    label: "Parent / guardian"
+    required: true
+    citation: "34 CFR §300.321(a)(1)"
+    eligibleKinds:
+      - family
+  # Iter 71 — §300.321(a)(2)/(a)(3) gap closure. Both teacher roles
+  # were absent from the federal floor even though the meetings plugin
+  # already enumerates them in REQUIRED_ROLES. Adding them here makes
+  # the floor match federal team-composition law: at least one gen-ed
+  # teacher (when child is/may be in gen-ed) and at least one sped
+  # teacher MUST sit on every IEP team. State/district configs may
+  # widen this list (more required roles) but cannot remove either.
+  - id: gen_ed_teacher
+    label: "General-education teacher"
+    required: true
+    citation: "34 CFR §300.321(a)(2)"
+    eligibleKinds:
+      - gen_ed_teacher
+  - id: special_ed_teacher
+    label: "Special-education teacher"
+    required: true
+    citation: "34 CFR §300.321(a)(3)"
+    eligibleKinds:
+      - special_ed_teacher
+  # Iter 73 — additional non-required roles the participant picker
+  # needs to know about. These are NOT required by §300.321 but
+  # CAN appear on a team — e.g. an evaluator presents results,
+  # an RSP advises on related services. Listed here so the picker
+  # filters correctly when the admin assigns the corresponding
+  # link type.
+  - id: evaluator
+    label: "Evaluator"
+    required: false
+    citation: "34 CFR §300.321(a)(5)"
+    eligibleKinds:
+      - evaluator
+      - special_ed_teacher
+  - id: related_service_provider
+    label: "Related service provider"
+    required: false
+    citation: "34 CFR §300.321(a)(6)"
+    eligibleKinds:
+      - related_service_provider
+  - id: child
+    label: "The student"
+    required: false
+    citation: "34 CFR §300.321(a)(7) / §300.321(b) — required at age 16+"
+    eligibleKinds:
+      - student
+factors:
+  - id: behavior
+    label: "Behavior impeding learning"
+    citation: "34 CFR §300.324(a)(2)(i)"
+  - id: limited_english
+    label: "Limited English proficiency"
+    citation: "34 CFR §300.324(a)(2)(ii)"
+  - id: blind_or_visual
+    label: "Blind or visually impaired"
+    citation: "34 CFR §300.324(a)(2)(iii)"
+meeting-gates:
+  - id: OBL-019
+    severity: block
+    citation: "34 CFR §300.321 — IEP team composition"
+  - id: OBL-058
+    severity: block
+    citation: "34 CFR §300.322 — Parent participation"
+pwn-fields:
+  - id: action_description
+    label: "Description of the action"
+    required: true
+  - id: explanation
+    label: "Explanation of why the action was proposed or refused"
+    required: true
+  - id: other_options
+    label: "Other options considered and why they were rejected"
+    required: true
+timelines:
+  - id: initial_evaluation_days
+    days: 60
+    clock: calendar
+    citation: "34 CFR §300.301(c)(1)(i)"
+  - id: triennial_reevaluation_days
+    days: 1095
+    clock: calendar
+    citation: "34 CFR §300.303(b)(2)"
+citations:
+  - id: idea_part_b
+    statute: "IDEA Part B (20 USC §§1411–1419)"
+    url: "https://www.law.cornell.edu/uscode/text/20/chapter-33/subchapter-II"
+  - id: cfr_300
+    statute: "34 CFR Part 300"
+    url: "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-III/part-300"

@@ -1,0 +1,36 @@
+{
+  "name": "@plugin/plugin-templates",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Template renderer plugin — declares the `templates` config section + templatesApiRef (render/preview/listIds) + templateFormattersExtensionPoint. Mustache-style {{path}} interpolation; per-audience body strings. Lifts from apps/messages/config/templates.yml.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    },
+    "./extensionPoints": {
+      "types": "./src/extensionPoints.ts",
+      "default": "./src/extensionPoints.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+position: 2
+label: Frontend system
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /framework/frontend-system/generated-index
+  title: Frontend system
+  description: UI extension registration and app composition.
+customProps:
+  description: UI extension registration and app composition.

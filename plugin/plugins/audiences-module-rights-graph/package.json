@@ -1,0 +1,30 @@
+{
+  "name": "@plugin/audiences-module-rights-graph",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Module that contributes AudienceResolver impls to plugin-audiences. Uses @plugin/domain-rights primitives (activeEdges, requireEdge, visibleObjectIds) to evaluate audience predicates against a graph-edges set.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/plugin-audiences": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/plugin-audiences": "workspace:*",
+    "@plugin/runtime": "workspace:*"
+  }
+}

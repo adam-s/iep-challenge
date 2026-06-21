@@ -1,0 +1,7 @@
+procs:
+  backend:
+    # `dev` = tsx watch — auto-reloads on backend code changes (was `start`, which
+    # required a manual restart for every backend edit).
+    shell: pnpm -C apps/backend dev
+  app:
+    shell: pnpm -C apps/app dev

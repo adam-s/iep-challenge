@@ -1,0 +1,70 @@
+/*
+ * ModifiedLessonBody — the renderer that makes Sam's daily moment work.
+ * Each modification cites the IEP field that drove it. Visual rhythm:
+ *   - 16 between top-level sections
+ *   - 8 inside a section (header → list)
+ *   - 12 between modification list items
+ *   - 4 between sub-lines inside one item
+ *   - 18 list-padding (room for the marker)
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modItem {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ui-ink-soft);
+}
+
+.modArea {
+  font-weight: 600;
+  color: var(--ui-ink);
+}
+
+.modLine {
+  margin-top: 4px;
+}
+
+.modLine--tight {
+  margin-top: 2px;
+}
+
+.reminderSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reminderList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reminderItem {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ui-ink-soft);
+}

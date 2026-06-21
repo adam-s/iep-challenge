@@ -1,0 +1,30 @@
+{
+  "name": "@plugin/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin-first framework — runtime services. createHost lifecycle, resolver, mutator, source implementations. Consumes @plugin/core.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "better-sqlite3": "^11.5.0",
+    "drizzle-orm": "^0.36.4",
+    "js-yaml": "^4.1.0",
+    "xstate": "^5.31.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/js-yaml": "^4.0.9"
+  }
+}

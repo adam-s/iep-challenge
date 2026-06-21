@@ -1,0 +1,55 @@
+/*
+ * RecipientPicker — only the parts that differ from the shared
+ * MultiSelectPicker shell: the option-row layout (avatar + text, horizontal)
+ * and the person chip (pill radius, avatar). The combobox shell + popover live
+ * in MultiSelectPicker.module.css.
+ */
+
+.optionLayout {
+  align-items: center;
+  gap: 10px;
+}
+
+.optionBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  background: var(--ui-canvas-soft);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 999px;
+}
+
+.chipLabel {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-ink);
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.chipRemove:hover {
+  color: var(--ui-ink);
+  background: var(--ui-canvas-soft-2);
+}

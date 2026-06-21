@@ -1,0 +1,92 @@
+{
+  "id": "guardian-acknowledges-notice-v1",
+  "title": "Guardian acknowledges a notice \u2014 pending queue shrinks; admin sees the read receipt",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-shell",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/"
+    },
+    {
+      "id": "00c-cm-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00d-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00e-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-baseline-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "guardian",
+          "kind": "queue.contains",
+          "queueKind": "notice-pending"
+        }
+      ]
+    },
+    {
+      "id": "02-guardian-opens-notice",
+      "kind": "act",
+      "actor": "guardian",
+      "act": {
+        "name": "notice.open"
+      }
+    },
+    {
+      "id": "03-guardian-acknowledges",
+      "kind": "act",
+      "actor": "guardian",
+      "act": {
+        "name": "notice.acknowledge"
+      }
+    },
+    {
+      "id": "04-guardian-back-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "05-after-ack-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "guardian",
+          "kind": "queue.absent",
+          "queueKind": "notice-pending"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "notice.acknowledged"
+        }
+      ]
+    }
+  ]
+}

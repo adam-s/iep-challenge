@@ -1,0 +1,25 @@
+{
+  "name": "@plugin/service-auth",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin framework — auth service (Backstage Auth+HttpAuth+UserInfo bundle). Dev mode reads a persona cookie; prod-mode swap-in lands later without touching the interface.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*"
+  }
+}

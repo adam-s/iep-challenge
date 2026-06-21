@@ -1,0 +1,32 @@
+/*
+ * CommentComposer — inline composer in the comment rail.
+ *
+ * Smaller than the Composer (no recipient picker / no attachment
+ * picker). Audit alignment: textarea padding 8/10, radius 6.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.textarea {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--ui-ink-soft);
+  padding: 8px 10px;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 6px;
+  background: var(--ui-canvas);
+  resize: vertical;
+  min-height: 72px;
+  font-family: inherit;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

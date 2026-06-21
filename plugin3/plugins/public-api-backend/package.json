@@ -1,0 +1,44 @@
+{
+  "name": "@keystone/plugin-public-api-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The open read API plugin — bearer tokens bound to directory people (hash-stored, admin-issued, revocable), and the versioned read-only surface at /api/public/v1: matters, the shared-projection timeline, and status-level documents, all scoped per-request by the normal rights policies. Token admin tRPC at /api/public/trpc.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-document-common": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-messages-core-common": "workspace:*",
+    "@keystone/plugin-public-api-common": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tables graph > matches the committed tables-graph snapshot 1`] = `
+[
+  {
+    "localName": "meetings",
+    "pluginId": "example",
+    "sqlName": "example_meetings",
+  },
+  {
+    "localName": "broadcasts",
+    "pluginId": "audiences",
+    "sqlName": "audiences_broadcasts",
+  },
+]
+`;

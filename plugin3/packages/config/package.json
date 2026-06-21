@@ -1,0 +1,26 @@
+{
+  "name": "@keystone/config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The shared config reader used by both the frontend and backend. A Config is a read-only view over a (possibly nested) data tree with typed getters and sub-config navigation. readConfig wraps a plain object; loadConfigFile reads YAML/JSON. Mirrors the role of Backstage's @backstage/config.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./node": {
+      "types": "./src/node.ts",
+      "default": "./src/node.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  }
+}

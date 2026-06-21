@@ -1,0 +1,167 @@
+# Local-dev infrastructure for the waypoint monorepo.
+#
+# One Postgres + pgvector container per app, on its own host port and volume.
+# This is the source of truth for "what services does this monorepo need to run."
+#
+# Usage:
+#   docker compose -f infra/docker-compose.yml up -d                      # all
+#   docker compose -f infra/docker-compose.yml up -d iep-rights-graph-db  # one
+#   docker compose -f infra/docker-compose.yml down                       # stop all
+#   docker compose -f infra/docker-compose.yml down -v                    # nuke volumes
+#
+# Notes:
+# - iep-resource-chat-db maps to host port 5432, which conflicts with a local
+#   Postgres if you have one running. Stop it (`brew services stop postgresql@<v>`
+#   or pg_ctl stop) before bringing this service up, or change the host port.
+# - iep-rights-graph-db is on 5433 by default to avoid that conflict.
+# - iep-assessment-db is on 5434 by default.
+# - iep-case-management-db is on 5435 by default.
+# - pgvector/pgvector:pg17 ships pg17 with the vector extension preinstalled.
+# - timescale/timescaledb-ha:pg17 (used only by iep-assessment-db) is a superset:
+#   it ships TimescaleDB + pgvector + pg_partman on top of pg17. The assessment
+#   app needs hypertables for the interaction-event time series; the other apps
+#   stay on the leaner pgvector image.
+
+name: waypoint
+
+services:
+  iep-resource-chat-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-resource-chat-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_resource_chat
+    volumes:
+      - iep_resource_chat_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  iep-rights-graph-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-rights-graph-db
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_rights_graph
+    volumes:
+      - iep_rights_graph_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  iep-case-management-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-case-management-db
+    restart: unless-stopped
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_case_management
+    volumes:
+      - iep_case_management_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  iep-ard-lifecycle-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-ard-lifecycle-db
+    restart: unless-stopped
+    ports:
+      - "5436:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_ard_lifecycle
+    volumes:
+      - iep_ard_lifecycle_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  iep-messaging-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-messaging-db
+    restart: unless-stopped
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_messaging
+    volumes:
+      - iep_messaging_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Diverges from siblings on image: timescaledb-ha is a superset of pgvector:pg17
+  # (TimescaleDB + pgvector + pg_partman). The assessment app's `interactions`
+  # table is a hypertable partitioned on captured_at; the extension is created
+  # in drizzle/0001_timescale_setup.sql.
+  iep-assessment-db:
+    image: timescale/timescaledb-ha:pg17
+    container_name: iep-assessment-db
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_assessment
+    volumes:
+      - iep_assessment_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The consolidated apps/ monorepo (apps/web) uses this DB.
+  # packages/data owns the schema and is the only thing that imports drizzle-orm.
+  iep-app-db:
+    image: pgvector/pgvector:pg17
+    container_name: iep-app-db
+    restart: unless-stopped
+    ports:
+      - "5438:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: iep_app
+    volumes:
+      - iep_app_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  iep_resource_chat_data:
+  iep_rights_graph_data:
+  iep_assessment_data:
+  iep_case_management_data:
+  iep_ard_lifecycle_data:
+  iep_messaging_data:
+  iep_app_data:

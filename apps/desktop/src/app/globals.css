@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@radix-ui/themes/styles.css";
+
+:root {
+  /* Surfaces */
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-hairline: #e0e5eb;
+
+  /* Text */
+  --color-ink: #1b232e;
+  --color-muted: #67707a;
+  --color-subtle: #98a0aa;
+
+  /* Data + action */
+  --color-data: #00a3d9;
+  --color-data-bg: #d6f0fa;
+  --color-anchor: #1e3a6e;
+  --color-user: #e91e63;
+  --color-warn: #c4564a;
+  --color-ok: #2f8f5e;
+
+  /* Phase shading (chart backgrounds) */
+  --phase-shade-1: #f0f7fb;
+  --phase-shade-2: #ffffff;
+
+  /* Reference bands (percent-criterion charts) */
+  --band-success: #e8f4ee;
+  --band-caution: #fdf6e3;
+  --band-concern: #fbeae8;
+
+  /* Type scale */
+  --text-hero: 36px;
+  --text-h1: 28px;
+  --text-h2: 18px;
+  --text-body: 14px;
+  --text-label: 11px;
+  --text-mono: 13px;
+
+  /* Round-1 aliases (kept so existing connect / nav etc. still work
+     during rollout; can be removed when all callers migrate) */
+  --shell-canvas: var(--color-canvas);
+  --shell-ink: var(--color-ink);
+  --shell-muted: var(--color-muted);
+  --shell-hairline: var(--color-hairline);
+  --shell-accent: var(--color-data);
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+html {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.label-eyebrow {
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}

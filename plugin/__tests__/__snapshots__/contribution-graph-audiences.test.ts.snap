@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contribution graph (audiences) > matches the committed contribution-graph snapshot 1`] = `
+{
+  "activationOrder": [
+    "audiences",
+  ],
+  "apiRefIds": [
+    "core.accessControl",
+    "plugin.audiences",
+  ],
+  "extensionPointIds": [
+    "plugin.audiences.resolvers",
+  ],
+  "plugins": [
+    {
+      "consumes": [],
+      "contributes": {
+        "apiRefs": [
+          "plugin.audiences",
+        ],
+        "contributesTo": [],
+        "extensionPoints": [
+          "plugin.audiences.resolvers",
+        ],
+        "sections": [
+          "audiences",
+        ],
+      },
+      "id": "audiences",
+      "version": "0.0.0",
+    },
+  ],
+}
+`;

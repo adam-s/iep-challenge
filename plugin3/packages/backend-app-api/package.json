@@ -1,0 +1,23 @@
+{
+  "name": "@keystone/backend-app-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The backend wiring engine. ServiceRegistry resolves the service dependency graph (root + per-plugin scope, createRootContext, cycle detection); the initializer runs the boot sequence: root services, then per plugin its modules' init (so extension points fill) then the plugin's init, then startup hooks. createSpecializedBackend takes the service factories; defaults live in backend-defaults.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/config-schema": "workspace:*"
+  }
+}

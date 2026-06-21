@@ -1,0 +1,27 @@
+{
+  "name": "@plugin/plugin-meeting",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Meeting — the Event sidecar for IEP-bearing meetings. A meeting is ephemeral coordination, not a Document. It carries iepDocId + atVersion (so it knows which IEP version it's about) and holds attendance + convene/recess/adjourn timestamps that an ARD workflow's metadata couldn't carry naturally as a 1:N relationship. Per temp/path-to-working-app.md Stage 3.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "drizzle-orm": "^0.36.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  }
+}

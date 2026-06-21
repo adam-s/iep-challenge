@@ -1,0 +1,51 @@
+{
+  "name": "@keystone/plugin-iep-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The IEP document + \u00a7300.321(a)(4) signing backend. create/updateSections (editable while the ARD is pre-adjournment) + signAsRole (kind\u2194role gate, signable while the ARD is adjourned_recording); the last signature advances the ARD \u2192 active (via iep-meeting's completeArdSignatures) and flips the IEP to active. Depends on iep-meeting (acyclic). Mounts at /api/iep/trpc.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-consent-common": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-document-common": "workspace:*",
+    "@keystone/plugin-eligibility-common": "workspace:*",
+    "@keystone/plugin-evaluation-common": "workspace:*",
+    "@keystone/plugin-files-backend": "workspace:*",
+    "@keystone/plugin-files-common": "workspace:*",
+    "@keystone/plugin-iep-common": "workspace:*",
+    "@keystone/plugin-iep-meeting-backend": "workspace:*",
+    "@keystone/plugin-iep-meeting-common": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-progress-common": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@keystone/plugin-workflow-common": "workspace:*",
+    "@keystone/state-machine": "workspace:*",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

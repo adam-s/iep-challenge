@@ -1,0 +1,45 @@
+{
+  "name": "@keystone/plugin-consent",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The consent frontend surface — §300.300 parent consent for evaluation. An ApiBlueprint tRPC client over the consent router, a useConsents hook (React Query + CONSENT_TOPIC realtime), and a ConsentTimelineAction (staff request · parent grant/refuse/revoke) contributed into the caseload State-timeline tab via its exported StudentTimelineActionBlueprint — never imported by caseload.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "keystone": {
+    "role": "frontend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/frontend-plugin-api": "workspace:*",
+    "@keystone/plugin-caseload": "workspace:*",
+    "@keystone/plugin-consent-common": "workspace:*",
+    "@keystone/ui": "workspace:*",
+    "@trpc/client": "^11.0.0",
+    "lucide-react": "^1.17.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.62.0",
+    "react": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@keystone/frontend-test-utils": "workspace:*",
+    "@keystone/plugin-consent-backend": "workspace:*",
+    "@tanstack/react-query": "^5.62.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  }
+}

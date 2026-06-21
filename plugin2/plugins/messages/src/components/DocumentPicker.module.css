@@ -1,0 +1,67 @@
+/*
+ * DocumentPicker — only the parts that differ from the shared
+ * MultiSelectPicker shell: the option-row layout (title/type line + date,
+ * vertical) and the square doc chip (NetDocs/iManage style vs the person pill).
+ * The combobox shell + popover live in MultiSelectPicker.module.css.
+ */
+
+.optionLayout {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionTitleLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 8px;
+  background: var(--ui-canvas-soft);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 4px;
+}
+
+.chipGlyph {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chipLabel {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-ink);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.chipRemove:hover {
+  color: var(--ui-ink);
+  background: var(--ui-canvas-soft-2);
+}

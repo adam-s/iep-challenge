@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/domain-expression",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tiny CEL-subset expression evaluator. Lifted from the parent @iep/expression — pure-data, no deps, used by plugin-audiences's predicate engine and plugin-meetings's conditional-role gates.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

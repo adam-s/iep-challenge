@@ -1,0 +1,89 @@
+/*
+ * PersonChip — two variants share the layout structure.
+ *
+ * row     — avatar + name/role stack, no chrome (used inside cards).
+ * compact — small pill (avatar + name only) with canvas-soft bg.
+ *
+ * Audit §2.6 (avatar size scale): compact uses 18, row uses 32 (was
+ * 20 and 28 — drifting; consolidated to scale values).
+ */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  margin: 0 -6px;
+  color: var(--ui-ink);
+  text-decoration: none;
+  border-radius: var(--ui-radius-md);
+  transition: background-color 0.12s ease;
+}
+
+a.row:hover,
+button.row:hover {
+  background: var(--ui-canvas-soft);
+}
+
+a.row:focus-visible,
+button.row:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  border-radius: 999px;
+  background: var(--ui-canvas-soft);
+  color: var(--ui-ink-soft);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+a.compact:hover,
+button.compact:hover {
+  background: var(--ui-canvas-soft-2);
+}
+
+a.compact:focus-visible,
+button.compact:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.role {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+.compactLabel {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-ink);
+}

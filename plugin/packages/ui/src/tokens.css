@@ -1,0 +1,292 @@
+/**
+ * @plugin/ui design tokens
+ * ------------------------
+ *
+ * Single source of truth for color (and, later, spacing + type)
+ * decisions across every @plugin/ui component, every apps/host
+ * route, and every plugin's UI surface that flows through the host.
+ *
+ * Lifted from prototypes/iep-app-shells/src/app/globals.css with
+ * extensions for the status/identity hues plugin/ already used.
+ * Where the prototype defines a token (canvas, surface, ink, muted,
+ * hairline, accent), the prototype's exact hex wins (D-0032).
+ * Where plugin/ uses a color the prototype doesn't define
+ * (warn/success/danger/data/info/slate families), plugin/'s
+ * current value becomes the token.
+ *
+ * Naming: `--ui-*` — matches the @plugin/ui package name; chosen
+ * over the prototype's `--shell-*` (which was prototype-specific)
+ * (D-0031).
+ *
+ * Inventory at port time (run on 2026-05-22):
+ *   42  #fff                  → --ui-surface
+ *   39  #e6e7ea               → --ui-hairline
+ *   30  #98a0aa               → --ui-subtle
+ *   30  #1a1d22               → --ui-ink (raised to #0f0f14 per prototype)
+ *   27  #5e6ad2               → --ui-accent
+ *   20  #687481               → --ui-muted
+ *   17  #f8f9fb               → --ui-canvas-soft
+ *   14  #7a5418               → --ui-warn
+ *   12  #1b5577               → --ui-data
+ *    5  #3b3f9a               → --ui-accent-strong
+ *    4  #fdf6e3               → --ui-warn-soft
+ *    4  #eef0ff               → --ui-accent-soft
+ *    4  #e8f4ee               → --ui-success-soft
+ *    4  #e3e5f1               → --ui-accent-soft-border
+ *    4  #dfe6e1               → --ui-success-soft-border
+ *    4  #1f6b4a               → --ui-success
+ *    3  #f4f4f7               → --ui-canvas-soft-2
+ *    3  #e3e5e9               → --ui-hairline-soft
+ *    3  #4d5560               → --ui-ink-soft
+ *    3  #324a66               → --ui-slate
+ *    2  #ffffff               → --ui-surface
+ *    2  #fceae6               → --ui-danger-soft
+ *    2  #f1f3f5               → --ui-canvas-soft-2 (collapsed)
+ *    2  #ece3d4               → --ui-warn-soft-border
+ *    2  #e6f4fa               → --ui-data-soft
+ *    2  #dde5ec               → --ui-data-soft-border
+ *    2  #7a3128               → --ui-danger
+ *    2  #523d8d               → --ui-accent-deep
+ *    1  #f3f3f3               → --ui-canvas-soft-2 (collapsed)
+ *    1  #f0eafd               → --ui-accent-deep-soft
+ *    1  #eef3f8               → --ui-slate-soft
+ *    1  #ecdada               → --ui-danger-soft-border
+ *    1  #e6dff3               → --ui-accent-deep-soft (collapsed)
+ *    1  #dde3ea               → --ui-slate-soft-border
+ *    1  #b67623               → --ui-warn-strong
+ *    1  #b00020               → --ui-danger-strong
+ *    1  #7c5cd1               → --ui-accent (collapsed; ~1% lighter accent)
+ *    1  #4d6b8c               → --ui-slate-strong
+ *    1  #3a8e60               → --ui-success-strong
+ *    1  #2f5a3e               → --ui-success-deep
+ *    1  #1f6feb               → --ui-info
+ *    1  #1e6f9c               → --ui-data-strong
+ *
+ * Identity palettes (Avatar.PALETTE, AudienceChip per-tone maps)
+ * resolve their tones THROUGH these tokens rather than carrying
+ * their own hex values — so an Avatar's "indigo" tone IS the
+ * accent color, not a parallel indigo. Coherence by construction.
+ */
+:root {
+  /* === Surfaces === */
+  --ui-canvas: #fcfcfd;
+  --ui-surface: #ffffff;
+  --ui-canvas-soft: #f8f9fb;
+  --ui-canvas-soft-2: #f4f4f7;
+
+  /* === Text === */
+  --ui-ink: #0f0f14;
+  --ui-ink-soft: #4d5560;
+  --ui-muted: #687481;
+  --ui-subtle: #98a0aa;
+
+  /* === Borders === */
+  --ui-hairline: #e6e7ea;
+  --ui-hairline-soft: #e3e5e9;
+
+  /* === Accent (indigo) — the brand color === */
+  --ui-accent: #5e6ad2;
+  --ui-accent-strong: #3b3f9a;
+  --ui-accent-deep: #523d8d;
+  --ui-accent-deep-soft: #f0eafd;
+  --ui-accent-soft: #eef0ff;
+  --ui-accent-soft-border: #e3e5f1;
+
+  /* === Warn (amber) — pending / in-progress states === */
+  --ui-warn: #7a5418;
+  --ui-warn-strong: #b67623;
+  --ui-warn-soft: #fdf6e3;
+  --ui-warn-soft-border: #ece3d4;
+
+  /* === Success (green) — confirmations / resolved states === */
+  --ui-success: #1f6b4a;
+  --ui-success-strong: #3a8e60;
+  --ui-success-deep: #2f5a3e;
+  --ui-success-soft: #e8f4ee;
+  --ui-success-soft-border: #dfe6e1;
+
+  /* === Danger (red) — failures / destructive actions === */
+  --ui-danger: #7a3128;
+  --ui-danger-strong: #b00020;
+  --ui-danger-soft: #fceae6;
+  --ui-danger-soft-border: #ecdada;
+
+  /* === Data (deep blue) — audit / meta / identifiers === */
+  --ui-data: #1b5577;
+  --ui-data-strong: #1e6f9c;
+  --ui-data-soft: #e6f4fa;
+  --ui-data-soft-border: #dde5ec;
+
+  /* === Info (bright blue) — indicators / status dots === */
+  --ui-info: #1f6feb;
+
+  /* === Slate (cool gray-blue) — record/professional identity === */
+  --ui-slate: #324a66;
+  --ui-slate-strong: #4d6b8c;
+  --ui-slate-soft: #eef3f8;
+  --ui-slate-soft-border: #dde3ea;
+
+  /* === Spacing scale (iter 58) ===
+   *
+   * Two layers: a numeric ladder for fine control + a semantic
+   * hierarchy for layout decisions. Aligned with Tailwind/shadcn
+   * conventions so consumer pages can use Tailwind utilities and
+   * primitives can use the tokens, and they agree.
+   *
+   * --- Hierarchical model (THIS IS THE LOAD-BEARING ABSTRACTION) ---
+   *
+   * Whitespace IS the hierarchy. Like h1/h2/h3 communicate heading
+   * level through size, vertical gaps communicate grouping level
+   * through distance. Five named levels, tight → wide:
+   *
+   *   --ui-gap-tight    (8px)   within a component
+   *                              (icon + label, chip + count)
+   *   --ui-gap-related  (12px)  between related elements in a group
+   *                              (rows in a list, fields in a form group)
+   *   --ui-gap-section  (24px)  between sections in a surface
+   *                              (People section ↔ Decisions section)
+   *   --ui-gap-block    (40px)  between independent blocks on a page
+   *                              (header ↔ body ↔ footer)
+   *   --ui-gap-region   (64px)  between major regions
+   *                              (page outer margins, multi-region landings)
+   *
+   * Pick the level that matches the SEMANTIC relationship. The
+   * SectionStack primitive (iter 60) takes a `level` prop matching
+   * these names — no numeric `gap` props at the call site.
+   *
+   * --- Numeric ladder (use sparingly, only when no semantic name fits) ---
+   *
+   *   1 / 2 / 3 / 4 / 6 / 8 / 10 / 12 / 16 (px = name × 4)
+   *
+   * Tailwind utilities (`gap-2`, `p-4`) remain available for
+   * page-level composition; the boundary test flags arbitrary
+   * values like `p-5` / `gap-9` — those should be replaced with
+   * the nearest named level (semantic preferred) or, if a real
+   * need surfaces, with a new token added here.
+   */
+
+  /* Numeric ladder. */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-10: 40px;
+  --ui-space-12: 48px;
+  --ui-space-16: 64px;
+
+  /* Semantic hierarchy. These are the names primitives reach for. */
+  --ui-gap-tight: var(--ui-space-2);
+  --ui-gap-related: var(--ui-space-3);
+  --ui-gap-section: var(--ui-space-6);
+  --ui-gap-block: var(--ui-space-10);
+  --ui-gap-region: var(--ui-space-16);
+
+  /* === Type scale (iter 58) ===
+   * Named text sizes used by @plugin/ui primitives. Maps the
+   * implicit ladder already in use:
+   *   micro  → eyebrow text, tiny meta, status timestamps
+   *   label  → section eyebrows (uppercase, tracked), tiny chips
+   *   meta   → secondary text, lighter densities of body
+   *   body   → default reading size (paragraphs, row labels)
+   *   title  → section + card titles
+   *   hero   → page-level h1 (PageHeader title)
+   *   display→ marketing / persona landings (TodayPage greeting)
+   *
+   * Pairing each token with a default line-height so primitives
+   * don't need to set both.
+   */
+  --ui-text-micro: 10px;
+  --ui-text-micro-leading: 14px;
+  --ui-text-label: 11px;
+  --ui-text-label-leading: 14px;
+  --ui-text-meta: 12px;
+  --ui-text-meta-leading: 16px;
+  --ui-text-body: 14px;
+  --ui-text-body-leading: 20px;
+  --ui-text-title: 16px;
+  --ui-text-title-leading: 22px;
+  --ui-text-hero: 22px;
+  --ui-text-hero-leading: 28px;
+  --ui-text-display: 28px;
+  --ui-text-display-leading: 34px;
+
+  /* Letter-spacing — one value for the uppercase-eyebrow pattern
+   * (the audit found 0.08em → 0.18em drift across the codebase).
+   * SectionHeader + PageHeader.eyebrow + every uppercase label
+   * uses this. */
+  --ui-tracking-eyebrow: 0.12em;
+  /* Tighter tracking for headings. */
+  --ui-tracking-tight: -0.01em;
+
+  /* === Iter 77 design-system consolidation === *
+   * Tokens below were each added because ≥1 hardcoded literal already
+   * shipped in the same role. No speculation; consult
+   * ~/.claude/plans/sharded-petting-cascade.md for the audit trail. */
+
+  /* Radius — replaces hardcoded 6 in PersonRow.tsx:79 + ItemRow.tsx:60
+   * + Tailwind rounded-md/-lg in 8+ files. */
+  --ui-radius-sm: 4px;       /* chips, count pills */
+  --ui-radius-md: 6px;       /* rows, buttons, inputs, cards (default) */
+  --ui-radius-lg: 8px;       /* drawers, dialogs, gate cards */
+  --ui-radius-pill: 9999px;  /* pills, avatars, status dots */
+
+  /* Focus ring — replaces focus:ring-2 focus:ring-[var(--ui-accent)]
+   * in PersonRow.tsx:175, ItemRow.tsx:132, Timeline.tsx:195,
+   * WorkspaceRailList.tsx:80, Form.tsx focus styles, Select.tsx:221.
+   * Width 2px matches Tailwind ring-2; offset for keyboard-focus. */
+  --ui-focus-ring-color: var(--ui-accent);
+  --ui-focus-ring-width: 2px;
+  --ui-focus-ring-offset: 2px;
+
+  /* Avatar sizes — replaces inline 24/28 in PersonRow density map
+   * (PersonRow.tsx:94-97) and inline 44 in AssignmentsPage.tsx:307. */
+  --ui-avatar-size-sm: 24px;
+  --ui-avatar-size-md: 28px;
+  --ui-avatar-size-lg: 44px;
+
+  /* Status indicator — replaces inline 7px in AssignmentsPage.tsx:120.
+   * Normalized 7→8 to align with --ui-space-2 (one-px shift is
+   * sub-perceptual at this size). */
+  --ui-status-dot-size: 8px;
+
+  /* Control height — the implicit "Button py-1.5, TextInput py-2,
+   * Select py-1.5 don't line up" problem in the add-forms. Three
+   * canonical heights; primitives sized off these tokens line up
+   * in any form row. */
+  --ui-control-h-sm: 28px;
+  --ui-control-h-md: 32px;
+  --ui-control-h-lg: 40px;
+
+  /* Subtitle text — replaces inline 18px in AssignmentsPage.tsx:320
+   * (the WorkspaceShell profile-h2 size). Slots between
+   * --ui-text-title (16px) and --ui-text-hero (22px). */
+  --ui-text-subtitle: 18px;
+  --ui-text-subtitle-leading: 24px;
+
+  /* === Sidebar — dark navy palette (iter 48, Luma-inspired) === */
+  /* Used by the AppShell Sidebar + MobileSidebar to flip the nav
+   * chrome to dark while keeping the content area light. Scoped
+   * with --sidebar-* names so callers can refer to them locally
+   * without leaking into the global Editorial Minimalism look. */
+  --ui-sidebar-bg: #0f172a;
+  --ui-sidebar-bg-elev: #1e293b;
+  --ui-sidebar-bg-active: #252f44;
+  --ui-sidebar-ink: #e2e8f0;
+  --ui-sidebar-ink-strong: #ffffff;
+  --ui-sidebar-muted: #94a3b8;
+  --ui-sidebar-hairline: #1e293b;
+  --ui-sidebar-badge-warn: #f59e0b;
+  --ui-sidebar-badge-danger: #ef4444;
+}
+
+/**
+ * Motion primitives. One keyframe today (loading spinner); add more
+ * here as primitives need them.
+ */
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,11 @@
+position: 3
+label: Architecture
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /architecture/generated-index
+  title: Architecture
+  description: Plugins, modules, refs, extension points, services, and the host runtime.
+customProps:
+  description: Plugins, modules, refs, extension points, services, and the host runtime.

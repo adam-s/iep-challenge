@@ -1,0 +1,59 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tranche-1 surface > matches the committed tranche-1 surface snapshot 1`] = `
+{
+  "apiRefs": [
+    "core.accessControl",
+    "plugin.audiences",
+    "plugin.directory",
+    "plugin.example.gates",
+  ],
+  "extensionPoints": [
+    "plugin.audiences.resolvers",
+    "plugin.example.gateRenderers",
+  ],
+  "plugins": [
+    "audiences",
+    "consumer",
+    "directory",
+    "example",
+  ],
+  "realtimeTopics": [
+    "audiences.broadcastSent",
+    "example.gateChanged",
+  ],
+  "rightsEnums": {
+    "EDGE_PREDICATES": [
+      "GUARDIAN_OF",
+      "CASE_MANAGES",
+      "TEACHES",
+      "EVALUATED",
+      "LEA_REPRESENTATIVE_AT",
+      "INVITED_TO",
+      "MUST_BE_INFORMED_OF",
+      "RESPONSIBLE_FOR",
+    ],
+    "PERSONA_KINDS": [
+      "case_manager",
+      "special_ed_teacher",
+      "gen_ed_teacher",
+      "related_service_provider",
+      "family",
+      "student",
+      "administrator",
+      "evaluator",
+      "auditor",
+    ],
+  },
+  "serverActions": [
+    "audiences.sendBroadcast",
+    "directory.addPerson",
+    "example.recordAck",
+  ],
+  "tables": [
+    "audiences_broadcasts",
+    "directory_added_persons",
+    "example_meetings",
+  ],
+}
+`;

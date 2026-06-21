@@ -1,0 +1,27 @@
+{
+  "name": "@iep/relay",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test:pair": "tsx scripts/test-pair.ts",
+    "test:phone": "node scripts/test-phone-e2e.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@iep/debug": "workspace:*",
+    "@iep/protocol": "workspace:*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5",
+    "vitest": "^4.1.6"
+  }
+}

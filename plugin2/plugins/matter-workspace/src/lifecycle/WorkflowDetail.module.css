@@ -1,0 +1,197 @@
+/*
+ * WorkflowDetail — composes the lifecycle ribbon + event timeline +
+ * headline metadata for one workflow into a single card-shaped block.
+ * Stack of these on the matter overview replaces the old flat
+ * Workflows list.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px 20px 20px;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 10px;
+  background: var(--ui-surface);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.typeLabel {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ui-muted);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ui-ink);
+  line-height: 1.3;
+}
+
+.titleLink {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ui-ink);
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.titleLink:hover {
+  color: var(--ui-accent-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--ui-subtle);
+  margin-top: 2px;
+}
+
+.statePill {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-hairline);
+  color: var(--ui-muted);
+  background: var(--ui-canvas-soft);
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.statePillCurrent {
+  color: var(--ui-accent-strong);
+  background: var(--ui-accent-soft);
+  border-color: var(--ui-accent-soft-border);
+}
+
+.statePillSuccess {
+  color: var(--ui-success);
+  background: var(--ui-success-soft);
+  border-color: var(--ui-success-soft-border);
+}
+
+.statePillAlarm {
+  color: var(--ui-danger-strong);
+  background: var(--ui-danger-soft);
+  border-color: var(--ui-danger-soft-border);
+}
+
+.statePillNeutral {
+  color: var(--ui-ink-soft);
+  background: var(--ui-canvas-soft-2);
+  border-color: var(--ui-hairline);
+}
+
+.ribbon {
+  padding: 4px 0 8px 0;
+}
+
+.nextLine {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 14px;
+  background: var(--ui-canvas-soft);
+  border: 1px solid var(--ui-hairline-soft);
+  border-radius: 6px;
+}
+
+.nextLineHeadline {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nextLineEyebrow {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ui-subtle);
+}
+
+.nextLineLabel {
+  font-size: 13px;
+  color: var(--ui-ink);
+  font-weight: 500;
+}
+
+.nextLineWaiting {
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.nextLineWaitingViewer {
+  color: var(--ui-accent-strong);
+  font-weight: 500;
+}
+
+.divider {
+  height: 1px;
+  background: var(--ui-hairline);
+  margin: 0;
+}
+
+.timeline {
+  padding-top: 4px;
+}
+
+.closedRoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+  background: var(--ui-canvas-soft);
+  text-decoration: none;
+  color: inherit;
+}
+
+.closedRoot:hover {
+  background: var(--ui-canvas-soft-2);
+}
+
+.closedLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.closedTitle {
+  font-size: 13px;
+  color: var(--ui-ink-soft);
+}
+
+.closedSubtitle {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  color: var(--ui-subtle);
+}

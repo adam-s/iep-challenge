@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`server actions graph > matches the committed server-actions snapshot 1`] = `
+[
+  {
+    "localName": "recordAck",
+    "pluginId": "example",
+    "qualified": "example.recordAck",
+  },
+  {
+    "localName": "sendBroadcast",
+    "pluginId": "audiences",
+    "qualified": "audiences.sendBroadcast",
+  },
+]
+`;

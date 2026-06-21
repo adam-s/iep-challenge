@@ -1,0 +1,206 @@
+/**
+ * @plugin/ui design tokens
+ * ------------------------
+ *
+ * Single source of truth for color (and, later, spacing + type)
+ * decisions across every @plugin/ui component, every apps/host
+ * route, and every plugin's UI surface that flows through the host.
+ *
+ * Lifted from prototypes/iep-app-shells/src/app/globals.css with
+ * extensions for the status/identity hues plugin/ already used.
+ * Where the prototype defines a token (canvas, surface, ink, muted,
+ * hairline, accent), the prototype's exact hex wins (D-0032).
+ * Where plugin/ uses a color the prototype doesn't define
+ * (warn/success/danger/data/info/slate families), plugin/'s
+ * current value becomes the token.
+ *
+ * Naming: `--ui-*` — matches the @plugin/ui package name; chosen
+ * over the prototype's `--shell-*` (which was prototype-specific)
+ * (D-0031).
+ *
+ * Inventory at port time (run on 2026-05-22):
+ *   42  #fff                  → --ui-surface
+ *   39  #e6e7ea               → --ui-hairline
+ *   30  #98a0aa               → --ui-subtle
+ *   30  #1a1d22               → --ui-ink (raised to #0f0f14 per prototype)
+ *   27  #5e6ad2               → --ui-accent
+ *   20  #687481               → --ui-muted
+ *   17  #f8f9fb               → --ui-canvas-soft
+ *   14  #7a5418               → --ui-warn
+ *   12  #1b5577               → --ui-data
+ *    5  #3b3f9a               → --ui-accent-strong
+ *    4  #fdf6e3               → --ui-warn-soft
+ *    4  #eef0ff               → --ui-accent-soft
+ *    4  #e8f4ee               → --ui-success-soft
+ *    4  #e3e5f1               → --ui-accent-soft-border
+ *    4  #dfe6e1               → --ui-success-soft-border
+ *    4  #1f6b4a               → --ui-success
+ *    3  #f4f4f7               → --ui-canvas-soft-2
+ *    3  #e3e5e9               → --ui-hairline-soft
+ *    3  #4d5560               → --ui-ink-soft
+ *    3  #324a66               → --ui-slate
+ *    2  #ffffff               → --ui-surface
+ *    2  #fceae6               → --ui-danger-soft
+ *    2  #f1f3f5               → --ui-canvas-soft-2 (collapsed)
+ *    2  #ece3d4               → --ui-warn-soft-border
+ *    2  #e6f4fa               → --ui-data-soft
+ *    2  #dde5ec               → --ui-data-soft-border
+ *    2  #7a3128               → --ui-danger
+ *    2  #523d8d               → --ui-accent-deep
+ *    1  #f3f3f3               → --ui-canvas-soft-2 (collapsed)
+ *    1  #f0eafd               → --ui-accent-deep-soft
+ *    1  #eef3f8               → --ui-slate-soft
+ *    1  #ecdada               → --ui-danger-soft-border
+ *    1  #e6dff3               → --ui-accent-deep-soft (collapsed)
+ *    1  #dde3ea               → --ui-slate-soft-border
+ *    1  #b67623               → --ui-warn-strong
+ *    1  #b00020               → --ui-danger-strong
+ *    1  #7c5cd1               → --ui-accent (collapsed; ~1% lighter accent)
+ *    1  #4d6b8c               → --ui-slate-strong
+ *    1  #3a8e60               → --ui-success-strong
+ *    1  #2f5a3e               → --ui-success-deep
+ *    1  #1f6feb               → --ui-info
+ *    1  #1e6f9c               → --ui-data-strong
+ *
+ * Identity palettes (Avatar.PALETTE, AudienceChip per-tone maps)
+ * resolve their tones THROUGH these tokens rather than carrying
+ * their own hex values — so an Avatar's "indigo" tone IS the
+ * accent color, not a parallel indigo. Coherence by construction.
+ */
+:root {
+  
+  --ui-canvas: #fcfcfd;
+  --ui-surface: #ffffff;
+  --ui-canvas-soft: #f8f9fb;
+  --ui-canvas-soft-2: #f4f4f7;
+
+  --ui-ink: #0f0f14;
+  --ui-ink-soft: #4d5560;
+  --ui-muted: #687481;
+  --ui-subtle: #98a0aa;
+
+  --ui-hairline: #e6e7ea;
+  --ui-hairline-soft: #e3e5e9;
+
+  --ui-accent: #5e6ad2;
+  --ui-accent-strong: #3b3f9a;
+  --ui-accent-deep: #523d8d;
+  --ui-accent-deep-soft: #f0eafd;
+  --ui-accent-soft: #eef0ff;
+  --ui-accent-soft-border: #e3e5f1;
+
+  --ui-warn: #7a5418;
+  --ui-warn-strong: #b67623;
+  --ui-warn-soft: #fdf6e3;
+  --ui-warn-soft-border: #ece3d4;
+
+  --ui-success: #1f6b4a;
+  --ui-success-strong: #3a8e60;
+  --ui-success-deep: #2f5a3e;
+  --ui-success-soft: #e8f4ee;
+  --ui-success-soft-border: #dfe6e1;
+
+  --ui-danger: #7a3128;
+  --ui-danger-strong: #b00020;
+  --ui-danger-soft: #fceae6;
+  --ui-danger-soft-border: #ecdada;
+
+  --ui-data: #1b5577;
+  --ui-data-strong: #1e6f9c;
+  --ui-data-soft: #e6f4fa;
+  --ui-data-soft-border: #dde5ec;
+
+  --ui-info: #1f6feb;
+
+  --ui-slate: #324a66;
+  --ui-slate-strong: #4d6b8c;
+  --ui-slate-soft: #eef3f8;
+  --ui-slate-soft-border: #dde3ea;
+
+  
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-10: 40px;
+  --ui-space-12: 48px;
+  --ui-space-16: 64px;
+
+  --ui-gap-tight: var(--ui-space-2);
+  --ui-gap-related: var(--ui-space-3);
+  --ui-gap-section: var(--ui-space-6);
+  --ui-gap-block: var(--ui-space-10);
+  --ui-gap-region: var(--ui-space-16);
+
+  /* Page measures — the ONE place a page-content max-width is decided.
+   * "reading" caps prose + form surfaces (workflow/meeting detail, IEP
+   * body) at a legible line length; list/scan surfaces stay full-bleed.
+   * Owned by PageShell's width prop — never re-declared inline per page. */
+  --ui-page-measure-reading: 960px;
+
+  --ui-text-micro: 10px;
+  --ui-text-micro-leading: 14px;
+  --ui-text-label: 11px;
+  --ui-text-label-leading: 14px;
+  --ui-text-meta: 12px;
+  --ui-text-meta-leading: 16px;
+  --ui-text-body: 14px;
+  --ui-text-body-leading: 20px;
+  --ui-text-title: 16px;
+  --ui-text-title-leading: 22px;
+  --ui-text-hero: 22px;
+  --ui-text-hero-leading: 28px;
+  --ui-text-display: 28px;
+  --ui-text-display-leading: 34px;
+
+  --ui-tracking-eyebrow: 0.12em;
+  
+  --ui-tracking-tight: -0.01em;
+
+  
+  --ui-radius-sm: 4px;       
+  --ui-radius-md: 6px;       
+  --ui-radius-lg: 8px;       
+  --ui-radius-pill: 9999px;  
+
+  --ui-focus-ring-color: var(--ui-accent);
+  --ui-focus-ring-width: 2px;
+  --ui-focus-ring-offset: 2px;
+
+  --ui-hover-tint-on-surface: var(--ui-canvas-soft);
+  --ui-hover-tint-on-canvas-soft: var(--ui-canvas-soft-2);
+
+  --ui-row-inset-x: 6px;
+
+  --ui-avatar-size-sm: 24px;
+  --ui-avatar-size-md: 28px;
+  --ui-avatar-size-lg: 44px;
+
+  --ui-status-dot-size: 8px;
+
+  --ui-control-h-sm: 28px;
+  --ui-control-h-md: 32px;
+  --ui-control-h-lg: 40px;
+
+  --ui-text-subtitle: 18px;
+  --ui-text-subtitle-leading: 24px;
+
+  
+  --ui-sidebar-bg: #0f172a;
+  --ui-sidebar-bg-elev: #1e293b;
+  --ui-sidebar-bg-active: #252f44;
+  --ui-sidebar-ink: #e2e8f0;
+  --ui-sidebar-ink-strong: #ffffff;
+  --ui-sidebar-muted: #94a3b8;
+  --ui-sidebar-hairline: #1e293b;
+  --ui-sidebar-badge-warn: #f59e0b;
+  --ui-sidebar-badge-danger: #ef4444;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

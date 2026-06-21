@@ -1,0 +1,20 @@
+@import "@iep/ui/styles.css";
+
+/* Shell-level tokens. Match the prototype's --shell-* names so shell
+   components compose against an identical vocabulary. These overlay the
+   @iep/ui token surface; @iep/ui remains the source of truth for the
+   richer design-token system, but the shell chrome speaks in a small
+   stable five-name set. */
+:root {
+  --shell-canvas: #fcfcfd;
+  --shell-ink: #0f0f14;
+  --shell-muted: #6b7280;
+  --shell-hairline: #e7e7ec;
+  --shell-accent: #5e6ad2;
+}
+
+html,
+body {
+  background: var(--shell-canvas);
+  color: var(--shell-ink);
+}

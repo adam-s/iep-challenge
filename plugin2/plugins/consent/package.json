@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/plugin-consent",
+  "version": "0.0.0",
+  "private": true,
+  "description": "§300.300 parent consent flow. The receiving LEA sends a consent form; parent grants, refuses, or revokes. Required for initial evaluation, initial placement, and reevaluation per IDEA.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./src/index.ts" } },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.18.0"
+  }
+}

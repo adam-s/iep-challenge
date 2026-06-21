@@ -1,0 +1,10 @@
+/*
+ * LessonBody — vertical stack of curriculum-source field cards.
+ * Same shape as PwnBody (renderer section stack).
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

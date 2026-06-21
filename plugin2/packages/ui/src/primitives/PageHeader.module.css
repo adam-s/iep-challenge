@@ -1,0 +1,83 @@
+/*
+ * PageHeader — sticky top-of-page identity strip.
+ *
+ * One source of truth for: padding, sticky behavior, hairline divider,
+ * surface bg, gap rhythm. Used by every page. Tokens consumed:
+ * --ui-surface, --ui-hairline.
+ *
+ * Scales honored:
+ *   padding 20px 24px 16px (per audit §2.1 — gutter 24, header inset)
+ *   gap      8 / 4 / 12 / 16 (per audit §2.1)
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 20px 24px 16px;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.leading {
+  flex-shrink: 0;
+}
+
+.titleColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ui-ink);
+}
+
+.subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+.action {
+  margin-left: auto;
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+.breadcrumbSlot {
+  margin-top: 4px;
+}
+

@@ -1,0 +1,182 @@
+/*
+ * Tailwind v4 entry for the SPA.
+ *
+ * Slice 1 · B2 — theme + preflight + utilities. Preflight (Tailwind's reset)
+ * sits in @layer base; our existing UNLAYERED CSS (@keystone/app-shell's
+ * shell.css, @keystone/ui tokens.css) outranks ANY @layer, so the shell is
+ * untouched. Preflight only resets bare elements that carry no author styles
+ * (e.g. the raw hello demo page — re-themed at Stage E). shadcn primitives
+ * need it (it strips the native <button> border), so it lands here.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Scan @keystone/ui source so utility classes used INSIDE vendored components
+ * (shadcn/Kibo) get generated — Tailwind v4 ignores node_modules by default,
+ * and the package is symlinked there. Path is relative to this file. */
+@source "../../../packages/ui/src";
+/* Scan every plugin's frontend source too — their utility classes (used only in a
+ * plugin, e.g. caseload's split layout) are otherwise never generated, since the
+ * symlinked packages live under node_modules which Tailwind v4 skips. */
+@source "../../../plugins";
+
+/* ───────────────────────────────────────────────────────────────────────────
+ * Keystone theme — Slice 1 · A2.
+ *
+ *   · SYSTEM (surfaces · neutrals · borders · radius · font): the ClickUp-
+ *     calibrated craft, adopted from temp/proto-dashboard/src/styles.css.
+ *   · BRAND (--primary + accents + ring): OURS — Teal, from Tailwind's
+ *     teal ramp. White text on --primary measures ~5.4:1 (WCAG AA pass;
+ *     ClickUp's own purple fails AA for white text at ~3.4:1).
+ *
+ *   SEMANTIC colors (status · priority · tags) are deliberately NOT here yet:
+ *   they carry meaning by hue, so they get a colorblind-safe design (separated
+ *   by lightness, not just hue) + a contrast/CVD-simulation check when we build
+ *   StatusPill (step D1). There, meaning is NEVER color alone — color + icon +
+ *   label. The gray ClickUp canvas (--background) applies once we theme the shell.
+ * ─────────────────────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-hover: var(--hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  /* design-system parity — status triads + surfaces + type scale, so design-system
+     components (StateTimeline, StateRibbon, …) drop in verbatim. */
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-surface: var(--status-ok-surface);
+  --color-status-ok-fg: var(--status-ok-fg);
+  --color-status-ok-border: var(--status-ok-border);
+  --color-status-info: var(--status-info);
+  --color-status-info-surface: var(--status-info-surface);
+  --color-status-info-fg: var(--status-info-fg);
+  --color-status-info-border: var(--status-info-border);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-surface: var(--status-warning-surface);
+  --color-status-warning-fg: var(--status-warning-fg);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-overdue: var(--status-overdue);
+  --color-status-overdue-surface: var(--status-overdue-surface);
+  --color-status-overdue-fg: var(--status-overdue-fg);
+  --color-status-overdue-border: var(--status-overdue-border);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-accent-border: var(--surface-accent-border);
+
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.125rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+
+  /* sharp, tight radius scale (the single "sharpness" lever — every atom keys
+   * off these, so the whole family sharpens/softens together, never per-component) */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  /* surfaces + neutrals — adopted from the proto (ClickUp-calibrated). The
+   * gray canvas is --background; cards are white. */
+  --background: #f7f8fa;
+  --foreground: #2d3139;
+  --card: #ffffff;
+  --card-foreground: #2d3139;
+  --popover: #ffffff;
+  --popover-foreground: #2d3139;
+  --muted: #f7f8fa;
+  --muted-foreground: #7c828d;
+  --faint: #a2a7b0;
+  --hover: #f1f2f5;
+  --border: #ebecf0;
+  --border-strong: #e2e3e8;
+  --input: #e2e3e8;
+
+  /* brand — Teal (OURS). white-on-primary ~5.4:1 (WCAG AA) */
+  --primary: #0f766e; /* teal-700 */
+  --primary-foreground: #ffffff;
+  --accent: #f0fdfa; /* teal-50  — soft selected/hover bg */
+  --accent-foreground: #115e59; /* teal-800 — text on the soft accent */
+  --ring: #0f766e;
+
+  /* shadcn secondary/destructive (referenced by Button/Badge variants) */
+  --secondary: #f1f5f9; /* slate-100 */
+  --secondary-foreground: #334155; /* slate-700 */
+  --destructive: #b91c1c; /* red-700 — white text ~6:1 */
+  --destructive-foreground: #ffffff;
+
+  /* SEMANTIC palette — CVD-safe: distinct lightness, and ALWAYS paired with an
+   * icon (status is never color-alone). `strong` = icon/text on white (AA on the
+   * soft -bg); `-bg` = the soft tint. Drives StatusPill + status badges. */
+  --success: #15803d; --success-bg: #dcfce7; /* signed · agree · attended */
+  --warning: #b45309; --warning-bg: #fef3c7; /* excused · agree-with-exceptions */
+  --danger: #b91c1c;  --danger-bg: #fee2e2;  /* missing · disagree */
+  --info: #1d4ed8;    --info-bg: #dbeafe;    /* in-progress · notice */
+
+  /* design-system status triads + surfaces (verbatim from design-system globals). */
+  --status-ok: oklch(0.6 0.13 150);
+  --status-ok-surface: oklch(0.965 0.045 145);
+  --status-ok-fg: oklch(0.38 0.11 145);
+  --status-ok-border: oklch(0.84 0.07 145);
+  --status-info: #5e6ad2;
+  --status-info-surface: oklch(0.965 0.038 240);
+  --status-info-fg: oklch(0.38 0.11 240);
+  --status-info-border: oklch(0.84 0.07 240);
+  --status-warning: oklch(0.68 0.11 70);
+  --status-warning-surface: oklch(0.97 0.045 75);
+  --status-warning-fg: oklch(0.42 0.12 75);
+  --status-warning-border: oklch(0.85 0.08 75);
+  --status-overdue: oklch(0.55 0.15 27);
+  --status-overdue-surface: oklch(0.96 0.06 25);
+  --status-overdue-fg: oklch(0.42 0.18 25);
+  --status-overdue-border: oklch(0.82 0.12 25);
+  --surface-sunk: #f4f4f7;
+  --surface-accent: #f2f3fc;
+  --surface-accent-border: #dadef4;
+}
+
+/* shadcn's default-border-color setup: preflight resets borders to width 0 +
+ * currentColor, so the bare `border` utility (used by Card etc.) needs the token. */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--border);
+  }
+}

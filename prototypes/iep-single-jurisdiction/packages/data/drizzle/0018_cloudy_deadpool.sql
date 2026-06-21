@@ -1,0 +1,2 @@
+CREATE TYPE "public"."pwn_delivery_channel" AS ENUM('mail', 'email', 'portal', 'in_person');--> statement-breakpoint
+ALTER TABLE "prior_written_notices" ALTER COLUMN "delivery_channel" SET DATA TYPE "public"."pwn_delivery_channel" USING "delivery_channel"::text::"public"."pwn_delivery_channel";

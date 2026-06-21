@@ -1,0 +1,5 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+# prototypes/iep-app-shells stays out of the live workspace — it's the
+# visual reference garden, not active code. Lift from it manually.

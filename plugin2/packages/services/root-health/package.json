@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/service-root-health",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin framework — health-check service (Backstage Root Health). Exposes a HealthReport summary the host serves at /healthz; plugins contribute readiness checks via the registry.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

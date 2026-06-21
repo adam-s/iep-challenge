@@ -1,0 +1,12 @@
+{
+  "name": "@keystone/plugin-meeting-common",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared contract for the meeting SVC — the Meeting event DTO (scheduled/convened/recessed/adjourned + attendees) and its inputs. Pure types; the meeting is an EVENT sidecar to an ARD workflow, not a document.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./src/index.ts" } },
+  "keystone": { "role": "common-library" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" }
+}

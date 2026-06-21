@@ -1,0 +1,126 @@
+{
+  "id": "cm-amends-iep-v1",
+  "title": "Case manager records an IEP amendment \u2014 cascade across all personas",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-admin-lands",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/admin"
+    },
+    {
+      "id": "00b-cm-lands",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00c-teacher-lands",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00d-guardian-lands",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-baseline-everyone-sees-their-view",
+      "kind": "snapshot",
+      "expect": []
+    },
+    {
+      "id": "01b-cm-to-ada-student-detail",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/students/11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "id": "01c-only-cm-changed-after-student-nav",
+      "kind": "snapshot"
+    },
+    {
+      "id": "01d-cm-to-amendments",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/students/11111111-1111-4111-8111-111111111111/amendments"
+    },
+    {
+      "id": "01e-still-only-cm-changed",
+      "kind": "snapshot"
+    },
+    {
+      "id": "01f-cm-records-amendment",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": {
+        "name": "amendment.record"
+      },
+      "values": {
+        "description": "Move pull-out OT from Room 12 to Room 14 starting Monday \u2014 same minutes, same provider, scheduling-conflict fix."
+      }
+    },
+    {
+      "id": "01g-cascade-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "case_manager",
+          "kind": "queue.contains",
+          "queueKind": "amendment-finalized"
+        },
+        {
+          "actor": "administrator",
+          "kind": "queue.contains",
+          "queueKind": "amendment-finalized"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.contains",
+          "queueKind": "amendment-finalized"
+        },
+        {
+          "actor": "teacher",
+          "kind": "queue.contains",
+          "queueKind": "amendment-finalized"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "ard.amendment_recorded"
+        }
+      ]
+    },
+    {
+      "id": "02-admin-to-compliance",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/admin/compliance"
+    },
+    {
+      "id": "03-only-admin-changed",
+      "kind": "snapshot"
+    },
+    {
+      "id": "04-cm-to-meetings",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/meetings"
+    },
+    {
+      "id": "05-only-cm-changed",
+      "kind": "snapshot"
+    }
+  ]
+}

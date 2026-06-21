@@ -1,0 +1,27 @@
+{
+  "name": "@plugin/plugin-iep-meeting",
+  "version": "0.0.0",
+  "private": true,
+  "description": "IEP meeting plugin — the ARD lifecycle. Owns the §300.322 workflow (proposed → notice_pending → in_meeting → reconciled → adjourned_recording → active) bound to @plugin/workflow via the framework's stateMachines primitive. Signatures are collected on the IEP body (iep.signAsRole), which dispatches signatures_complete back to this machine.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.18.0"
+  }
+}

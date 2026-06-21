@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`tranche-2.9 extension surface > matches the committed extension-graph snapshot 1`] = `
+{
+  "extensionIds": [
+    "help:core/pages",
+    "layout:core/app",
+    "nav-item:audiences/audiences",
+    "nav-item:directory/directory",
+    "nav-item:example/gates",
+    "nav-item:personas/personas",
+    "nav-item:routing/routing",
+    "nav-item:templates/templates",
+    "nav:core/app",
+    "routes:core/app",
+  ],
+  "navItems": [
+    {
+      "href": "/admin/audiences",
+      "label": "Audiences",
+      "order": 20,
+      "routeRefId": null,
+      "section": "Config",
+    },
+    {
+      "href": "/admin/directory",
+      "label": "Directory",
+      "order": 30,
+      "routeRefId": null,
+      "section": "System",
+    },
+    {
+      "href": "/admin/gates",
+      "label": "Gates",
+      "order": 10,
+      "routeRefId": null,
+      "section": "Config",
+    },
+    {
+      "href": "/admin/personas",
+      "label": "Personas",
+      "order": 50,
+      "routeRefId": null,
+      "section": "Config",
+    },
+    {
+      "href": "/admin/routing",
+      "label": "Routing",
+      "order": 40,
+      "routeRefId": null,
+      "section": "Config",
+    },
+    {
+      "href": "/admin/templates",
+      "label": "Templates",
+      "order": 30,
+      "routeRefId": null,
+      "section": "Config",
+    },
+  ],
+}
+`;

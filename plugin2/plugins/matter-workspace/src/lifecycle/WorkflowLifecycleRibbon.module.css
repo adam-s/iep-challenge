@@ -1,0 +1,147 @@
+/*
+ * WorkflowLifecycleRibbon — horizontal stepper for a workflow's
+ * lifecycle. Past states render with a filled accent dot, current
+ * with a ring + soft pulse, future with a hairline ring. Terminal
+ * tiles override the rest of the sequence.
+ *
+ * Visual posture: Editorial Minimalism. Hairline connectors,
+ * accent for past+current, muted for future. No drop shadows, no
+ * gradients.
+ */
+
+.root {
+  --ribbon-dot: 14px;
+  --ribbon-rail: 1px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  position: relative;
+}
+
+.connectorRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--ribbon-dot);
+}
+
+.connector {
+  flex: 1 1 0;
+  height: var(--ribbon-rail);
+  background: var(--ui-hairline);
+}
+
+.connectorFilled {
+  background: var(--ui-accent);
+}
+
+.connectorHidden {
+  background: transparent;
+}
+
+.dot {
+  width: var(--ribbon-dot);
+  height: var(--ribbon-dot);
+  border-radius: 999px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  flex-shrink: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-surface);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dotPast {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.dotCurrent {
+  background: var(--ui-surface);
+  border: 2px solid var(--ui-accent);
+  box-shadow: 0 0 0 4px var(--ui-accent-soft);
+}
+
+.dotTerminalSuccess {
+  background: var(--ui-success);
+  border-color: var(--ui-success);
+}
+
+.dotTerminalAlarm {
+  background: var(--ui-danger-strong);
+  border-color: var(--ui-danger-strong);
+}
+
+.dotTerminalNeutral {
+  background: var(--ui-ink-soft);
+  border-color: var(--ui-ink-soft);
+}
+
+.label {
+  font-family: var(--ui-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ui-muted);
+  text-align: center;
+  line-height: 1.25;
+  padding: 0 2px;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+.labelCurrent {
+  color: var(--ui-ink);
+}
+
+.labelTerminalSuccess {
+  color: var(--ui-success);
+}
+
+.labelTerminalAlarm {
+  color: var(--ui-danger-strong);
+}
+
+.labelTerminalNeutral {
+  color: var(--ui-ink-soft);
+}
+
+.stamp {
+  font-family: var(--ui-font-mono);
+  font-size: 10px;
+  color: var(--ui-subtle);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.terminalTile {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0;
+}

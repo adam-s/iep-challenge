@@ -1,0 +1,60 @@
+{
+  "name": "@plugin/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin-first framework \u2014 workspace root. See temp/plugin-first-app-design.md and temp/plugin-first-implementation-plan.md.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings 0",
+    "docs:build": "pnpm --filter @plugin/docs-site build",
+    "docs:generate": "pnpm --filter @plugin/docs-site generate",
+    "docs:start": "pnpm --filter @plugin/docs-site start",
+    "storybook": "pnpm --filter @plugin/storybook storybook",
+    "storybook:build": "pnpm --filter @plugin/storybook storybook:build",
+    "demo": "tsx scripts/inspect.ts",
+    "new-plugin": "node scripts/new-plugin.mjs",
+    "new-module": "node scripts/new-module.mjs"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-expression": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/audiences-module-rights-graph": "workspace:*",
+    "@plugin/templates-module-markdown": "workspace:*",
+    "@plugin/plugin-audiences": "workspace:*",
+    "@plugin/plugin-consumer": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/plugin-admin-provisioning": "workspace:*",
+    "@plugin/plugin-example": "workspace:*",
+    "@plugin/plugin-feed": "workspace:*",
+    "@plugin/plugin-meetings": "workspace:*",
+    "@plugin/plugin-meetings-config": "workspace:*",
+    "@plugin/plugin-personas": "workspace:*",
+    "@plugin/plugin-routing": "workspace:*",
+    "@plugin/plugin-templates": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/service-auth": "workspace:*",
+    "@plugin/service-cache": "workspace:*",
+    "@plugin/service-root-health": "workspace:*",
+    "@plugin/service-scheduler": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.18.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
+}

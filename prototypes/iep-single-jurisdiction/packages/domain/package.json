@@ -1,0 +1,51 @@
+{
+  "name": "@iep/domain",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./debug": "./src/debug.ts",
+    "./acts": "./src/acts.ts",
+    "./rights": "./src/rights/index.ts",
+    "./machines": "./src/machines/index.ts",
+    "./messaging": "./src/messaging/index.ts",
+    "./pwn": "./src/pwn/index.ts",
+    "./ard": "./src/ard/index.ts",
+    "./disclosure": "./src/disclosure/index.ts",
+    "./deadlines": "./src/deadlines/index.ts",
+    "./evaluations": "./src/evaluations/index.ts",
+    "./discipline": "./src/discipline/index.ts",
+    "./transfer": "./src/transfer/index.ts",
+    "./transition": "./src/transition/index.ts",
+    "./alt-assessment": "./src/alt-assessment/index.ts",
+    "./service-basis": "./src/service-basis/index.ts",
+    "./lre": "./src/lre/index.ts",
+    "./sai": "./src/sai/index.ts",
+    "./eligibility": "./src/eligibility/index.ts",
+    "./consent": "./src/consent/index.ts",
+    "./surrogate": "./src/surrogate/index.ts",
+    "./supplements": "./src/supplements/index.ts",
+    "./section504": "./src/section504/index.ts",
+    "./resources": "./src/resources/index.ts",
+    "./differentiation": "./src/differentiation/index.ts",
+    "./forms": "./src/forms/index.ts",
+    "./display": "./src/display/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^4.1.5"
+  },
+  "dependencies": {
+    "xstate": "^5.31.0",
+    "zod": "^4.4.3"
+  }
+}

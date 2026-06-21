@@ -1,0 +1,34 @@
+{
+  "name": "@plugin/plugin-routing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Routing plugin — event_type → [(audience, template)] mapping. Owns the `routing` config section + routingApiRef. Consumes audiencesApiRef + templatesApiRef to resolve members and render bodies.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-audiences": "workspace:*",
+    "@plugin/plugin-templates": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  }
+}

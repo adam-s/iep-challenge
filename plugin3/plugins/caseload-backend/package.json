@@ -1,0 +1,42 @@
+{
+  "name": "@keystone/plugin-caseload-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The caseload aggregator. A createBackendPlugin that resolves the signed-in principal's roster of matters (the spine, gated by matterReadPolicy) and serves it over a tRPC `list` query, after letting registered CaseloadContributors enrich each row. Owns the caseload.contributors ExtensionPoint that domain plugins fill via createBackendModule \u2014 the aggregator never imports them. Injects matter + directory services; reads in batch (no N+1).",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-caseload-common": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-document-common": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/dev-tools": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

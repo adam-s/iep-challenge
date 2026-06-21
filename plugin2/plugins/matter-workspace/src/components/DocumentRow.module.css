@@ -1,0 +1,83 @@
+/*
+ * DocumentRow — the canonical "Document in a list" row. Shape matches
+ * MatterListPage row + PeopleListPage row (CSS Grid, 10px/16px
+ * padding, border-top separator with first-child:none, hover tint on
+ * the same element that owns selected-state bg). One layout convention
+ * across every table-row surface in the app.
+ */
+
+.row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 90px 110px;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  border-left: 2px solid transparent;
+  color: var(--ui-ink);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.row + .row {
+  border-top: 1px solid var(--ui-hairline-soft, var(--ui-hairline));
+}
+
+.row:hover {
+  background: var(--ui-canvas-soft);
+}
+
+.row:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.row[data-selected="true"],
+.row[data-selected="true"]:hover {
+  background: var(--ui-accent-soft);
+  border-left-color: var(--ui-accent);
+}
+
+.glyph {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badgeSlot {
+  justify-self: start;
+}
+
+.date {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

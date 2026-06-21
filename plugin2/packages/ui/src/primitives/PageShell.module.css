@@ -1,0 +1,44 @@
+/*
+ * PageShell — the ONE outer container every plugin page uses.
+ *
+ * Outer is hidden-overflow so nothing pushes past viewport. The body
+ * slot defaults to scrolling (simple pages); shell-shaped pages opt
+ * out via data-scrollable="false" so per-column scroll regions can
+ * activate inside.
+ */
+
+.shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.body[data-scrollable="true"] {
+  overflow: auto;
+}
+
+.body[data-scrollable="false"] {
+  overflow: hidden;
+}
+
+/* width="reading" — cap + center the content column at the shared
+ * reading measure. Switches off the row-flex (used by full-bleed shell
+ * pages) so the single content child can center via margin-inline. */
+.body[data-width="reading"] {
+  display: block;
+}
+
+.body[data-width="reading"] > * {
+  max-width: var(--ui-page-measure-reading);
+  margin-inline: auto;
+}

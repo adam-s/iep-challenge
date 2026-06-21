@@ -1,0 +1,81 @@
+/*
+ * TextInput — the bordered text-input shell. Used by FilterBar
+ * (search slot) and the future global search. Pickers (DocumentPicker,
+ * RecipientPicker) use a different chip-input pattern with similar
+ * outer chrome — TODO: lift their wrapper to a shared shape when a
+ * third callsite appears.
+ */
+
+.shell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--ui-control-h-md);
+  padding: 0 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: var(--ui-radius-md);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.shell:hover {
+  border-color: var(--ui-hairline);
+  background: var(--ui-canvas-soft);
+}
+
+.shell:focus-within {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px var(--ui-accent-soft);
+  background: var(--ui-surface);
+}
+
+.leadingSlot,
+.trailingSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ui-muted);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.input::placeholder {
+  color: var(--ui-muted);
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  border-radius: var(--ui-radius-pill);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.clearButton:hover {
+  color: var(--ui-ink);
+  background: var(--ui-canvas-soft-2);
+}
+
+.clearButton:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}

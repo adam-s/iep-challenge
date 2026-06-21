@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/service-cache",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin framework — cache service (key-value with TTL). In-memory backend now; Redis-backed swap-in lands later.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,10 @@
+/*
+ * EmptyState — centered "no results" panel for list surfaces. Used
+ * inside the list card below FilterBar when the filtered set is
+ * zero items.
+ */
+
+.root {
+  padding: 32px 16px;
+  text-align: center;
+}

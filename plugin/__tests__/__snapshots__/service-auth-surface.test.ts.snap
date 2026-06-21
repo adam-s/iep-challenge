@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`@plugin/service-auth surface > exports the expected public names 1`] = `
+[
+  "DevPersonaSwitcher",
+]
+`;

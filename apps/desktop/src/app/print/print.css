@@ -1,0 +1,301 @@
+/*
+ * Print stylesheet for /print/reports/*.
+ * Letter paper, 0.5in × 0.6in margins. Honored by Electron's
+ * printToPDF when `preferCSSPageSize: true` is passed.
+ *
+ * All colors come from globals.css design tokens — never hex.
+ * That way the screen and the printed page share one palette and
+ * token shifts apply uniformly.
+ */
+
+@page {
+  size: Letter;
+  margin: 0.5in 0.6in;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+.report-root {
+  width: 100%;
+}
+
+/* ---- recurring footer (page X of Y) ----
+ *
+ * Chromium repeats `position: fixed` elements on every page during
+ * PDF render. `bottom: 0` anchors it to the bottom of the content
+ * area on each page; negative bottoms render outside the printable
+ * region and the counter functions don't resolve. `@page margin-bottom`
+ * is sized to leave room for the strip (0.5in margin > the strip's
+ * ~0.25in height).
+ */
+
+.report-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0.25in;
+  font-size: 8pt;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.25pt solid var(--color-hairline);
+  padding-top: 4pt;
+  background: var(--color-surface);
+}
+
+.report-footer .report-footer-pages::after {
+  content: "Page " counter(page) " of " counter(pages);
+}
+
+/* Leave room above the footer so content never collides with it. */
+.report-root {
+  padding-bottom: 0.4in;
+}
+
+/* ---- cells ---- */
+
+.report-cell {
+  break-inside: avoid;
+  margin-bottom: 18pt;
+}
+
+.report-cell-header {
+  margin-bottom: 8pt;
+}
+
+.report-cell-eyebrow {
+  font-size: 8.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.report-cell-eyebrow .report-cell-count {
+  margin-left: 6pt;
+  font-weight: 500;
+  color: var(--color-subtle);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.report-cell-title {
+  margin-top: 2pt;
+  font-size: 14pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.report-cell-sub {
+  margin-top: 2pt;
+  font-size: 10pt;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.report-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-ink {
+  color: var(--color-ink);
+}
+
+/* ---- student header ---- */
+
+.report-student-header {
+  border-bottom: 0.5pt solid var(--color-hairline);
+  padding-bottom: 12pt;
+  margin-bottom: 18pt;
+}
+
+.report-student-name {
+  font-size: 20pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.report-student-meta {
+  margin-top: 2pt;
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10pt;
+  color: var(--color-muted);
+}
+
+.report-period-row {
+  margin-top: 8pt;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+  color: var(--color-muted);
+}
+
+/* ---- trajectory ---- */
+
+.report-trajectory-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14pt;
+  font-size: 9.5pt;
+  color: var(--color-muted);
+  margin: 6pt 0 10pt;
+}
+
+.report-trajectory-meta span {
+  font-variant-numeric: tabular-nums;
+}
+
+.report-trajectory-chart {
+  width: 100%;
+  /* SVG charts print natively; no rasterization step needed. */
+}
+
+/* ---- captures table ---- */
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  table-layout: fixed;
+}
+
+/*
+ * Explicit column widths so the table doesn't sprawl with dead space
+ * when the captured-by column is short. Date is fixed-width (10 chars
+ * mono); score sized to fit the longest unit label ("100%" / "120/min").
+ */
+.report-table col.report-col-date {
+  width: 1.4in;
+}
+.report-table col.report-col-score {
+  width: 0.9in;
+}
+.report-table col.report-col-by {
+  width: auto;
+}
+
+.report-table thead {
+  display: table-header-group; /* repeats on every page if table breaks */
+}
+
+.report-table th {
+  text-align: left;
+  font-size: 8.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  padding: 4pt 8pt 4pt 0;
+  border-bottom: 0.5pt solid var(--color-hairline);
+}
+
+.report-table th.report-th-score,
+.report-table td.report-td-score {
+  text-align: right;
+  padding-right: 14pt;
+}
+
+.report-table td {
+  padding: 4pt 8pt 4pt 0;
+  border-bottom: 0.25pt solid var(--color-hairline);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.report-table tr {
+  break-inside: avoid;
+}
+
+.report-empty {
+  font-size: 9.5pt;
+  color: var(--color-muted);
+  font-style: italic;
+  padding: 6pt 0;
+}
+
+/* ---- narrative ---- */
+
+.report-narrative p {
+  margin: 0;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+/* ---- signature line ----
+ *
+ * Signatures stick to whatever cell precedes them so a stray
+ * signature line never lands alone on a continuation page. If the
+ * group of signatures doesn't fit on the current page, all of them
+ * move together rather than splitting.
+ */
+
+.report-signature {
+  margin-top: 28pt;
+  break-before: avoid;
+}
+.report-signature + .report-signature {
+  margin-top: 16pt;
+}
+
+.report-signature-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+}
+
+.report-signature-line {
+  border-top: 0.5pt solid var(--color-ink);
+  width: 4in;
+}
+
+.report-signature-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 4in;
+  font-size: 9pt;
+}
+
+.report-signature-date {
+  color: var(--color-muted);
+}
+
+.report-signature-rule {
+  display: inline-block;
+  margin-left: 4pt;
+  border-bottom: 0.5pt solid var(--color-ink);
+  width: 1in;
+  height: 1pt;
+  vertical-align: bottom;
+}
+
+/* ---- page break ---- */
+
+.report-page-break {
+  break-before: page;
+  height: 0;
+}
+
+/* ---- print media branch ---- */
+
+@media print {
+  body {
+    background: var(--color-surface);
+  }
+}

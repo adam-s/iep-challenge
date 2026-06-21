@@ -1,0 +1,91 @@
+/*
+ * ActivityFeed — avatar-led activity rows grouped by day.
+ *
+ * Brought into conformity with PersonChip row + MessageBubble per the
+ * audit's similarity principle (§1.3). Every "who did X" surface in
+ * the app now uses an avatar as the identity affordance; the activity
+ * feed previously used a tiny accent dot instead, which made it look
+ * structurally different from the rest of the app.
+ *
+ * Spacing on the 12px (avatar→body) + 12px (item→item) + 16px (day→day)
+ * rhythm — same gap values as PersonChip row + MessageBubble.
+ */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dayGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.itemListItem {
+  list-style: none;
+}
+
+.itemLink {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: var(--ui-radius-md);
+  transition: background-color 0.12s ease;
+}
+
+.itemLink:hover {
+  background: var(--ui-canvas-soft-2);
+}
+
+.itemLink:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.line {
+  margin: 0;
+}
+
+.actorName {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ui-ink);
+}
+
+.footer {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: 0.04em;
+  color: var(--ui-subtle);
+}

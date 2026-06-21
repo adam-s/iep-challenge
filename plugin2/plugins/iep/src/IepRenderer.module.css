@@ -1,0 +1,82 @@
+/*
+ * IepRenderer — federal-floor body renderer for the IEP document.
+ * Visual rhythm: 24 between top-level sections, 8 within. Borderless
+ * list rows use a 2px accent-left rule + 12 padding to chunk goals /
+ * services / accommodations visually without being noisy.
+ *
+ * Persona register dispatch lives in IepRenderer.tsx; this module is
+ * shape only.
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: 0.04em;
+  color: var(--ui-muted);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listItem {
+  border-left: 2px solid var(--ui-hairline);
+  padding-left: 12px;
+}
+
+.listItemTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.listItemDetail {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+/* Matches the KeyValueField prose-value empty (13/1.6, ink-soft, roman) so
+   every empty IEP section reads identically — list sections used to render
+   the placeholder italic while the KeyValueField sections rendered it roman. */
+.empty {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ui-ink-soft);
+}
+
+.placementNote {
+  color: var(--ui-muted);
+}
+
+.placementExplanation {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ui-ink-soft);
+}

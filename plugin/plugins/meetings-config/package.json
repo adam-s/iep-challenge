@@ -1,0 +1,32 @@
+{
+  "name": "@plugin/plugin-meetings-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Meetings config plugin — 8 layered sections (district, roles, factors, gates, pwn-fields, timelines, terminology, citations) lifted from apps/meetings/config/. Per D-0022, federal/state/district inheritance flows through the framework Resolver; this plugin only owns the schemas.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  }
+}

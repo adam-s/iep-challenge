@@ -1,0 +1,47 @@
+/*
+ * Badge — small rounded state-label chip.
+ *
+ * One layout shape; tone variants supply the bg + fg colors. See
+ * audit §2.3 (radius scale: 4) and §2.5 (color tokens).
+ *
+ * Typography binds to the "meta" role at the component level; fontWeight
+ * raised to 500 because Badges are state signals, not metadata captions.
+ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.tone-info {
+  background: var(--ui-data-soft);
+  color: var(--ui-data);
+}
+.tone-warn {
+  background: var(--ui-warn-soft);
+  color: var(--ui-warn);
+}
+.tone-accent {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-deep);
+}
+.tone-success {
+  background: var(--ui-success-soft);
+  color: var(--ui-success);
+}
+.tone-muted {
+  background: var(--ui-canvas-soft-2);
+  color: var(--ui-ink-soft);
+}
+.tone-danger {
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger);
+}

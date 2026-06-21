@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "section_504_plans_one_per_student" ON "section_504_plans" USING btree ("student_id");

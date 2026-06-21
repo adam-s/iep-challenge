@@ -1,0 +1,19 @@
+{
+  "name": "@keystone/debug",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Unified DEBUG logging — console (cyan) + a single tailable file at /tmp/keystone-debug/debug-<date>.log so logs from every process converge. Lazy data factories. Node-only. Lifted from plugin2's debug package so dev logging is contained inside plugin3.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

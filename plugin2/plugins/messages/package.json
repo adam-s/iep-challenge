@@ -1,0 +1,40 @@
+{
+  "name": "@plugin/plugin-messages",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Messages — communications Document type. Plugin-owned msg_recipients table for per-recipient state (read/pinned/snoozed/archived); profile.threadRootDocumentId for threading. Exposes messageApiRef so other plugins (PWN, IEP, modified-lesson) send messages without coupling to message internals. See plugin2/temp/messaging-design.md.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/debug": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/matter": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "drizzle-orm": "^0.36.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

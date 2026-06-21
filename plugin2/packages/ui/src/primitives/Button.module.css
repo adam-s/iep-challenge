@@ -1,0 +1,49 @@
+/*
+ * Button — three variants share layout; variant supplies bg + fg + border.
+ *
+ * Audit §1.7 (Fitts's law): consistent target size matters. Min height
+ * 36px (8 + 20 + 8) per the 8px-grid scale.
+ *
+ * Padding 8/14 (per audit §2.1 — group padding).
+ * Radius 6 (per audit §2.3 — input/button scale).
+ */
+
+.button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.button:not(:disabled):hover {
+  filter: brightness(0.97);
+}
+
+.primary {
+  background: var(--ui-accent);
+  color: var(--ui-surface);
+  border: 1px solid var(--ui-accent);
+}
+
+.secondary {
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-hairline);
+}
+
+.danger {
+  background: var(--ui-surface);
+  color: var(--ui-danger);
+  border: 1px solid var(--ui-hairline);
+}

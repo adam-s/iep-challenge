@@ -1,0 +1,1 @@
+ALTER TABLE "ard_decisions" ALTER COLUMN "meeting_id" DROP NOT NULL;

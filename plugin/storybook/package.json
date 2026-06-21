@@ -1,0 +1,33 @@
+{
+  "name": "@plugin/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Storybook for the plugin framework — live catalog of every @plugin/ui primitive + plugin domain composer. Tandem with docs-site/ (narrative) — storybook is the visual reference; docs-site is the prose.",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --no-open",
+    "storybook:build": "storybook build --output-dir build",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/ui": "workspace:*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@plugin/plugin-feed": "workspace:*",
+    "@plugin/plugin-meetings": "workspace:*",
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/addon-themes": "^8.6.14",
+    "@storybook/react": "^8.6.14",
+    "@storybook/react-vite": "^8.6.14",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "storybook": "^8.6.14",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

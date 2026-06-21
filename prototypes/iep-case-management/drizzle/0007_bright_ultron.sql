@@ -1,0 +1,1 @@
+ALTER TABLE "iep_versions" ADD COLUMN "metadata" jsonb DEFAULT '{}'::jsonb NOT NULL;

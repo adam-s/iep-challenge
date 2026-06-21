@@ -1,0 +1,51 @@
+/*
+ * Composer — new message / reply / replyAll / forward form.
+ *
+ * Audit alignment:
+ *   card padding 16/18 (audit §2.1), radius 8 (§2.3)
+ *   field stack gap 12 (between fields), 6 (label-to-input)
+ *   textarea padding 10/12, radius 6 (input scale)
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.textarea {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--ui-ink-soft);
+  padding: 10px 12px;
+  border: 1px solid var(--ui-hairline);
+  border-radius: 6px;
+  background: var(--ui-canvas);
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

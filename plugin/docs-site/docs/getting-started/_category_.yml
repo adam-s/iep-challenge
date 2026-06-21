@@ -1,0 +1,11 @@
+position: 2
+label: Getting started
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /getting-started/generated-index
+  title: Getting started
+  description: Install the workspace, scaffold a new plugin or module, run the host.
+customProps:
+  description: Install the workspace, scaffold a new plugin or module, run the host.

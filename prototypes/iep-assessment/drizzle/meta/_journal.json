@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1778343047222,
+      "tag": "0000_military_katie_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1778343071900,
+      "tag": "0001_timescale_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1778346556786,
+      "tag": "0002_glorious_golden_guardian",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1778346572574,
+      "tag": "0003_timescale_aggregates",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1778355930909,
+      "tag": "0004_support_obligations_and_dashboard",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1778357604143,
+      "tag": "0005_eligibility_multi_select",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+/*
+ * MessageBubble — thread bubble + comment bubble share one shape.
+ *
+ * Audit §2.3 (border-radius 8 for cards), §2.1 (padding 12/14).
+ * Unread accent: 3px left border per audit §2.4.
+ */
+
+.bubble {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-hairline);
+  border-left: 3px solid var(--ui-hairline);
+}
+
+.bubble--unread {
+  border-left-color: var(--ui-accent);
+}
+
+.bg-surface {
+  background: var(--ui-surface);
+}
+
+.bg-canvas-soft {
+  background: var(--ui-canvas-soft);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timestamp {
+  margin-left: auto;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.footer {
+  margin-top: 4px;
+}

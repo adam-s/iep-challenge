@@ -1,0 +1,120 @@
+{
+  "id": "evaluation-pipeline-v1",
+  "title": "Evaluation pipeline — initial FIE through eligibility",
+  "cast": ["admin", "case_manager", "teacher", "guardian"],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-evaluations",
+      "kind": "navigate",
+      "actor": "admin",
+      "path": "/evaluations"
+    },
+    {
+      "id": "00c-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00d-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-cm-to-new-eval",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/evaluations/new"
+    },
+    {
+      "id": "02-cm-creates-evaluation",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.create" },
+      "values": {
+        "studentId": "label:Ada Lovelace",
+        "evaluationType": "initial_fie",
+        "consentReceivedAt": "2026-05-15"
+      }
+    },
+    {
+      "id": "03-everyone-renders",
+      "kind": "snapshot",
+      "expect": [
+        { "actor": "admin",        "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "case_manager", "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "teacher",      "kind": "queue.contains", "queueKind": "evaluation-consent_pending" },
+        { "actor": "guardian",     "kind": "queue.contains", "queueKind": "evaluation-consent_pending" }
+      ]
+    },
+    {
+      "id": "04-cm-transition-in-progress",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.transition", "intent": "in_progress" }
+    },
+    {
+      "id": "04b-cm-records-assessment",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.record-assessment" },
+      "values": {
+        "kind": "psychological",
+        "instrument": "WISC-V",
+        "conductedAt": "2026-05-15"
+      }
+    },
+    {
+      "id": "05-cm-transition-report-drafted",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.transition", "intent": "report_drafted" }
+    },
+    {
+      "id": "05a-cm-opens-reed",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.start-reed" }
+    },
+    {
+      "id": "05b-cm-records-reed",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.record-reed" },
+      "values": {
+        "reed_area_cognitive_decision": "no_additional_data_needed"
+      }
+    },
+    {
+      "id": "06-cm-transition-report-finalized",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.transition", "intent": "report_finalized" }
+    },
+    {
+      "id": "07-cm-eligibility-determined",
+      "kind": "act",
+      "actor": "case_manager",
+      "act": { "name": "evaluation.transition", "intent": "eligibility_determined" },
+      "values": {
+        "eligibilityOutcome": "Eligible — Specific Learning Disability under §300.8(c)(10). Determination by the IEP team based on the evaluation findings."
+      }
+    },
+    {
+      "id": "08-final-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        { "actor": "admin",        "kind": "queue.contains", "queueKind": "evaluation-eligibility_determined" },
+        { "actor": "case_manager", "kind": "queue.contains", "queueKind": "evaluation-eligibility_determined" },
+        { "actor": "teacher",      "kind": "queue.contains", "queueKind": "evaluation-eligibility_determined" },
+        { "actor": "guardian",     "kind": "queue.contains", "queueKind": "evaluation-eligibility_determined" }
+      ]
+    }
+  ]
+}

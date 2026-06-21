@@ -1,0 +1,61 @@
+{
+  "id": "admin-assigns-case-manager-v1",
+  "title": "Admin grants a case-manager role",
+  "cast": ["admin", "case_manager", "teacher", "guardian"],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-cm-to-evaluations",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/evaluations"
+    },
+    {
+      "id": "00c-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00d-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-admin-to-roles-new",
+      "kind": "navigate",
+      "actor": "admin",
+      "path": "/roles/new"
+    },
+    {
+      "id": "02-admin-grants-case-manager",
+      "kind": "act",
+      "actor": "admin",
+      "act": { "name": "role.grant" },
+      "values": {
+        "personId": "label:Tina Teacher <seed-teacher@example.test>",
+        "role": "case_manager",
+        "scopeKind": "district"
+      }
+    },
+    {
+      "id": "03-everyone-renders-after-grant",
+      "kind": "snapshot"
+    },
+    {
+      "id": "04-admin-to-roles-list",
+      "kind": "navigate",
+      "actor": "admin",
+      "path": "/roles"
+    },
+    {
+      "id": "05-final-snapshot",
+      "kind": "snapshot"
+    }
+  ]
+}

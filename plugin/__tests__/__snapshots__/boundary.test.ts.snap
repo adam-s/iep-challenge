@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`workspace boundary rule — no sibling-plugin imports except seams > permitted sibling imports match the committed snapshot 1`] = `
+[
+  "plugins/admin-provisioning/src/pages/PeoplePage.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/admin-provisioning/src/pages/PeopleWorkspace.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/admin-provisioning/src/pages/StudentsPage.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/admin-provisioning/src/pages/StudentsPage.tsx -> @plugin/plugin-meetings/apiRefs",
+  "plugins/admin-provisioning/src/pages/StudentsWorkspace.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/admin-provisioning/src/pages/StudentsWorkspace.tsx -> @plugin/plugin-meetings/apiRefs",
+  "plugins/audiences-module-rights-graph/src/index.ts -> @plugin/plugin-audiences/extensionPoints",
+  "plugins/consumer/src/index.ts -> @plugin/plugin-example/apiRefs",
+  "plugins/consumer/src/index.ts -> @plugin/plugin-example/extensionPoints",
+  "plugins/feed/src/pages/InboxPage.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/meetings/src/calendarPush.ts -> @plugin/plugin-calendar/apiRefs",
+  "plugins/meetings/src/components/AuditTrail.stories.tsx -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/components/AuditTrail.tsx -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/feedPush.ts -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/index.ts -> @plugin/plugin-calendar/apiRefs",
+  "plugins/meetings/src/index.ts -> @plugin/plugin-directory/apiRefs",
+  "plugins/meetings/src/index.ts -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/pages/AuditPage.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/meetings/src/pages/AuditPage.tsx -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/pages/StudentDetailPage.tsx -> @plugin/plugin-directory/apiRefs",
+  "plugins/meetings/src/pages/StudentDetailPage.tsx -> @plugin/plugin-feed/apiRefs",
+  "plugins/meetings/src/pages/TodayPage.tsx -> @plugin/plugin-calendar/apiRefs",
+  "plugins/routing/src/index.ts -> @plugin/plugin-audiences/apiRefs",
+  "plugins/routing/src/index.ts -> @plugin/plugin-templates/apiRefs",
+  "plugins/templates-module-markdown/src/index.ts -> @plugin/plugin-templates/extensionPoints",
+]
+`;

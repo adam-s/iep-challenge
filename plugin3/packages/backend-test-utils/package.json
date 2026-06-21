@@ -1,0 +1,23 @@
+{
+  "name": "@keystone/backend-test-utils",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test helpers for backend plugins. bootTestBackend boots a real createBackend (ephemeral port, in-memory SQLite), adds the given features, and hands out persona-scoped tRPC clients driven through app.fetch (no socket needed for the call). The cross-role harness: boot once, get a staff client + a parent client, prove A-writes-B-reads and wrong-role-denied. Sibling to frontend-test-utils.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@trpc/client": "^11.0.0"
+  }
+}

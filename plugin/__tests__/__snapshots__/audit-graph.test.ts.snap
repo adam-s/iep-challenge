@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`audit channel graph > matches the committed audit-channels snapshot 1`] = `
+{
+  "audiences": [
+    "audiences.broadcast_sent",
+  ],
+  "consumer": [],
+  "example": [
+    "example.gate.severity_changed",
+  ],
+}
+`;

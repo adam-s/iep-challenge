@@ -1,0 +1,33 @@
+/*
+ * MessageRenderer — body renderer for the message Document type.
+ * Audit alignment: gap 16 between sections, 12 above divider, hairline
+ * border-top, accent-deep link color.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.body {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.threadLink {
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.openThreadLink {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ui-accent-deep);
+  text-decoration: none;
+}
+
+.openThreadLink:hover {
+  text-decoration: underline;
+}

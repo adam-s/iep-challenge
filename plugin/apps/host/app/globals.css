@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "@plugin/ui/tokens.css";
+@source "../node_modules/@plugin/ui/src/**/*.{ts,tsx}";
+@source "../../../plugins/**/src/**/*.{ts,tsx}";
+
+/*
+ * Iter 80y — wire every --ui-* token into the Tailwind 4 @theme
+ * namespace so utility classes resolve directly to design tokens.
+ * Before this block: `style={{ color: "var(--ui-muted)" }}` was the
+ * only way to use a token; after, `text-muted` (etc.) is a real
+ * utility. This unlocks the primitives extracted in Phase AA and
+ * lets the migrations in Phase BB delete the bulk of inline-style
+ * blocks.
+ *
+ * Naming convention: drop the `ui-` prefix when adding to @theme
+ * because Tailwind already namespaces by category (`--color-*`,
+ * `--text-*`, `--tracking-*`, `--radius-*`, `--spacing-*`). So
+ * `--ui-muted` → `--color-muted` → class `text-muted` / `bg-muted` /
+ * `border-muted`.
+ *
+ * Custom token categories (no Tailwind built-in to clash with):
+ *   --color-*    — every --ui-{canvas, surface, ink, muted, accent, …}
+ *   --text-*     — text-scale (label, meta, body, title, hero, …)
+ *                  Tailwind built-ins (sm/base/lg/xl/2xl) are still
+ *                  available; ours add named alternatives.
+ *   --tracking-* — eyebrow / tight letter-spacing
+ *   --radius-*   — Tailwind 4 ships rounded-md (0.375rem) as a default;
+ *                  we override with our 6px token to make `rounded-md`
+ *                  resolve to --ui-radius-md across the codebase.
+ *   --spacing-*  — Tailwind 4 default is 0.25rem step (4px). We
+ *                  add SEMANTIC names (tight/related/section/block/
+ *                  region) without overriding the numeric step.
+ */
+@theme {
+  /* ---- Colors --------------------------------------------------- */
+  --color-canvas: var(--ui-canvas);
+  --color-surface: var(--ui-surface);
+  --color-canvas-soft: var(--ui-canvas-soft);
+  --color-canvas-soft-2: var(--ui-canvas-soft-2);
+
+  --color-ink: var(--ui-ink);
+  --color-ink-soft: var(--ui-ink-soft);
+  --color-muted: var(--ui-muted);
+  --color-subtle: var(--ui-subtle);
+
+  --color-hairline: var(--ui-hairline);
+  --color-hairline-soft: var(--ui-hairline-soft);
+
+  --color-accent: var(--ui-accent);
+  --color-accent-strong: var(--ui-accent-strong);
+  --color-accent-deep: var(--ui-accent-deep);
+  --color-accent-soft: var(--ui-accent-soft);
+  --color-accent-soft-border: var(--ui-accent-soft-border);
+  --color-accent-deep-soft: var(--ui-accent-deep-soft);
+
+  --color-warn: var(--ui-warn);
+  --color-warn-strong: var(--ui-warn-strong);
+  --color-warn-soft: var(--ui-warn-soft);
+  --color-warn-soft-border: var(--ui-warn-soft-border);
+
+  --color-success: var(--ui-success);
+  --color-success-strong: var(--ui-success-strong);
+  --color-success-deep: var(--ui-success-deep);
+  --color-success-soft: var(--ui-success-soft);
+  --color-success-soft-border: var(--ui-success-soft-border);
+
+  --color-danger: var(--ui-danger);
+  --color-danger-strong: var(--ui-danger-strong);
+  --color-danger-soft: var(--ui-danger-soft);
+  --color-danger-soft-border: var(--ui-danger-soft-border);
+
+  --color-data: var(--ui-data);
+  --color-data-strong: var(--ui-data-strong);
+  --color-data-soft: var(--ui-data-soft);
+  --color-data-soft-border: var(--ui-data-soft-border);
+
+  --color-info: var(--ui-info);
+
+  --color-slate-ui: var(--ui-slate);
+  --color-slate-ui-strong: var(--ui-slate-strong);
+  --color-slate-ui-soft: var(--ui-slate-soft);
+  --color-slate-ui-soft-border: var(--ui-slate-soft-border);
+
+  /* Sidebar palette (dark navy, scoped to the AppShell sidebar) */
+  --color-sidebar-bg: var(--ui-sidebar-bg);
+  --color-sidebar-bg-elev: var(--ui-sidebar-bg-elev);
+  --color-sidebar-bg-active: var(--ui-sidebar-bg-active);
+  --color-sidebar-ink: var(--ui-sidebar-ink);
+  --color-sidebar-ink-strong: var(--ui-sidebar-ink-strong);
+  --color-sidebar-muted: var(--ui-sidebar-muted);
+  --color-sidebar-hairline: var(--ui-sidebar-hairline);
+  --color-sidebar-badge-warn: var(--ui-sidebar-badge-warn);
+  --color-sidebar-badge-danger: var(--ui-sidebar-badge-danger);
+
+  /* ---- Text scale ---------------------------------------------- */
+  /* Each `--text-*` entry pairs the size with a leading via
+   * Tailwind 4's `--text-{name}--line-height` companion. Tailwind
+   * generates `text-{name}` → `font-size + line-height` in one
+   * utility class. */
+  --text-micro: var(--ui-text-micro);
+  --text-micro--line-height: var(--ui-text-micro-leading);
+
+  --text-label: var(--ui-text-label);
+  --text-label--line-height: var(--ui-text-label-leading);
+
+  --text-meta: var(--ui-text-meta);
+  --text-meta--line-height: var(--ui-text-meta-leading);
+
+  --text-body: var(--ui-text-body);
+  --text-body--line-height: var(--ui-text-body-leading);
+
+  --text-title: var(--ui-text-title);
+  --text-title--line-height: var(--ui-text-title-leading);
+
+  --text-subtitle: var(--ui-text-subtitle);
+  --text-subtitle--line-height: var(--ui-text-subtitle-leading);
+
+  --text-hero: var(--ui-text-hero);
+  --text-hero--line-height: var(--ui-text-hero-leading);
+
+  --text-display: var(--ui-text-display);
+  --text-display--line-height: var(--ui-text-display-leading);
+
+  /* ---- Tracking ----------------------------------------------- */
+  --tracking-eyebrow: var(--ui-tracking-eyebrow);
+  --tracking-tighter-ui: var(--ui-tracking-tight);
+
+  /* ---- Radius ------------------------------------------------- */
+  /* Override Tailwind's defaults so rounded-sm/md/lg resolve to
+   * our token values (4/6/8px) instead of Tailwind's (2/4/8px). */
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  /* Pill stays separate; Tailwind has `rounded-full` already. */
+
+  /* ---- Spacing ------------------------------------------------ */
+  /* NOTE on spacing: Tailwind 4's --spacing API takes a single
+   * base unit (default 0.25rem) and generates h-1/h-2/.../h-N from
+   * multiplication. Named --spacing-{name} entries DON'T produce
+   * h-{name} utilities. Use the matching numeric class:
+   *   --ui-gap-tight (8px)    → gap-2
+   *   --ui-gap-related (12px) → gap-3
+   *   --ui-gap-section (24px) → gap-6
+   *   --ui-gap-block (40px)   → gap-10
+   *   --ui-status-dot (8px)   → h-2 w-2
+   *   --ui-control-h-sm (28px)→ h-7
+   *   --ui-control-h-md (32px)→ h-8
+   *   --ui-control-h-lg (40px)→ h-10
+   *   --ui-avatar-size-sm (24px) → h-6 w-6
+   *   --ui-avatar-size-md (28px) → h-7 w-7
+   *   --ui-avatar-size-lg (44px) → h-11 w-11
+   * Tailwind defaults already match these byte-for-byte at the
+   * default 0.25rem base.
+   */
+}
+
+/*
+ * Iter 4 (IEP product loop): Geist Sans + Geist Mono are wired via
+ * `next/font/google` in app/layout.tsx and exposed as
+ * --font-geist-sans / --font-geist-mono CSS variables. We use them
+ * here as the primary family and let the system stack fall back
+ * during the brief first-paint window (next/font display: swap).
+ *
+ * The visualization strategy commits to these as the canonical
+ * fonts (Editorial Minimalism / Linear-style); the system stack
+ * survives as a graceful degradation only.
+ */
+html,
+body {
+  background: var(--ui-canvas);
+  color: var(--ui-ink);
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono,
+[class*="mono"] {
+  font-family: var(--font-geist-mono), ui-monospace, "SFMono-Regular",
+    "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New",
+    monospace;
+}
+

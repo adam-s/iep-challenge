@@ -1,0 +1,165 @@
+/*
+ * DocumentPage — every document type renders inside this shell.
+ *
+ * Audit alignment:
+ *   - main column padding 16/24/32 (page-body convention)
+ *   - article (body card) padding 28/32 with 8px radius (card scale)
+ *   - 18px gap inside the article (between body sections)
+ *   - 24px gap between cards
+ *   - 32px gutter between main column + MetadataColumn
+ */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body {
+  padding: 16px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.versionBanner {
+  border: 1px solid var(--ui-warn-border);
+  background: var(--ui-warn-soft);
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.returnLink {
+  color: var(--ui-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.grid {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.mainColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.article {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cardStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipientList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auditList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auditItem {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-ink-soft);
+}
+
+.auditActor {
+  font-weight: 500;
+  color: var(--ui-ink);
+}
+
+.auditFooter {
+  margin-top: 2px;
+}
+
+.versionList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.versionRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  background: transparent;
+  border-left: 2px solid transparent;
+}
+
+.versionRow:hover {
+  background: var(--ui-canvas-soft);
+}
+
+.versionRow:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.versionRow--selected {
+  background: var(--ui-accent-soft);
+  border-left-color: var(--ui-accent);
+}
+
+.versionRow--selected:hover {
+  background: var(--ui-accent-soft);
+}
+
+.versionLabel {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.versionLabel--accent {
+  font-weight: 600;
+}
+
+.versionMeta {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-subtle);
+}

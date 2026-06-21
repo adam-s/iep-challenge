@@ -1,0 +1,40 @@
+{
+  "name": "@plugin/plugin-feed",
+  "version": "0.0.0",
+  "private": true,
+  "description": "feed plugin — unified post store with push API",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.5.0"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.4",
+    "lucide-react": "^0.469.0"
+  }
+}

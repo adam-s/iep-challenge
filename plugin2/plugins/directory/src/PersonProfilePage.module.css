@@ -1,0 +1,64 @@
+/*
+ * PersonProfilePage — Shape A profile under a PageHeader.
+ *
+ * Body uses the same 24/32 gutter convention as PeopleListPage.
+ * Linked-matters list rows are a 2-column grid: relationship label
+ * (caps meta, fixed width so titles align) and matter title.
+ */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 32px;
+  max-width: 920px;
+  width: 100%;
+}
+
+.linkRow {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ui-hairline-soft, var(--ui-hairline));
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.linkRow:first-child {
+  border-top: none;
+}
+
+.linkRow:hover {
+  background: var(--ui-canvas-soft);
+}
+
+.linkRow:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.relationship {
+  color: var(--ui-muted);
+}
+
+.matterTitle {
+  color: var(--ui-ink);
+}
+
+.emptyState {
+  padding: 8px 12px 12px;
+  color: var(--ui-muted);
+}
+
+.editLink {
+  text-decoration: none;
+}

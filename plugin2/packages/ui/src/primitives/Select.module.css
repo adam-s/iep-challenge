@@ -1,0 +1,48 @@
+/*
+ * Select — styled native <select> with chevron indicator.
+ *
+ * Native control: full keyboard + screen-reader support, no popover
+ * positioning code to maintain. Chevron rendered via background-image
+ * so the height matches TextInput's --ui-control-h-md.
+ */
+
+.shell {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+  width: 100%;
+  padding: 8px 32px 8px 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ui-ink);
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -1px;
+  border-color: var(--ui-accent);
+}
+
+.select:disabled {
+  background: var(--ui-canvas-soft);
+  color: var(--ui-muted);
+  cursor: not-allowed;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ui-muted);
+}

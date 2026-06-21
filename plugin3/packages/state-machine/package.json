@@ -1,0 +1,30 @@
+{
+  "name": "@keystone/state-machine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The state-machine seam: defineFlow (xstate 5) + a Drizzle-backed snapshot store (FlowStore) that loads/advances/persists machine snapshots. Ported in spirit from plugin2's defineFlow + snapshotStore. A backend plugin owns its machine and drives it through FlowStore over coreServices.database.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "xstate": "^5.19.0"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "xstate": "^5.19.0"
+  }
+}

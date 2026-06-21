@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+**/.snapshots
+**/data
+**/*.log
+**/*.tsbuildinfo
+.git
+.gitignore
+.github
+prototypes
+temp
+*.md
+.claude
+.vscode
+.DS_Store

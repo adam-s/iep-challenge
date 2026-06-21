@@ -1,0 +1,16 @@
+/**
+ * @keystone/ui tokens — intentionally minimal.
+ *
+ * The design tokens + theme (Teal brand, ClickUp neutrals, radius, type scale)
+ * now live in the APP's stylesheet (`apps/app/src/styles.css`) on the shadcn
+ * token shape (`--background`/`--primary`/`--foreground`/…), applied via Tailwind
+ * `@layer`s. The app-shell owns its chrome via `--shell-*`.
+ *
+ * This file used to carry the legacy plugin2 `--ui-*` tokens AND unlayered global
+ * `html/body/a/*` rules — which, being unlayered, OUTRANKED the themed `@layer`s
+ * and quietly overrode the brand (a purple link color, an off-theme canvas).
+ * Those are removed: nothing reads `--ui-*` anymore, and the global base/reset is
+ * owned by Tailwind preflight (in the app) + the app-shell. The export and the
+ * single root import are kept as the stable seam for any future package-level
+ * token that genuinely belongs to the design system rather than the app theme.
+ */

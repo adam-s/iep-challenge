@@ -1,0 +1,53 @@
+# macOS
+.DS_Store
+
+# Legacy scratch dir under plugin/ (working notes, screenshots).
+# plugin2/temp/ is intentionally tracked — design docs live there.
+plugin/temp/
+
+# Xcode user-specific state
+xcuserdata/
+*.xcuserstate
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Next.js
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+.vitest-cache/
+.snapshots/
+
+# Local pglite store (apps/desktop)
+.pglite/
+
+# Claude Code runtime state (loop schedulers, etc.)
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Debug logs (DEBUG() writes to /tmp/iep-debug)

@@ -1,0 +1,105 @@
+{
+  "id": "cm-records-removal-incident-v1",
+  "title": "Admin records a discipline removal incident, cascade reaches case manager",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-shell",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/"
+    },
+    {
+      "id": "00c-cm-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00d-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00e-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-baseline-snapshot",
+      "kind": "snapshot"
+    },
+    {
+      "id": "02-admin-to-new-incident",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/admin/discipline/new"
+    },
+    {
+      "id": "03-admin-records-removal",
+      "kind": "act",
+      "actor": "administrator",
+      "act": {
+        "name": "discipline.record-removal"
+      },
+      "values": {
+        "studentId": "label:Lovelace, Ada",
+        "incidentDate": "2026-05-15",
+        "durationSchoolDays": "3",
+        "reason": "behavioral_infraction",
+        "reasonDescription": "In-class disruption requiring removal"
+      }
+    },
+    {
+      "id": "04-cm-back-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "05-everyone-renders-after-incident",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "administrator",
+          "kind": "queue.contains",
+          "queueKind": "discipline-regular_placement"
+        },
+        {
+          "actor": "case_manager",
+          "kind": "queue.contains",
+          "queueKind": "discipline-regular_placement"
+        },
+        {
+          "actor": "teacher",
+          "kind": "queue.absent",
+          "queueKind": "discipline-regular_placement"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.absent",
+          "queueKind": "discipline-regular_placement"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "discipline.short_removal_recorded"
+        }
+      ]
+    }
+  ]
+}

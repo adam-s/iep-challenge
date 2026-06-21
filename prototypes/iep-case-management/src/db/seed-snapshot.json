@@ -1,0 +1,543 @@
+{
+  "tenantId": "1ba742aa-760a-5f0b-a0e4-6cf4d87fa2af",
+  "district": {
+    "id": "1035f941-53b1-5fb6-92da-6fcb49af50ca",
+    "name": "Cedar Falls Independent School District",
+    "slug": "cedar-falls-isd"
+  },
+  "schools": [
+    {
+      "key": "maple_grove_es",
+      "id": "97b6ee5e-1b94-5420-8565-df7f81aa385a",
+      "name": "Maple Grove Elementary",
+      "type": "elementary"
+    },
+    {
+      "key": "pinecrest_es",
+      "id": "bffc9d03-ed1b-5b27-8e43-7f3e2e4e4274",
+      "name": "Pinecrest Elementary",
+      "type": "elementary"
+    },
+    {
+      "key": "northbrook_ms",
+      "id": "22b16ff2-187d-5e51-b0e8-935f7693c964",
+      "name": "Northbrook Middle School",
+      "type": "middle"
+    },
+    {
+      "key": "westfield_ms",
+      "id": "17002a04-eddf-55e4-a29e-008a333c289f",
+      "name": "Westfield Middle School",
+      "type": "middle"
+    },
+    {
+      "key": "cedar_falls_hs",
+      "id": "1bdd452c-5892-51e9-bd74-6aa382301e57",
+      "name": "Cedar Falls High School",
+      "type": "high"
+    },
+    {
+      "key": "bridgewater_alt_hs",
+      "id": "34ae76e8-8ac2-52d1-b564-8eac3ded693d",
+      "name": "Bridgewater Alternative High School",
+      "type": "alternative"
+    }
+  ],
+  "staff": [
+    {
+      "key": "supt_washington",
+      "id": "4b6af721-2ea1-50bf-80bf-1c68a3e0e0bc",
+      "displayName": "Dr. Tanya Washington",
+      "role": "administrator"
+    },
+    {
+      "key": "sped_director_okafor",
+      "id": "7e685c7c-5f7e-57e9-8811-b3e86730f5c0",
+      "displayName": "Dr. Ifeoma Okafor",
+      "role": "administrator"
+    },
+    {
+      "key": "section_504_coord_huang",
+      "id": "28a6fe37-0cfa-5584-a72f-101685620be7",
+      "displayName": "Lina Huang",
+      "role": "transition_designee"
+    },
+    {
+      "key": "ferpa_officer_navarro",
+      "id": "5386ef86-b0a8-56f0-a9c6-be39b0e99e9d",
+      "displayName": "Sergio Navarro",
+      "role": "administrator"
+    },
+    {
+      "key": "parent_liaison_velasquez",
+      "id": "5bfb961c-afcd-5abb-8a03-95813dce490c",
+      "displayName": "Maritza Velásquez",
+      "role": "interpreter"
+    },
+    {
+      "key": "lssp_kim",
+      "id": "e2c914d4-a5c7-5d86-ab34-0856ea705c89",
+      "displayName": "Dr. Sunghee Kim",
+      "role": "evaluator"
+    },
+    {
+      "key": "lssp_chavez",
+      "id": "ae6c37ed-d33f-5d9b-a7dc-5fedfa129cd5",
+      "displayName": "Dr. Rafael Chávez",
+      "role": "evaluator"
+    },
+    {
+      "key": "diagnostician_palmer",
+      "id": "77375374-b31b-5bcd-88c3-d0e932c7f78d",
+      "displayName": "Beatrice Palmer",
+      "role": "evaluator"
+    },
+    {
+      "key": "principal_maple_grove_aguilar",
+      "id": "4f39a476-f358-5e2b-89a2-7eacf5a95f77",
+      "displayName": "Mr. Daniel Aguilar",
+      "role": "administrator"
+    },
+    {
+      "key": "principal_pinecrest_obrien",
+      "id": "62b1c865-5bf2-53ac-af31-097b408e7251",
+      "displayName": "Ms. Kathleen O'Brien",
+      "role": "administrator"
+    },
+    {
+      "key": "principal_northbrook_patel",
+      "id": "96aab0c5-d4fb-5c80-a51a-15dd019b92ce",
+      "displayName": "Mr. Ravi Patel",
+      "role": "administrator"
+    },
+    {
+      "key": "principal_westfield_brennan",
+      "id": "b8619ce2-25f8-5b6d-8062-269501ea609e",
+      "displayName": "Ms. Erin Brennan",
+      "role": "administrator"
+    },
+    {
+      "key": "principal_cedar_falls_hs_thomas",
+      "id": "720616cb-e1e7-5ce8-a68e-c4ec31bd0ba1",
+      "displayName": "Dr. Marcus Thomas",
+      "role": "administrator"
+    },
+    {
+      "key": "principal_bridgewater_johnson",
+      "id": "f593852b-8832-59ea-afff-132560c3b5e6",
+      "displayName": "Mr. Andre Johnson",
+      "role": "administrator"
+    },
+    {
+      "key": "cm_alvarez",
+      "id": "7010b05e-4f8a-53fb-ab00-81828b32a1ac",
+      "displayName": "Ms. Diana Alvarez",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_holloway",
+      "id": "a7857cd9-2570-506f-bc4c-f7adf1e026c7",
+      "displayName": "Ms. Janelle Holloway",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_brooks",
+      "id": "d9842a15-f581-5b46-95ee-822038fb07d2",
+      "displayName": "Mr. Devon Brooks",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_nguyen",
+      "id": "8064209c-9c0a-5c2c-aed0-8c4d872c81cf",
+      "displayName": "Mr. Khanh Nguyen",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_carter",
+      "id": "eee15d82-418c-5863-8c79-606ae2ab50f9",
+      "displayName": "Ms. Renee Carter",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_singleton",
+      "id": "944ccdbd-531f-5fb6-b148-0046220dd323",
+      "displayName": "Ms. Bree Singleton",
+      "role": "case_manager"
+    },
+    {
+      "key": "cm_morales",
+      "id": "faec1c19-f0f4-5e36-af9b-6dcb521ac447",
+      "displayName": "Mr. Hugo Morales",
+      "role": "case_manager"
+    },
+    {
+      "key": "sped_chen",
+      "id": "cf948b80-452d-5bb1-adf8-050c91ebc567",
+      "displayName": "Ms. Ling Chen",
+      "role": "special_ed_teacher"
+    },
+    {
+      "key": "sped_diaz",
+      "id": "fc74a574-c81c-5807-a5f6-5075ccc329c2",
+      "displayName": "Mr. Alejandro Diaz",
+      "role": "special_ed_teacher"
+    },
+    {
+      "key": "sped_robinson",
+      "id": "df84a4aa-50aa-5f8c-9b92-7c1486afd0b4",
+      "displayName": "Ms. Kim Robinson",
+      "role": "special_ed_teacher"
+    },
+    {
+      "key": "sped_lewis",
+      "id": "385ccd8b-ce3a-55bb-a6aa-8cc14821b013",
+      "displayName": "Mr. Tyrone Lewis",
+      "role": "special_ed_teacher"
+    },
+    {
+      "key": "ged_perez",
+      "id": "420f0478-5019-5436-9683-d0ec6748f4ee",
+      "displayName": "Ms. Adriana Pérez",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_williams",
+      "id": "9510cd64-0b03-5a91-9605-d0ef758ff379",
+      "displayName": "Ms. Felicia Williams",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_sutton",
+      "id": "40bf4934-50dc-571a-9b33-0cf3ee2926d1",
+      "displayName": "Mr. Brian Sutton",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_khan",
+      "id": "c6fdbf0a-0cb6-56c5-85a8-cb4f62081668",
+      "displayName": "Mr. Imran Khan",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_simmons",
+      "id": "5d24cd5f-3e18-5858-9048-8d0202807ebd",
+      "displayName": "Ms. Tasha Simmons",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_garcia",
+      "id": "d8f5fb1e-07db-53be-813e-dc68016a97a1",
+      "displayName": "Ms. Lourdes García",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_okafor_jr",
+      "id": "ec0c0942-1c65-5a5b-b3e8-cad25c7f9ab0",
+      "displayName": "Mr. Chinedu Okafor",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "ged_reyes",
+      "id": "d4c92518-e7a8-542c-b593-5ddbd5af7f3f",
+      "displayName": "Ms. Sofía Reyes",
+      "role": "gen_ed_teacher"
+    },
+    {
+      "key": "rsp_slp_chen_lin",
+      "id": "2553e414-1f92-56e8-af64-9e7487d761a4",
+      "displayName": "Ms. Wei-Lin Chen, M.S. CCC-SLP",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "rsp_slp_torres",
+      "id": "3ea3a198-0e1a-50f5-b3f2-d162e3ac6190",
+      "displayName": "Ms. Marisol Torres, M.A. CCC-SLP",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "rsp_ot_cho",
+      "id": "6ae44358-2bf4-5b92-8c98-8728e254c4ae",
+      "displayName": "Mr. Min-Ho Cho, OTR/L",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "rsp_pt_okonkwo",
+      "id": "266b8764-b74a-5915-892d-b3676c10d121",
+      "displayName": "Ms. Adaeze Okonkwo, PT",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "rsp_bcba_freeman",
+      "id": "53faabc4-2237-5cba-8a65-9176c598a54e",
+      "displayName": "Dr. Cynthia Freeman, BCBA-D",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "rsp_counselor_powell",
+      "id": "875a47e2-1e20-507f-a8d9-3467b865b609",
+      "displayName": "Ms. Yvette Powell, LPC-S",
+      "role": "related_service_provider"
+    },
+    {
+      "key": "surrogate_advocate_jensen",
+      "id": "9a5b840b-10d1-5941-8813-c3afdb1f121f",
+      "displayName": "Ms. Carol Jensen (Surrogate Parent Advocate)",
+      "role": "transition_designee"
+    }
+  ],
+  "namedScenarios": [
+    {
+      "id": "5caa548f-f647-5a4e-9dc1-7c8c7ebe4cbc",
+      "legalName": "Maya Hernández",
+      "preferredName": "Maya",
+      "gradeLevel": "8",
+      "school": "northbrook_ms",
+      "eligibility": "idea",
+      "scenario": "annual_ard_overdue_long"
+    },
+    {
+      "id": "1a12a335-a55d-5ee0-afa4-53045099a8a0",
+      "legalName": "Aiden Trần",
+      "preferredName": "Aiden",
+      "gradeLevel": "3",
+      "school": "maple_grove_es",
+      "eligibility": "child_find_in_progress",
+      "scenario": "fiie_clock_red"
+    },
+    {
+      "id": "d7d315f8-20ba-5110-9188-1585ac883666",
+      "legalName": "Riley Martinez",
+      "preferredName": "Riley",
+      "gradeLevel": "5",
+      "school": "maple_grove_es",
+      "eligibility": "idea",
+      "scenario": "failed_ard_scheduling"
+    },
+    {
+      "id": "5e702d87-990c-528f-a615-62e9b2457ef3",
+      "legalName": "Camille Foster",
+      "preferredName": "Cami",
+      "gradeLevel": "3",
+      "school": "pinecrest_es",
+      "eligibility": "child_find_in_progress",
+      "scenario": "fiie_clock_amber"
+    },
+    {
+      "id": "2b7830ac-d0e4-56d2-a214-f878c6112307",
+      "legalName": "Marcus Adebayo",
+      "preferredName": "Marcus",
+      "gradeLevel": "6",
+      "school": "westfield_ms",
+      "eligibility": "child_find_in_progress",
+      "scenario": "fiie_clock_warning"
+    },
+    {
+      "id": "85a61723-8c81-5809-b4a8-bd7ee75c0993",
+      "legalName": "Lila Anderson",
+      "preferredName": "Lila",
+      "gradeLevel": "4",
+      "school": "pinecrest_es",
+      "eligibility": "child_find_in_progress",
+      "scenario": "fiie_clock_info"
+    },
+    {
+      "id": "9d40a362-6b69-58dd-8fc5-d936c295fb45",
+      "legalName": "Jamir Booker",
+      "preferredName": "Jamir",
+      "gradeLevel": "5",
+      "school": "maple_grove_es",
+      "eligibility": "idea",
+      "scenario": "triennial_due_soon"
+    },
+    {
+      "id": "c6124f90-02df-58e1-9838-af5ddd1507ce",
+      "legalName": "Hailey Brennan",
+      "preferredName": "Hailey",
+      "gradeLevel": "2",
+      "school": "maple_grove_es",
+      "eligibility": "idea",
+      "scenario": "annual_ard_overdue_recent"
+    },
+    {
+      "id": "6b11688f-1b66-5c1d-bcd0-1523af3457f7",
+      "legalName": "Devontae Carter",
+      "preferredName": "Dev",
+      "gradeLevel": "10",
+      "school": "cedar_falls_hs",
+      "eligibility": "idea",
+      "scenario": "pwn_drafted_undelivered"
+    },
+    {
+      "id": "c08af1de-1065-5fb2-8627-317bdec07e83",
+      "legalName": "Aisha Patel",
+      "preferredName": "Aisha",
+      "gradeLevel": "8",
+      "school": "northbrook_ms",
+      "eligibility": "idea",
+      "scenario": "consent_no_response"
+    },
+    {
+      "id": "b7677453-8cd4-5fa3-b789-f62c581b88ad",
+      "legalName": "Sofía Reyes Mendoza",
+      "preferredName": "Sofía",
+      "gradeLevel": "4",
+      "school": "pinecrest_es",
+      "eligibility": "idea",
+      "scenario": "spanish_mandatory_no_translation"
+    },
+    {
+      "id": "6cbad7f0-757b-5fa0-99d3-6f5280adc741",
+      "legalName": "Jamal Whitfield",
+      "preferredName": "Jamal",
+      "gradeLevel": "9",
+      "school": "cedar_falls_hs",
+      "eligibility": "idea",
+      "scenario": "foster_split_consent"
+    },
+    {
+      "id": "e076b0ed-3477-5ccc-bd81-ec1804134f5e",
+      "legalName": "DeShawn Williams",
+      "preferredName": "DeShawn",
+      "gradeLevel": "3",
+      "school": "maple_grove_es",
+      "eligibility": "child_find_in_progress",
+      "scenario": "consent_refused_cessation"
+    },
+    {
+      "id": "54db6abe-31a7-5b24-81c4-597efcc89dd4",
+      "legalName": "Aaliyah Thompson",
+      "preferredName": "Aaliyah",
+      "gradeLevel": "12",
+      "school": "cedar_falls_hs",
+      "eligibility": "idea",
+      "scenario": "aged_in_adult_student"
+    },
+    {
+      "id": "fd62170a-2859-5cae-bc66-cb5059c99ec2",
+      "legalName": "Eli Park",
+      "preferredName": "Eli",
+      "gradeLevel": "7",
+      "school": "northbrook_ms",
+      "eligibility": "idea",
+      "scenario": "surrogate_pending"
+    },
+    {
+      "id": "659cd2ef-4d6e-56c0-bb13-fda21bc0a062",
+      "legalName": "Brianna Walsh",
+      "preferredName": "Bri",
+      "gradeLevel": "6",
+      "school": "westfield_ms",
+      "eligibility": "idea",
+      "scenario": "divorced_parents_both_legal"
+    },
+    {
+      "id": "f90e0b5d-7c3d-5a8b-827b-22dccea4e39c",
+      "legalName": "Liam Carter",
+      "preferredName": "Liam",
+      "gradeLevel": "7",
+      "school": "northbrook_ms",
+      "eligibility": "idea",
+      "scenario": "high_support_count"
+    },
+    {
+      "id": "ed5897ac-85dd-5d7c-9a1c-d0cc3ad90a70",
+      "legalName": "Kayla Robinson",
+      "preferredName": "Kayla",
+      "gradeLevel": "3",
+      "school": "maple_grove_es",
+      "eligibility": "idea",
+      "scenario": "services_under_delivered"
+    },
+    {
+      "id": "4fd8b6f7-ebb4-59d0-8d3d-9ac89250ff6b",
+      "legalName": "Noah Pham",
+      "preferredName": "Noah",
+      "gradeLevel": "4",
+      "school": "pinecrest_es",
+      "eligibility": "idea",
+      "scenario": "stale_goal_data"
+    },
+    {
+      "id": "eca9cadd-7b87-5e7d-aace-0b8a382923bc",
+      "legalName": "Zoey Khouri",
+      "preferredName": "Zoey",
+      "gradeLevel": "7",
+      "school": "northbrook_ms",
+      "eligibility": "idea",
+      "scenario": "implementer_no_acknowledge"
+    },
+    {
+      "id": "063f8772-f05d-5474-a62d-450a9a66757a",
+      "legalName": "Marcus Johnson",
+      "preferredName": "Marcus J.",
+      "gradeLevel": "10",
+      "school": "cedar_falls_hs",
+      "eligibility": "idea",
+      "scenario": "removal_approaching"
+    },
+    {
+      "id": "959d0beb-4459-5573-9c6e-645fd8941267",
+      "legalName": "Tyler Brooks",
+      "preferredName": "Tyler",
+      "gradeLevel": "9",
+      "school": "cedar_falls_hs",
+      "eligibility": "idea",
+      "scenario": "removal_threshold_breach"
+    },
+    {
+      "id": "ec1a76ed-3d6a-5aad-9ca5-f3469af21513",
+      "legalName": "Devon Reed",
+      "preferredName": "Devon",
+      "gradeLevel": "11",
+      "school": "bridgewater_alt_hs",
+      "eligibility": "idea",
+      "scenario": "iaes_drug_offense"
+    },
+    {
+      "id": "996fbbcb-847d-5def-b88d-a5852799b122",
+      "legalName": "Jordan Hayes",
+      "preferredName": "Jordan",
+      "gradeLevel": "7",
+      "school": "westfield_ms",
+      "eligibility": "idea",
+      "scenario": "restraint_notice_overdue"
+    },
+    {
+      "id": "252bbdf1-6bdb-59f6-a0d4-e1c887e9eb2d",
+      "legalName": "Antonio Vasquez",
+      "preferredName": "Tony",
+      "gradeLevel": "12",
+      "school": "bridgewater_alt_hs",
+      "eligibility": "idea",
+      "scenario": "mdr_no_manifestation_expelled"
+    }
+  ],
+  "counts": {
+    "persons": 230,
+    "students": 120,
+    "sections": 16,
+    "enrollments": 252,
+    "families": 191,
+    "ieps": 95,
+    "iepVersions": 95,
+    "goals": 260,
+    "supports": 252,
+    "services": 161,
+    "evaluations": 8,
+    "pwns": 102,
+    "consents": 104,
+    "meetings": 99,
+    "implementationNotices": 338,
+    "serviceSessions": 2286,
+    "goalMeasurements": 2065,
+    "supportDeliveries": 2500,
+    "disciplineIncidents": 12,
+    "manifestationDeterminations": 2,
+    "iaesPlacements": 1,
+    "restraintIncidents": 1,
+    "section504Plans": 12,
+    "recordsRequests": 4,
+    "graphEdges": 2314
+  },
+  "seededAt": "2026-05-12T20:30:03.762Z"
+}

@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`walkDescriptor > snapshots the descriptor for a representative schema 1`] = `
+{
+  "identityField": "id",
+  "itemDescriptor": {
+    "fields": {
+      "citation": {
+        "kind": "string",
+        "optional": true,
+        "widget": "textarea",
+      },
+      "id": {
+        "identity": true,
+        "kind": "string",
+        "label": "OBL ID",
+      },
+      "severity": {
+        "bindingness": "floor",
+        "defaultValue": "block",
+        "enumValues": [
+          "block",
+          "warn",
+          "off",
+        ],
+        "kind": "enum",
+        "label": "Severity",
+      },
+    },
+    "kind": "object",
+  },
+  "kind": "list",
+  "label": "Gates",
+  "mergeStrategy": "keyed",
+  "orderable": true,
+}
+`;

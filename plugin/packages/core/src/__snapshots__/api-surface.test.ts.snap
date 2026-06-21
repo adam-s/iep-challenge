@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`@plugin/core api surface > definePlugin output has the expected shape (full manifest) 1`] = `
+{
+  "__plugin": true,
+  "consumes": [],
+  "contributes": {
+    "auditEmitters": [
+      "snapshot.created",
+      "snapshot.updated",
+    ],
+    "permissions": [
+      "snapshot:edit",
+    ],
+  },
+  "id": "snapshot-full",
+  "version": "2.3.4",
+}
+`;
+
+exports[`@plugin/core api surface > definePlugin output has the expected shape (minimal manifest) 1`] = `
+{
+  "__plugin": true,
+  "contributes": {},
+  "id": "snapshot-minimal",
+  "version": "1.0.0",
+}
+`;
+
+exports[`@plugin/core api surface > exports the expected names 1`] = `
+[
+  "ApiRegistry",
+  "ExtensionPointRegistry",
+  "OpError",
+  "SchemaError",
+  "accessControlApiRef",
+  "applyOp",
+  "c",
+  "createActionRef",
+  "createApiRef",
+  "createExtension",
+  "createExtensionDataRef",
+  "createExtensionInput",
+  "createExtensionPoint",
+  "createExternalRouteRef",
+  "createRealtimeTopic",
+  "createRouteRef",
+  "defineModule",
+  "definePlugin",
+  "defineServerAction",
+  "defineStateMachine",
+  "extensionId",
+  "identityApiRef",
+  "isStateMachineSpec",
+  "isTableContribution",
+  "loggerApiRef",
+  "parsePathKey",
+  "pathKey",
+  "requestContextApiRef",
+  "tableSqlName",
+]
+`;

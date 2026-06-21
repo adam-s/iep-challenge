@@ -1,0 +1,40 @@
+{
+  "name": "@keystone/plugin-hello",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The paradigm frontend plugin. Demonstrates every frontend seam: an ApiBlueprint client over a -common contract, a PageBlueprint page that ALSO declares a contributable `cards` input, a NavItemBlueprint, and an exported HelloCardBlueprint so other plugins/modules contribute UI without importing internals. Copy this shape for every new plugin (paired with -backend + -common).",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "keystone": {
+    "role": "frontend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/frontend-plugin-api": "workspace:*",
+    "@keystone/plugin-hello-common": "workspace:*",
+    "@trpc/client": "^11.0.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.62.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@keystone/frontend-test-utils": "workspace:*",
+    "@keystone/plugin-hello-backend": "workspace:*",
+    "@tanstack/react-query": "^5.62.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@plugin/workflow",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workflow substrate. A workflow is the temporal entity — the §300.322 IEP meeting, the §300.300 consent flow, the §300.301 evaluation, the §300.530(e) manifestation determination. Workflows produce documents; documents do not own lifecycle. Sibling to @plugin/matter and @plugin/document; workflows reference matters via matterId.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "better-sqlite3": "^11.5.0",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11"
+  }
+}

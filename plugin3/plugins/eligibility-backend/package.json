@@ -1,0 +1,41 @@
+{
+  "name": "@keystone/plugin-eligibility-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The eligibility FLOW backend (\u00a7300.306). A tRPC router: open \u2192 convene \u2192 determineEligible|determineNotEligible (determination group) | withdraw, advancing the eligibilityFlow machine over a workflow row, gated, audited, realtime. Mounts at /api/eligibility/trpc.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-eligibility-common": "workspace:*",
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-messages-core-common": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@keystone/state-machine": "workspace:*",
+    "hono": "^4.6.14",
+    "xstate": "^5.19.0"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

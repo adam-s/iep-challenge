@@ -1,0 +1,42 @@
+{
+  "name": "@iep/data",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./schema": "./src/schema/index.ts",
+    "./queries": "./src/queries/index.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate",
+    "studio": "drizzle-kit studio",
+    "push": "drizzle-kit push",
+    "db:seed:personas": "tsx src/seed/seed-personas.ts",
+    "db:seed:discipline": "tsx src/seed/seed-discipline.ts",
+    "db:seed:block8": "tsx src/seed/seed-block8.ts",
+    "db:seed:block9": "tsx src/seed/seed-block9.ts",
+    "db:seed:classroom-data": "tsx src/seed/seed-classroom-data.ts",
+    "forensic-replay": "tsx src/scripts/forensic-replay.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@iep/domain": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.9",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.21.0",
+    "typescript": "^5",
+    "vitest": "^4.1.5"
+  }
+}

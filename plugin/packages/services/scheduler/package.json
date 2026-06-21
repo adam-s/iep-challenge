@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/service-scheduler",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin framework — scheduler service (Backstage SchedulerService shape). In-process setInterval impl; distributed-lock deferred.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "@plugin/plugin-meetings",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime meetings plugin — ARD lifecycle (13 states), PWN/consent/safeguards sub-flows, audit + realtime. Lifts apps/meetings's full surface. Uses StateMachineRegistry.createOrRestore (D-0026) for xstate persistence.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    },
+    "./components": {
+      "types": "./src/components/index.ts",
+      "default": "./src/components/index.ts"
+    },
+    "./tables": {
+      "types": "./src/tables.ts",
+      "default": "./src/tables.ts"
+    },
+    "./calendarPush": {
+      "types": "./src/calendarPush.ts",
+      "default": "./src/calendarPush.ts"
+    },
+    "./feedPush": {
+      "types": "./src/feedPush.ts",
+      "default": "./src/feedPush.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-calendar": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/plugin-feed": "workspace:*",
+    "@plugin/plugin-meetings-config": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@storybook/react": "^8.6.14",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.31.1"
+  }
+}

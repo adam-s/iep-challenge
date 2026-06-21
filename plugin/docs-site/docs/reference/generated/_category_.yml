@@ -1,0 +1,11 @@
+position: 1
+label: Generated
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /reference/generated/generated-index
+  title: Generated reference
+  description: Pages emitted from the current source tree.
+customProps:
+  description: Pages emitted from the current source tree.

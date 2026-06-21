@@ -1,0 +1,48 @@
+{
+  "name": "@keystone/plugin-consent-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The consent FLOW backend (\u00a7300.300). A tRPC router: staff request \u2192 family/student grant/refuse/revoke, each advancing the consentFlow machine over a workflow row, gated by policy, audited, with a realtime signal. Mounts at /api/consent/trpc. The FLOW archetype (workflow-only, no document).",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-caseload-backend": "workspace:*",
+    "@keystone/plugin-caseload-common": "workspace:*",
+    "@keystone/plugin-consent-common": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-messages-core-common": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@keystone/plugin-workflow-common": "workspace:*",
+    "@keystone/state-machine": "workspace:*",
+    "hono": "^4.6.14",
+    "xstate": "^5.19.0"
+  },
+  "devDependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-manifestation-backend": "workspace:*",
+    "@keystone/plugin-manifestation-common": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

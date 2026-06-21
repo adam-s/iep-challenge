@@ -1,0 +1,204 @@
+/*
+ * StateTimeline — vertical chronology rail. Visual encoding by
+ * data-status on each row + data-indent for nesting.
+ *
+ * Rail: 1px hairline running through the dot column. Dots: 18px
+ * circles with role tint. Per the visual standard: tokens only, no
+ * literal hex.
+ */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ui-hairline);
+}
+
+.rail[data-rail-hidden="true"] {
+  background: transparent;
+}
+
+.rowInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border-width: 2px;
+  border-style: solid;
+  color: var(--ui-surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dot[data-status="done"] {
+  background: var(--ui-success);
+  border-color: var(--ui-success-soft-border);
+}
+
+.dot[data-status="active"] {
+  background: var(--ui-warn);
+  border-color: var(--ui-warn-soft-border);
+}
+
+.dot[data-status="future"] {
+  background: var(--ui-canvas);
+  border-color: var(--ui-hairline);
+}
+
+.dot[data-status="terminal"] {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent-soft-border);
+}
+
+.dot[data-status="denied"] {
+  background: var(--ui-danger);
+  border-color: var(--ui-danger-soft-border);
+}
+
+.bodyCol {
+  min-width: 0;
+  flex: 1;
+}
+
+.titleLine {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.title[data-status="done"],
+.title[data-status="active"],
+.title[data-status="terminal"],
+.title[data-status="denied"] {
+  color: var(--ui-ink);
+}
+
+.title[data-status="future"] {
+  color: var(--ui-muted);
+}
+
+.timestamp {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: var(--ui-radius-md);
+  transition: background-color 0.12s ease;
+}
+
+.rowLink:hover {
+  background: var(--ui-canvas-soft);
+}
+
+.rowLink:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.cta {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ui-accent);
+}
+
+.subtleLine {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+.blockedList {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+}
+
+.blockedItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ui-danger);
+}
+
+.blockedDash {
+  display: inline-block;
+  height: 1px;
+  width: 12px;
+  border-top: 1px dashed var(--ui-danger);
+}
+
+.blockedLabel {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.blockedReason {
+  color: var(--ui-muted);
+}
+
+.children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

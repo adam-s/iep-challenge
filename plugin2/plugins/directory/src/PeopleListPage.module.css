@@ -1,0 +1,74 @@
+/*
+ * PeopleListPage — directory list under a PageHeader.
+ *
+ * Audit alignment:
+ *   page body padding 24/32 (gutter convention)
+ *   list card: surface bg, hairline border, radius 8 (card scale)
+ *   row grid 32px / 1fr / 200px / 80px — fixed columns so position is
+ *   stable across rows (fr units would resolve per-row and the kind +
+ *   badge columns would drift).
+ *   row padding 10/16; gap 16 between columns; gap 2 inside cell
+ */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.body {
+  padding: 24px 24px 32px;
+}
+
+.card {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 180px 140px;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid var(--ui-hairline-soft, var(--ui-hairline));
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.row:hover {
+  background: var(--ui-canvas-soft);
+}
+
+.row:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kind {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+  text-transform: capitalize;
+}
+
+.source {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+

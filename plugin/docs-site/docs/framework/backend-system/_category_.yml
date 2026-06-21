@@ -1,0 +1,11 @@
+position: 1
+label: Backend system
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /framework/backend-system/generated-index
+  title: Backend system
+  description: Host construction, activation, registries, and runtime services.
+customProps:
+  description: Host construction, activation, registries, and runtime services.

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+.vercel/
+snapshots/
+*.log
+.DS_Store
+coverage/
+.vitest-cache/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+
+# SQLite database files (better-sqlite3). The host opens
+# .data/plugin_host.sqlite on boot; never track it in git.
+.data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

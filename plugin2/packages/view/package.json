@@ -1,0 +1,21 @@
+{
+  "name": "@plugin/view",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Read-side composition seam. The symmetric counterpart to @plugin/runtime's Mutator (writes) and Resolver (config): pure, per-request helpers that collapse the persona+access-control boilerplate every composing page re-rolls. resolveViewer binds the active persona + an access gate; allowedActions filters action descriptors by policy. Domain selectors (workflowDetailView, etc.) stay local to their plugin until a second consumer appears.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@plugin/plugin-meeting-notice",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Meeting Notice — §300.322 parent notice for ARD/IEP meetings. Document-type plugin that owns the seven required fields (purpose / date+time+location / participants / alternative means / parent rights / parent-requested items / state-assessment decision).",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@plugin/workflow": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

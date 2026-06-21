@@ -1,0 +1,14 @@
+{
+  "name": "@keystone/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-end browser tests (Playwright). The cross-role + realtime capstone: two browser contexts (staff + parent personas) prove that a staff change reflects LIVE in a parent's open tab via SSE — the thing the in-process harness + the HTTP SSE test can't show (real browsers, two tabs, no reload). Run: pnpm -C e2e test (needs `pnpm exec playwright install chromium` once).",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

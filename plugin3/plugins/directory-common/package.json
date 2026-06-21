@@ -1,0 +1,21 @@
+{
+  "name": "@keystone/plugin-directory-common",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared directory vocabulary — the relationship-predicate names (DirectoryPredicate: GUARDIAN_OF, CASE_MANAGES, …) and persona-kind names (PERSONA_KINDS) that access-control policies in OTHER plugins' -common packages reference, plus the edge DTOs. Pure constants/types; no drizzle/hono/rights. This is the single source of truth for the edge + kind vocabularies.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "common-library"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

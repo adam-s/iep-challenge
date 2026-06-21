@@ -1,0 +1,13 @@
+/*
+ * MetadataColumn — 360px transparent stack column for doc-detail rails.
+ * See audit §2.7. Distinct from RightRail (canvas-soft chrome).
+ */
+
+.column {
+  width: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 24px 0;
+}

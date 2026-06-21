@@ -1,0 +1,75 @@
+{
+  "seededAt": "2026-05-13T19:13:12.687Z",
+  "tenantId": "a45c1bb6-d683-414f-a453-d579c469dcce",
+  "schoolId": "7f8bac2b-117e-4347-8cb3-9681e215459f",
+  "canonical": {
+    "lea": "1f24f50b-12ac-4592-bbe3-b96eda11ed2a",
+    "parent": "26e78f31-a3a8-4ecb-9c59-532d556b1b72",
+    "gened": "a4084f25-efaf-439b-ad16-ae5729313560",
+    "sped": "6b8fe924-6d9e-4b5a-baa0-3d1a7aa212ad",
+    "evaluator": "def7189b-0c62-4327-b0c7-1ce97214346d",
+    "transition": "2e91d6ac-443f-491f-a785-a90e9b59827d"
+  },
+  "scenarios": [
+    {
+      "slug": "happy-path-annual",
+      "studentId": "74911d0d-03a1-423c-b0b6-8e237b38afc2",
+      "meetingId": "bac07dc6-1ff5-479c-a395-c0e6e831f943"
+    },
+    {
+      "slug": "happy-path-with-recess",
+      "studentId": "73fe6817-7740-441c-9ae2-b9aba592161a",
+      "meetingId": "89b4c341-c8a1-44ef-8418-65663a213f03"
+    },
+    {
+      "slug": "five-day-waiver",
+      "studentId": "82469247-1bd5-4ec9-8b7d-d7ab8b28d6d8",
+      "meetingId": "f06e6ac6-421d-448c-be59-0eb0aeb00ee6"
+    },
+    {
+      "slug": "recess-blocked-campus-danger",
+      "studentId": "7a2f0743-629b-4a5d-8619-88eae614ffbb",
+      "meetingId": "1d1161fd-e338-4fe1-81c0-88ec145ddd3e"
+    },
+    {
+      "slug": "recess-blocked-expellable-offense",
+      "studentId": "981a3a96-b101-4871-935f-6d35e84b90da",
+      "meetingId": "69b6499c-20e5-44eb-a076-a79e7e29369b"
+    },
+    {
+      "slug": "forced-district-implementation",
+      "studentId": "e955bbb5-89fa-4eb3-95a9-dfb787e6a873",
+      "meetingId": "84f7a2ba-172a-4ef6-b0cb-06b51742d838"
+    },
+    {
+      "slug": "excused-gen-ed-teacher",
+      "studentId": "e2b46edb-2b26-46c3-9bd7-ca3f50305f9b",
+      "meetingId": "449ff555-ac1e-4674-b0b1-28c6bb209fbc"
+    },
+    {
+      "slug": "amendment-allowed-accommodation",
+      "studentId": "2c216523-b702-436e-a44d-3eea10a3a9cc",
+      "meetingId": "02f87e8e-5e36-4d2c-a284-f2470c4a2cd1"
+    },
+    {
+      "slug": "amendment-revoked-mid-draft",
+      "studentId": "923b13aa-0388-40af-a1ae-f28503f64df2",
+      "meetingId": "ba50e99a-fdab-4614-89e5-8853fbccff7e"
+    },
+    {
+      "slug": "amendment-scope-rejected-placement",
+      "studentId": "d3831f04-c6c4-4897-9e18-05a953983195",
+      "meetingId": "2fa46d11-0ebe-48bd-94fd-f73961966239"
+    },
+    {
+      "slug": "initial-post-fie",
+      "studentId": "c81f6f31-62d9-4f8d-8b88-261664d77ce8",
+      "meetingId": "dc7f6509-0342-4219-8958-16690fed3775"
+    },
+    {
+      "slug": "transition-age-14",
+      "studentId": "c0fec85b-c3b8-4fc6-9906-cebd29a1778c",
+      "meetingId": "1f9385dd-6fc0-4841-b20e-89bba982a8b3"
+    }
+  ]
+}

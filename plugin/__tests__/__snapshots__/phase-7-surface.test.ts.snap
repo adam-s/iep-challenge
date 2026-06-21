@@ -1,0 +1,52 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`phase-7 surface > matches the committed phase-7 surface snapshot 1`] = `
+{
+  "auditChannels": [
+    {
+      "channel": "example.gate.severity_changed",
+      "plugin": "example",
+    },
+    {
+      "channel": "audiences.broadcast_sent",
+      "plugin": "audiences",
+    },
+  ],
+  "realtimeTopics": [
+    {
+      "plugin": "example",
+      "qualified": "example.gateChanged",
+    },
+    {
+      "plugin": "audiences",
+      "qualified": "audiences.broadcastSent",
+    },
+  ],
+  "serverActions": [
+    {
+      "plugin": "example",
+      "qualified": "example.recordAck",
+    },
+    {
+      "plugin": "audiences",
+      "qualified": "audiences.sendBroadcast",
+    },
+  ],
+  "stateMachines": [
+    {
+      "plugin": "example",
+      "qualified": "example.gateAck",
+    },
+  ],
+  "tables": [
+    {
+      "plugin": "example",
+      "sqlName": "example_meetings",
+    },
+    {
+      "plugin": "audiences",
+      "sqlName": "audiences_broadcasts",
+    },
+  ],
+}
+`;

@@ -1,0 +1,35 @@
+{
+  "name": "@keystone/app-shell",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The dashboard shell — the structural chrome (240px sidebar + 56px top bar + scrolling page area), lifted as the skeleton from plugin2's HostShell. Folds into the app via the app/layout + app/nav extension overrides. Styling here is a NEUTRAL, self-contained placeholder: the real visual language is prototyped separately and pulled in deliberately. Does not depend on any design system.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/frontend-plugin-api": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@keystone/frontend-app-api": "workspace:*",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  }
+}

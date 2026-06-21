@@ -1,0 +1,24 @@
+{
+  "name": "@plugin/plugin-document",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Document plugin — owns the lifecycle of the Document primitive (schema apply, DocumentApi construction, ApiRef registration). The substrate code lives in @plugin/document; this plugin wires it into the host.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "drizzle-orm": "^0.36.0"
+  }
+}

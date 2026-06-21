@@ -1,0 +1,26 @@
+{
+  "name": "@keystone/config-schema",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Per-plugin config contribution: a `c.*` schema builder (defaults, .floor() legal floors, frontend/backend/secret visibility), a layered merger that tracks provenance per leaf and enforces floors, a fingerprint-cached Resolver, a frontend-projection (visibility) filter, and a JSON-schema exporter for YAML editor tooling. Sits above @keystone/config (the reader). Ported and hardened from plugin2's core/runtime config stack.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./node": {
+      "types": "./src/node.ts",
+      "default": "./src/node.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  }
+}

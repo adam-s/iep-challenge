@@ -1,0 +1,16 @@
+# Example seed fixture. Layer this in via createTestHost or
+# FilesystemSource for host snapshots.
+audiences:
+  - id: everyone
+    label: Everyone
+    active: true
+    predicate:
+      kind: all_students
+      scope: all
+  - id: grade-5
+    label: Grade 5
+    active: true
+    predicate:
+      kind: by_grade
+      scope: active
+      parameter: "5"

@@ -1,0 +1,100 @@
+{
+  "id": "teacher-logs-observation-v1",
+  "title": "Teacher logs a behavior observation \u2014 case manager + admin see the entry",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-shell",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/"
+    },
+    {
+      "id": "00c-cm-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00d-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-teacher-to-log",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher/log/behavior"
+    },
+    {
+      "id": "02-baseline-snapshot",
+      "kind": "snapshot"
+    },
+    {
+      "id": "03-teacher-logs",
+      "kind": "act",
+      "actor": "teacher",
+      "act": {
+        "name": "observation.log"
+      },
+      "values": {
+        "studentId": "label:Ada Lovelace",
+        "occurredAt": "2026-05-16T09:30",
+        "antecedent": "Class transitioned from independent work to small-group reading; new groups posted on the board.",
+        "behavior": "Ada slid off her chair, put her head on the floor, and said \"I can't\" three times.",
+        "consequence": "I sat beside her, named the transition, offered the visual schedule, and she rejoined within 90 seconds."
+      }
+    },
+    {
+      "id": "04-teacher-back-to-log",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher/log/behavior"
+    },
+    {
+      "id": "05-cm-back-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "06-after-log-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "teacher",
+          "kind": "queue.contains",
+          "queueKind": "observation-logged"
+        },
+        {
+          "actor": "case_manager",
+          "kind": "queue.contains",
+          "queueKind": "observation-logged"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.absent",
+          "queueKind": "observation-logged"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "observation.logged"
+        }
+      ]
+    }
+  ]
+}

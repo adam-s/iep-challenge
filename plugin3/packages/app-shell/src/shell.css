@@ -1,0 +1,291 @@
+/*
+ * Dashboard shell — PROVISIONAL structural styling.
+ *
+ * The skeleton (240px rail, 56px bar, 100vh lock, independent scroll
+ * regions) is lifted from plugin2's HostShell. The palette here is a
+ * deliberately NEUTRAL placeholder — grayscale + one restrained accent —
+ * NOT the design system. The real visual language is being prototyped
+ * separately and will be folded in by hand. Treat every value below as
+ * provisional scaffolding, safe to throw away.
+ *
+ * A small set of --shell-* vars are the only knobs; resist adding more
+ * until the design pass decides them.
+ */
+:root {
+  --shell-bg: #ffffff;
+  --shell-rail-bg: #fafafa;
+  --shell-ink: #1a1a1a;
+  --shell-ink-soft: #555;
+  --shell-muted: #8a8a8a;
+  --shell-hairline: #e8e8e8;
+  --shell-hover: #f0f0f0;
+  --shell-active-bg: #eef0f4;
+  --shell-active-ink: #1a1a1a;
+  --shell-accent: #444; /* neutral mark; not a brand color yet */
+  --shell-rail-w: 240px;
+  --shell-bar-h: 56px;
+  --shell-gutter: 24px;
+  --shell-radius: 6px;
+}
+
+/* minimal base (replaces the design-system base we are no longer importing) */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+
+.ks-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--shell-bg);
+}
+
+.ks-shell__right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ks-shell__page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--shell-gutter);
+}
+
+/* sidebar */
+.ks-rail {
+  width: var(--shell-rail-w);
+  flex-shrink: 0;
+  background: var(--shell-rail-bg);
+  border-right: 1px solid var(--shell-hairline);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ks-rail__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--shell-hairline);
+}
+
+.ks-rail__mark {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--shell-radius);
+  background: var(--shell-accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ks-rail__brandtext {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ks-rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.ks-rail__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--shell-radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--shell-ink-soft);
+  text-decoration: none;
+}
+.ks-rail__link:hover {
+  background: var(--shell-hover);
+  text-decoration: none;
+}
+.ks-rail__link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--shell-active-ink);
+  background: var(--shell-active-bg);
+}
+
+.ks-rail__section {
+  display: grid;
+}
+.ks-rail__sectionlabel {
+  padding: 12px 20px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--shell-muted);
+}
+
+.ks-rail__footer {
+  margin-top: auto;
+  padding: 16px;
+}
+.ks-rail__version {
+  font-size: 11px;
+  color: var(--shell-muted);
+  font-family: ui-monospace, monospace;
+}
+
+/* top bar */
+.ks-bar {
+  height: var(--shell-bar-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--shell-gutter);
+  padding: 0 var(--shell-gutter);
+  background: var(--shell-bg);
+  border-bottom: 1px solid var(--shell-hairline);
+}
+
+.ks-bar__search {
+  flex: 1;
+  max-width: 480px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: var(--shell-rail-bg);
+  border: 1px solid var(--shell-hairline);
+  color: var(--shell-muted);
+  font-size: 13px;
+}
+
+.ks-bar__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--shell-muted);
+  font-size: 13px;
+}
+
+/* persona picker (dev) — custom button + menu; no design-system import */
+.ks-persona {
+  position: relative;
+}
+.ks-persona__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--shell-hairline);
+  border-radius: 18px;
+  background: var(--shell-bg);
+  color: var(--shell-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ks-persona__trigger:hover {
+  background: var(--shell-hover);
+}
+.ks-persona__avatar {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--shell-active-bg);
+  color: var(--shell-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+.ks-persona__name {
+  font-weight: 600;
+  color: var(--shell-ink);
+}
+.ks-persona__kind {
+  color: var(--shell-muted);
+}
+.ks-persona__caret {
+  color: var(--shell-muted);
+  font-size: 10px;
+}
+.ks-persona__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--shell-bg);
+  border: 1px solid var(--shell-hairline);
+  border-radius: var(--shell-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+.ks-persona__menulabel {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--shell-muted);
+}
+.ks-persona__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--shell-radius);
+  background: transparent;
+  color: var(--shell-ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.ks-persona__item:hover {
+  background: var(--shell-hover);
+}
+.ks-persona__item[data-component-active="true"] {
+  background: var(--shell-active-bg);
+}
+.ks-persona__itembody {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.ks-persona__check {
+  margin-left: auto;
+  color: var(--shell-ink);
+  font-weight: 700;
+}

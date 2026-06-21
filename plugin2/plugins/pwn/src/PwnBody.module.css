@@ -1,0 +1,11 @@
+/*
+ * PwnBody — vertical stack of the seven §300.503(b) field cards.
+ * Audit alignment: gap 14 between fields (between 12 intra-group +
+ * 16 section padding); section-stack pattern shared across renderers.
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

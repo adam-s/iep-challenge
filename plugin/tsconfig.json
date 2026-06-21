@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": false
+  },
+  "include": ["vitest.config.ts", "__tests__/**/*.ts"],
+  "exclude": ["node_modules", "**/dist", "**/.next"]
+}

@@ -1,0 +1,18 @@
+@import "@iep/ui/styles.css";
+
+/* Prototype-only canvas + atmosphere. The @iep/ui import is the source of
+   truth for tokens; everything here is a per-prototype overlay we can drop
+   once a surface lifts into apps/. */
+:root {
+  --shell-canvas: #fcfcfd;
+  --shell-ink: #0f0f14;
+  --shell-muted: #6b7280;
+  --shell-hairline: #e7e7ec;
+  --shell-accent: #5e6ad2;
+}
+
+html,
+body {
+  background: var(--shell-canvas);
+  color: var(--shell-ink);
+}

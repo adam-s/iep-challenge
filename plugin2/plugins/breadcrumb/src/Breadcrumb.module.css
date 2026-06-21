@@ -1,0 +1,53 @@
+/*
+ * Breadcrumb — back-trail nav rendered inside PageHeader, below the
+ * title. Typography: 13px / weight 400 — small enough the eye treats
+ * it as navigation chrome rather than content. No bg, padding, or
+ * border — those are owned by the surrounding PageHeader; the trail
+ * is inline content.
+ */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ui-muted);
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link {
+  color: var(--ui-ink-soft);
+  text-decoration: none;
+  border-radius: var(--ui-radius-sm);
+  transition: color 0.12s ease;
+}
+
+.link:hover {
+  color: var(--ui-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring-color);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.label {
+  color: var(--ui-ink-soft);
+  font-weight: 400;
+}
+
+.label--current {
+  color: var(--ui-ink);
+  font-weight: 500;
+}
+
+.separator {
+  color: var(--ui-subtle);
+}

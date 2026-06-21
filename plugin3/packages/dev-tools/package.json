@@ -1,0 +1,29 @@
+{
+  "name": "@keystone/dev-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The contained dev/debug toolbox. Light core (importable by tests): the DEBUG logger + a perf reviewer (query tracker, N+1 detection, EXPLAIN-QUERY-PLAN scan analysis, handle-leak checks). Heavy CLI (run via tsx): snapshot (full + LLM-resized + contact sheet), inspect (layout audit), matrix (route × persona) over Playwright + sharp. One home so prototype cleanup leaves it self-contained.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@keystone/debug": "workspace:*",
+    "playwright": "^1.49.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

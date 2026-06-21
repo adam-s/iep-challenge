@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "packages/services/*"
+  - "packages/domain/*"
+  - "plugins/*"
+  - "apps/*"
+  - "docs-site"
+  - "storybook"

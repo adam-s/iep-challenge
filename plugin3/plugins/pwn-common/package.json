@@ -1,0 +1,29 @@
+{
+  "name": "@keystone/plugin-pwn-common",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared contract for the PWN (Prior Written Notice, §300.503) vertical — the seven statutory body fields + the completeness gate (missingPwnBodyFields), the pwnFlow state vocabulary, the isomorphic pwn.* policies (case_manager authors/sends, family acknowledges/objects — all gated by matter access), and the zod tRPC inputs. Pure; imports rights + the matter-access expression + directory vocab.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "common-library"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/rights": "workspace:*",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@keystone/plugin-directory-common": "workspace:*"
+  }
+}

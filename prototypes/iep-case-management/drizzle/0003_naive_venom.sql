@@ -1,0 +1,1 @@
+ALTER TABLE "service_plans" ADD COLUMN "goal_domain_covered" jsonb DEFAULT '[]'::jsonb NOT NULL;

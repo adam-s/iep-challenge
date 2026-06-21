@@ -1,0 +1,19 @@
+{
+  "name": "@plugin/domain-rights",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rights graph types + predicates (canPerform, deriveVisibility, edge walking). Lifted from the parent @iep/rights. Pure-data, no deps; consumed by service-auth, plugin-audiences's predicate resolver module, and every plugin that gates by role.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@keystone/seed",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Named seed SCENARIOS for development + testing. A scenario is a pure function over the domain services (matter/directory/workflow/document + the Drizzle client) that populates a known fixture. Dev picks one via KS_SEED (default 'demo'); tests import a scenario and run it against bootTestBackend's services. Idempotent helpers so re-runs self-heal.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "manifest": "tsx src/writeManifest.ts"
+  },
+  "dependencies": {
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-amendment-common": "workspace:*",
+    "@keystone/plugin-consent-common": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-document-common": "workspace:*",
+    "@keystone/plugin-eligibility-common": "workspace:*",
+    "@keystone/plugin-evaluation-common": "workspace:*",
+    "@keystone/plugin-iep-common": "workspace:*",
+    "@keystone/plugin-iep-meeting-common": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-meeting-notice-common": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-progress-common": "workspace:*",
+    "@keystone/plugin-pwn-common": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@keystone/state-machine": "workspace:*"
+  },
+  "devDependencies": {
+    "@keystone/plugin-iep-meeting-backend": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4"
+  }
+}

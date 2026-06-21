@@ -1,0 +1,13 @@
+/*
+ * MatterIdentityStrip — composes PageHeader with mono id pill in the
+ * meta line. The mono treatment is the only bit of bespoke styling
+ * the component needs.
+ */
+
+.matterId {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ui-muted);
+  font-family: ui-monospace, monospace;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@plugin/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin-first framework — the contract package. Types + combinators + ApiRef/ExtensionPoint primitives.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./testing": {
+      "types": "./src/testing.ts",
+      "default": "./src/testing.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "xstate": "^5.18.0"
+  },
+  "devDependencies": {
+    "xstate": "^5.31.1"
+  },
+  "dependencies": {
+    "@plugin/domain-rights": "workspace:*",
+    "drizzle-orm": "^0.36.4"
+  }
+}

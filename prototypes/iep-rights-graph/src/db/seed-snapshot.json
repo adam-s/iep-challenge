@@ -1,0 +1,343 @@
+{
+  "tenantId": "09841f0c-2c06-4668-b66d-046d901e75c7",
+  "orgs": {
+    "districtId": "561e74ad-187a-4744-9c4f-3da40e917e0f",
+    "lincolnId": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+    "rooseveltId": "3394f3cb-eb22-47b2-a6f5-ac0db504b6a9"
+  },
+  "staff": {
+    "lee": {
+      "id": "49071135-12db-491f-9241-1113e420db53",
+      "name": "Ms. Lee"
+    },
+    "patel": {
+      "id": "3462c65f-c1d8-44c1-9158-6585151d82cb",
+      "name": "Mr. Patel"
+    },
+    "rivera": {
+      "id": "c0354bb3-ace2-48fc-8177-a29c160f264f",
+      "name": "Ms. Rivera"
+    },
+    "cho": {
+      "id": "7ade7974-5b5c-4b3c-b58d-3efcb5550265",
+      "name": "Mr. Cho"
+    },
+    "adams": {
+      "id": "ddc20013-fe7e-49a7-931b-965df84a7bfd",
+      "name": "Ms. Adams"
+    },
+    "brooks": {
+      "id": "f8c13bcd-c36d-42bd-8c54-bc11899b2f77",
+      "name": "Mr. Brooks"
+    },
+    "singh": {
+      "id": "d2dbed78-1bcf-4626-a984-5606576f0b9f",
+      "name": "Dr. Singh"
+    },
+    "torres": {
+      "id": "027f4d5b-6827-441d-a4ff-07dba04524f4",
+      "name": "Ms. Torres"
+    }
+  },
+  "guardians": [
+    {
+      "id": "05790770-0d81-4de7-9016-8523da225cc0",
+      "name": "Parent A"
+    },
+    {
+      "id": "54dad993-827d-42e8-a300-bcd9bf91d5a5",
+      "name": "Parent B"
+    },
+    {
+      "id": "e4942f73-2454-4d3b-80ad-7eac450347ce",
+      "name": "Parent C"
+    },
+    {
+      "id": "bcc3fa33-a669-4b60-9628-164d07a15b64",
+      "name": "Parent D"
+    },
+    {
+      "id": "0c0badf8-2a71-4677-bcb4-0e266d90a61f",
+      "name": "Parent E"
+    },
+    {
+      "id": "88001095-a2f1-4d20-ba69-e4712fea8098",
+      "name": "Parent F"
+    },
+    {
+      "id": "d5106ad1-e8c5-4c1b-8abe-149427a83cea",
+      "name": "Parent G"
+    },
+    {
+      "id": "1ab3d668-149c-48c0-ab70-f9f7f3a2bb21",
+      "name": "Parent H"
+    },
+    {
+      "id": "704a139b-657a-47bc-bc06-d176ad679cd6",
+      "name": "Parent I"
+    },
+    {
+      "id": "ffd5c659-7a4a-40de-b19f-93a44c08d7b6",
+      "name": "Parent J"
+    },
+    {
+      "id": "6ef871b7-a0b4-4ce0-ae6e-941935bedc23",
+      "name": "Parent K"
+    },
+    {
+      "id": "2e04222d-4aa6-4435-8f6a-60fa122a2830",
+      "name": "Parent L"
+    }
+  ],
+  "students": [
+    {
+      "id": "910de19a-50ce-4d73-8e67-d2f8e231f5de",
+      "name": "Adam Avery",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "3",
+      "hasIep": true
+    },
+    {
+      "id": "5b8b419c-4961-4060-adc4-417560742397",
+      "name": "Bella Brooks",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "3",
+      "hasIep": true
+    },
+    {
+      "id": "894224f4-8798-4de4-9635-469123be22e0",
+      "name": "Cory Chen",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "3",
+      "hasIep": true
+    },
+    {
+      "id": "59ec1563-6470-4344-9373-dfc0dbf6b2ff",
+      "name": "Dani Diaz",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "3",
+      "hasIep": false
+    },
+    {
+      "id": "26ea98f0-dfa4-466e-a261-44c6cc2398cd",
+      "name": "Eli Edwards",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "4",
+      "hasIep": true
+    },
+    {
+      "id": "6f4d90a3-edb0-4e32-ac0b-689ac285b266",
+      "name": "Fay Foster",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "4",
+      "hasIep": false
+    },
+    {
+      "id": "f48a529c-5458-437e-9cc3-5254f08be13a",
+      "name": "Gus Garcia",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "4",
+      "hasIep": false
+    },
+    {
+      "id": "3eb2e0ae-4050-4f68-8262-59567cfff072",
+      "name": "Hana Hill",
+      "school": "b83cb46f-1789-463b-9193-ee5c7c0f224e",
+      "grade": "4",
+      "hasIep": false
+    },
+    {
+      "id": "93108927-293c-4b22-9d73-0bb38c8b61de",
+      "name": "Ivan Iyer",
+      "school": "3394f3cb-eb22-47b2-a6f5-ac0db504b6a9",
+      "grade": "7",
+      "hasIep": true
+    },
+    {
+      "id": "6921c4ba-77c0-4246-b625-6db9a297493c",
+      "name": "Jada Jones",
+      "school": "3394f3cb-eb22-47b2-a6f5-ac0db504b6a9",
+      "grade": "7",
+      "hasIep": true
+    },
+    {
+      "id": "c01009a3-9a7a-43db-aeed-75565ebc758b",
+      "name": "Kai Khan",
+      "school": "3394f3cb-eb22-47b2-a6f5-ac0db504b6a9",
+      "grade": "7",
+      "hasIep": false
+    },
+    {
+      "id": "e3f3b278-9f58-4119-8b60-7bae0661626e",
+      "name": "Liv Lopez",
+      "school": "3394f3cb-eb22-47b2-a6f5-ac0db504b6a9",
+      "grade": "7",
+      "hasIep": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "2da1e718-839a-474e-98b5-22fc0082c011",
+      "code": "ELA-3A",
+      "title": "Reading 3A",
+      "teacherId": "49071135-12db-491f-9241-1113e420db53"
+    },
+    {
+      "id": "1369298b-5d98-4849-81fc-23cd24ae1127",
+      "code": "MTH-3A",
+      "title": "Math 3A",
+      "teacherId": "49071135-12db-491f-9241-1113e420db53"
+    },
+    {
+      "id": "6ed8b675-8d7e-40e6-b71b-e3956311795f",
+      "code": "ELA-4A",
+      "title": "Reading 4A",
+      "teacherId": "49071135-12db-491f-9241-1113e420db53"
+    },
+    {
+      "id": "ad5ae6d1-120b-44b3-a88f-9fd682137d09",
+      "code": "ELA-7A",
+      "title": "ELA 7A",
+      "teacherId": "ddc20013-fe7e-49a7-931b-965df84a7bfd"
+    },
+    {
+      "id": "4aa74972-a0e3-46dd-9ba6-693c28451cb8",
+      "code": "MTH-7A",
+      "title": "Math 7A",
+      "teacherId": "ddc20013-fe7e-49a7-931b-965df84a7bfd"
+    },
+    {
+      "id": "977707c6-671b-4d05-964e-443b9f9f7bc7",
+      "code": "SCI-7A",
+      "title": "Science 7A",
+      "teacherId": "ddc20013-fe7e-49a7-931b-965df84a7bfd"
+    }
+  ],
+  "iepBundles": [
+    {
+      "iepId": "9c6af164-de3a-4be3-84ed-87235600d8b4",
+      "iepVersionId": "4f5a9a44-2c0e-44f5-9d7d-24e082660be7",
+      "studentId": "910de19a-50ce-4d73-8e67-d2f8e231f5de",
+      "studentName": "Adam Avery",
+      "caseManagerId": "3462c65f-c1d8-44c1-9158-6585151d82cb",
+      "goalIds": [
+        "7e4efb16-26a2-4634-9347-172940221ca2",
+        "3260a4a8-9f4c-430b-a661-134a73b00295"
+      ],
+      "supportIds": [
+        "1a52f0aa-8401-452e-bac4-6057277a524f",
+        "68deb044-fd3a-40d2-818d-a371ca0b9365"
+      ],
+      "serviceIds": [
+        "77b2c129-5e39-427e-87a3-1c0964e37003",
+        "b1f60acb-1220-4f3f-bc40-aae6346d85d8"
+      ]
+    },
+    {
+      "iepId": "33ab1e1c-274a-456b-813e-d4c7bf2bd8de",
+      "iepVersionId": "47f2b6d9-59da-4c36-8217-39f05bae9704",
+      "studentId": "5b8b419c-4961-4060-adc4-417560742397",
+      "studentName": "Bella Brooks",
+      "caseManagerId": "3462c65f-c1d8-44c1-9158-6585151d82cb",
+      "goalIds": [
+        "32a4e6b7-9c7c-4508-bd37-9dc030f9fefa",
+        "ef887782-8122-4ecd-83bc-fb0c8de352b4"
+      ],
+      "supportIds": [
+        "9ea649cc-c44b-414c-af62-4369ab072711",
+        "d18d8c11-a6b6-4d88-9ebf-fa9bf3dafd95"
+      ],
+      "serviceIds": [
+        "be01bfec-f934-4476-b182-d5045055477b"
+      ]
+    },
+    {
+      "iepId": "373d342e-9c98-44c6-a01c-a34140c9276b",
+      "iepVersionId": "92a9d3f1-d215-4357-a959-a33d7df7e5a2",
+      "studentId": "894224f4-8798-4de4-9635-469123be22e0",
+      "studentName": "Cory Chen",
+      "caseManagerId": "3462c65f-c1d8-44c1-9158-6585151d82cb",
+      "goalIds": [
+        "ca872992-1556-419d-8ee8-e9aa4e59c54f",
+        "5533136f-6f83-46fe-95cf-3fa7fa6bfa05"
+      ],
+      "supportIds": [
+        "4256b4db-34f4-40d8-a8ee-4499c53d034f",
+        "9286fd95-aaf4-49ea-a5d2-32f82c08b226"
+      ],
+      "serviceIds": [
+        "54af87aa-21a9-4850-9b09-38581dfa346e",
+        "bc4bb341-0f17-45eb-86e7-69eff7a5e568"
+      ]
+    },
+    {
+      "iepId": "ff92d0f6-b9e0-4a6d-beb4-ff1c91b42248",
+      "iepVersionId": "09c3a661-ca90-493b-b5df-3052853238e1",
+      "studentId": "26ea98f0-dfa4-466e-a261-44c6cc2398cd",
+      "studentName": "Eli Edwards",
+      "caseManagerId": "3462c65f-c1d8-44c1-9158-6585151d82cb",
+      "goalIds": [
+        "cb1a450d-d13e-45a2-ad87-b7891ffcdc7f",
+        "ececdfd9-0640-48aa-a1a2-f459abfb1254"
+      ],
+      "supportIds": [
+        "c8a5aa50-71f8-4434-aea3-4066a296e9ff",
+        "827448da-fc6d-42ba-89cd-d70bc5411078"
+      ],
+      "serviceIds": [
+        "5ba30635-8a81-464e-8a49-8980f6399f40"
+      ]
+    },
+    {
+      "iepId": "048bb2fd-1233-46b3-a17a-b17117b3fb3c",
+      "iepVersionId": "b5d315c4-cd4b-492d-b260-a0a3c8667f55",
+      "studentId": "93108927-293c-4b22-9d73-0bb38c8b61de",
+      "studentName": "Ivan Iyer",
+      "caseManagerId": "f8c13bcd-c36d-42bd-8c54-bc11899b2f77",
+      "goalIds": [
+        "fed09578-1b91-4d89-8af3-6d678af296c7",
+        "270fbe1d-7d00-4bb9-9ff9-d222d5910189"
+      ],
+      "supportIds": [
+        "407f994d-df5a-4dbf-9f6e-44edabae4a94",
+        "74ac88c7-1554-4eca-8d8c-5b4566be8ed5"
+      ],
+      "serviceIds": [
+        "caa06173-f539-4d5e-b097-45aa7a646995",
+        "b3e36fe7-c8e0-4fac-90a3-a83a0689c8f0"
+      ]
+    },
+    {
+      "iepId": "847344cd-8b03-4051-8715-80419c3a51dd",
+      "iepVersionId": "ebb405b1-e0d5-43d2-ad85-5bf25417feb6",
+      "studentId": "6921c4ba-77c0-4246-b625-6db9a297493c",
+      "studentName": "Jada Jones",
+      "caseManagerId": "f8c13bcd-c36d-42bd-8c54-bc11899b2f77",
+      "goalIds": [
+        "275de4d4-f885-4d08-a6d0-0f401c03930d",
+        "6417b057-5fd3-41b6-b08e-7a47c73d585e"
+      ],
+      "supportIds": [
+        "62f4f8c9-9c2c-4045-9174-86ce89b65a43",
+        "228e20cf-4380-4fc8-ba7d-2a1a48742905"
+      ],
+      "serviceIds": [
+        "6b451c60-5d18-4270-bc52-5869b1693690"
+      ]
+    }
+  ],
+  "counts": {
+    "persons": 20,
+    "students": 12,
+    "sections": 6,
+    "ieps": 6,
+    "iepVersions": 6,
+    "enrollments": 24,
+    "implementationNotices": 27,
+    "serviceSessions": 36,
+    "lessons": 20,
+    "lessonDemands": 46,
+    "graphEdges": 163
+  },
+  "seededAt": "2026-05-10T01:01:47.021Z"
+}

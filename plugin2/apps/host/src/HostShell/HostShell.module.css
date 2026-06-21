@@ -1,0 +1,30 @@
+/*
+ * HostShell — global chrome (sidebar + topbar + page).
+ *
+ * Outer is locked at 100vh so nothing pushes past the viewport. Each
+ * scrollable region (sidebar nav body, page body) declares its own
+ * overflow-y inside.
+ */
+
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ui-canvas);
+}
+
+.rightColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pageArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}

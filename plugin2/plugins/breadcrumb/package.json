@@ -1,0 +1,32 @@
+{
+  "name": "@plugin/plugin-breadcrumb",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Breadcrumb — back-trail navigation. Owns the trail-rendering primitive + behaviors (overflow, copy-path, mobile collapse). Pages/plugins consume via breadcrumbApiRef and pass their segments; the plugin renders consistently.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

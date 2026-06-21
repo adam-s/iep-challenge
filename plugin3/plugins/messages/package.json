@@ -1,0 +1,46 @@
+{
+  "name": "@keystone/plugin-messages",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The messages frontend surface — the IEP-as-pull-request conversation. An ApiBlueprint tRPC client over messages-core, a useThread hook (React Query + realtime invalidation), and a shared ThreadView (the document's main message + comments + a composer) mounted standalone at /thread/:documentId. A thin renderer over the messages-core backend.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "keystone": {
+    "role": "frontend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/frontend-plugin-api": "workspace:*",
+    "@keystone/plugin-iep-common": "workspace:*",
+    "@keystone/plugin-messages-core-common": "workspace:*",
+    "@keystone/plugin-workflow-common": "workspace:*",
+    "@keystone/ui": "workspace:*",
+    "@trpc/client": "^11.0.0",
+    "lucide-react": "^1.17.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.62.0",
+    "react": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@keystone/frontend-test-utils": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@tanstack/react-query": "^5.62.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  }
+}

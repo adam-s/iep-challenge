@@ -1,0 +1,33 @@
+{
+  "name": "@plugin/document",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Document primitive — universal contract for every formally-tracked artifact. Owns Document + Version + Signature + AuditRecord storage. The Matter primitive (the container) lives in @plugin/matter; documents reference matters via matterId. Knows nothing about specific document types.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/matter": "workspace:*",
+    "better-sqlite3": "^11.5.0",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

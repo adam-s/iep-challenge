@@ -1,0 +1,38 @@
+{
+  "name": "@keystone/app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The frontend SPA. Vite + createApp with the hello plugin. No Next.js.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/app-shell": "workspace:*",
+    "@keystone/config": "workspace:*",
+    "@keystone/frontend-app-api": "workspace:*",
+    "@keystone/frontend-plugin-api": "workspace:*",
+    "@keystone/plugin-caseload": "workspace:*",
+    "@keystone/plugin-consent": "workspace:*",
+    "@keystone/plugin-evaluation": "workspace:*",
+    "@keystone/plugin-hello": "workspace:*",
+    "@keystone/plugin-iep": "workspace:*",
+    "@keystone/plugin-messages": "workspace:*",
+    "@keystone/ui": "workspace:*",
+    "@tanstack/react-query": "^5.62.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.3.0",
+    "vite": "^6.0.7"
+  }
+}

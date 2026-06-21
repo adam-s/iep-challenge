@@ -1,0 +1,21 @@
+{
+  "name": "@plugin/debug",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Timestamped DEBUG logging — console (cyan) + a per-day file under /tmp/plugin2-debug, so logs from multiple processes/routes can be cat'd and sorted chronologically (ISO timestamp leads every line). No-op in production/test. Node-only.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20"
+  }
+}

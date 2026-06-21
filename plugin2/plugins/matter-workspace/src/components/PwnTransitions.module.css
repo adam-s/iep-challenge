@@ -1,0 +1,17 @@
+/*
+ * PwnTransitions — vertical stack of state-machine event buttons.
+ * Audit alignment: gap 8 between transitions, gap 4 between button +
+ * hint (intra-atom).
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

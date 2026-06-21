@@ -1,0 +1,26 @@
+{
+  "name": "@plugin/plugin-eligibility",
+  "version": "0.0.0",
+  "private": true,
+  "description": "§300.306 eligibility determination. The group of qualified professionals + parent meet to decide whether the child is a child with a disability under IDEA, and which category applies.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.18.0"
+  }
+}

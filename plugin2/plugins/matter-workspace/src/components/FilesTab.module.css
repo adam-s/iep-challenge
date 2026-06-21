@@ -1,0 +1,36 @@
+/*
+ * FilesTab — the matter shell's "All documents" table. Layout
+ * convention matches MatterListPage + PeopleListPage: card with
+ * hairline border + radius 8, no inner padding (each DocumentRow
+ * provides its own 10/16 padding). DocumentRow handles hover +
+ * selected state directly so no wrapper div is needed.
+ */
+
+.tab {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ui-ink);
+}
+
+.list {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+

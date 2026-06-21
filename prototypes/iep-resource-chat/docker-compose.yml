@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    # Bumped from the 64MB default so the ivfflat index build over the
+    # shipped corpus (~13K vectors) succeeds during first-boot init.
+    command: ["postgres", "-c", "maintenance_work_mem=256MB"]
+    environment:
+      POSTGRES_DB: iep_resource_chat
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Init order matters: extensions -> schema -> data load -> indexes.
+      # Postgres' entrypoint runs files in /docker-entrypoint-initdb.d/
+      # alphabetically on first boot only (when pgdata is empty).
+      - ./drizzle/init.sql:/docker-entrypoint-initdb.d/001-extensions.sql:ro
+      - ./drizzle/0000_lovely_argent.sql:/docker-entrypoint-initdb.d/002-schema.sql:ro
+      - ./db/load-seed.sh:/docker-entrypoint-initdb.d/050-load-seed.sh:ro
+      - ./drizzle/0001_indexes.sql:/docker-entrypoint-initdb.d/080-indexes.sql:ro
+      - ./db:/seed:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d iep_resource_chat"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

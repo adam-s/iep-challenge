@@ -1,0 +1,26 @@
+{
+  "name": "@plugin/plugin-evaluation",
+  "version": "0.0.0",
+  "private": true,
+  "description": "§300.301–§300.306 evaluation pipeline. REED (Review of Existing Evaluation Data) → parental consent → assessor testing → report. Reevaluations require REED; initial evaluations can skip it.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.18.0"
+  }
+}

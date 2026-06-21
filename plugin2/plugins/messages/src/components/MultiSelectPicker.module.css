@@ -1,0 +1,74 @@
+/*
+ * MultiSelectPicker — the shared chip-input + popover-dropdown shell behind
+ * RecipientPicker and DocumentPicker. Only the chip + option-inner content
+ * differ between them (render-prop slots); the combobox shell + its styles
+ * live here once.
+ *
+ * Audit alignment: input wrap padding 8/10 radius 6 (input scale); popover
+ * radius 6, 8/12 per option; gap 6 between chips.
+ */
+
+.root {
+  position: relative;
+}
+
+.inputWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 6px;
+  cursor: text;
+}
+
+.input {
+  flex: 1;
+  min-width: 140px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-ink);
+  font-family: inherit;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(15 15 20 / 8%);
+}
+
+.popoverEmpty {
+  padding: 12px 14px;
+}
+
+.popoverList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Base option box; per-picker layout (row vs column, gap) comes in via the
+ * optionClassName slot. */
+.option {
+  display: flex;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.option--active {
+  background: var(--ui-accent-soft);
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@keystone/rights",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The isomorphic access-control core: Principal, a 3-valued (Kleene) policy-expression evaluator, and policy builders. Pure — no deps, no framework. Run server-side to ENFORCE (the 403) and client-side to AFFORD (show/hide). Ported in spirit from plugin2's @plugin/domain-rights + domain/expression.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

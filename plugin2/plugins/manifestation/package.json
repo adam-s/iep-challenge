@@ -1,0 +1,26 @@
+{
+  "name": "@plugin/plugin-manifestation",
+  "version": "0.0.0",
+  "private": true,
+  "description": "§300.530(e) manifestation determination review (MDR). When a disciplinary change of placement is proposed, the IEP team must decide within 10 school days whether the conduct was a manifestation of the child's disability OR a direct result of LEA failure to implement the IEP.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.18.0"
+  }
+}

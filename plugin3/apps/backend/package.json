@@ -1,0 +1,49 @@
+{
+  "name": "@keystone/app-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The backend app. Wires createBackend with the hello plugin (+ its module) and starts the HTTP server.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-amendment-backend": "workspace:*",
+    "@keystone/plugin-caseload-backend": "workspace:*",
+    "@keystone/plugin-consent-backend": "workspace:*",
+    "@keystone/plugin-directory-backend": "workspace:*",
+    "@keystone/plugin-directory-common": "workspace:*",
+    "@keystone/plugin-document-backend": "workspace:*",
+    "@keystone/plugin-eligibility-backend": "workspace:*",
+    "@keystone/plugin-evaluation-backend": "workspace:*",
+    "@keystone/plugin-files-backend": "workspace:*",
+    "@keystone/plugin-hello-backend": "workspace:*",
+    "@keystone/plugin-iep-backend": "workspace:*",
+    "@keystone/plugin-iep-meeting-backend": "workspace:*",
+    "@keystone/plugin-iep-meeting-common": "workspace:*",
+    "@keystone/plugin-interop-backend": "workspace:*",
+    "@keystone/plugin-manifestation-backend": "workspace:*",
+    "@keystone/plugin-matter-backend": "workspace:*",
+    "@keystone/plugin-meeting-backend": "workspace:*",
+    "@keystone/plugin-meeting-notice-backend": "workspace:*",
+    "@keystone/plugin-messages-core-backend": "workspace:*",
+    "@keystone/plugin-progress-backend": "workspace:*",
+    "@keystone/plugin-public-api-backend": "workspace:*",
+    "@keystone/plugin-pwn-backend": "workspace:*",
+    "@keystone/plugin-workflow-backend": "workspace:*",
+    "@keystone/plugin-workflow-common": "workspace:*",
+    "@keystone/seed": "workspace:*",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4",
+    "tsx": "^4.19.2"
+  }
+}

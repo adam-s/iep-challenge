@@ -1,0 +1,27 @@
+{
+  "name": "@plugin/matter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Matter primitive — the container that holds documents, parties, and derived projections. Sibling to @plugin/document; documents reference matters via matterId. Plugins consume MatterApi for create/get/list operations.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "better-sqlite3": "^11.5.0",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0"
+  }
+}

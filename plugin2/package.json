@@ -1,0 +1,39 @@
+{
+  "name": "@plugin/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin-first framework — workspace root. Foundation copy of plugin/ at the framework-only seam: core, runtime, ui, generic services (auth/cache/root-health), and the generic domain primitives (expression, rights). No host, no plugins, no IEP-specific code. Built fresh under the legal-DMS reframe.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "vitest bench --run",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-expression": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/service-auth": "workspace:*",
+    "@plugin/service-cache": "workspace:*",
+    "@plugin/service-root-health": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.18.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
+}

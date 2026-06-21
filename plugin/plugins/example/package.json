@@ -1,0 +1,40 @@
+{
+  "name": "@plugin/plugin-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example feature plugin — first plugin in the framework. Proves the contract end-to-end with one config section, one ApiRef, and one extension point.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    },
+    "./extensionPoints": {
+      "types": "./src/extensionPoints.ts",
+      "default": "./src/extensionPoints.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.4",
+    "xstate": "^5.31.1"
+  }
+}

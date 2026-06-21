@@ -1,0 +1,35 @@
+{
+  "name": "@plugin/plugin-directory",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plugin that owns the people directory: the list of individuals available for the dev persona switcher (and, post-Tranche 4, the runtime people table). Contributes `directory` config section + DirectoryApi.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.4"
+  }
+}

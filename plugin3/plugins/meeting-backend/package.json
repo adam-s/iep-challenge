@@ -1,0 +1,22 @@
+{
+  "name": "@keystone/plugin-meeting-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The meeting event sidecar backend (SVC). Owns the meetings table + MeetingService (create idempotent / get / list / update convene-recess-adjourn + attendance), exposed via meetingServiceRef. No UI/tRPC; consumed by meeting-notice / iep-meeting.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": { "types": "./src/index.ts", "default": "./src/index.ts" } },
+  "keystone": { "role": "backend-plugin" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": {
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-meeting-common": "workspace:*",
+    "drizzle-orm": "^0.36.4"
+  },
+  "devDependencies": {
+    "@keystone/backend-defaults": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0"
+  }
+}

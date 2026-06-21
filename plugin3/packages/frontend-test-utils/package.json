@@ -1,0 +1,38 @@
+{
+  "name": "@keystone/frontend-test-utils",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test helpers for frontend plugins. renderInApp mounts a component inside a minimal app context (stubbed APIs + a memory router + a permissive route resolver) so a plugin component using useApi/useRouteRef is testable in isolation. mountApp wires a full createApp for integration tests.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/config": "workspace:*",
+    "@keystone/frontend-app-api": "workspace:*",
+    "@keystone/frontend-plugin-api": "workspace:*",
+    "@tanstack/react-query": "^5.62.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "happy-dom": "^15.11.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.28.0"
+  }
+}

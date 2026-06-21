@@ -1,0 +1,59 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contribution graph (example + consumer) > matches the committed contribution-graph snapshot 1`] = `
+{
+  "activationOrder": [
+    "example",
+    "consumer",
+  ],
+  "apiRefIds": [
+    "core.accessControl",
+    "plugin.example.gates",
+  ],
+  "extensionPointIds": [
+    "plugin.example.gateRenderers",
+  ],
+  "plugins": [
+    {
+      "consumes": [],
+      "contributes": {
+        "apiRefs": [
+          "plugin.example.gates",
+        ],
+        "auditEmitters": [
+          "example.gate.severity_changed",
+        ],
+        "contributesTo": [],
+        "extensionPoints": [
+          "plugin.example.gateRenderers",
+        ],
+        "permissions": [
+          "example.gates:edit",
+        ],
+        "sections": [
+          "gates",
+        ],
+      },
+      "id": "example",
+      "version": "1.0.0",
+    },
+    {
+      "consumes": [
+        "plugin.example.gates",
+      ],
+      "contributes": {
+        "apiRefs": [],
+        "auditEmitters": [],
+        "contributesTo": [
+          "plugin.example.gateRenderers",
+        ],
+        "extensionPoints": [],
+        "permissions": [],
+        "sections": [],
+      },
+      "id": "consumer",
+      "version": "1.0.0",
+    },
+  ],
+}
+`;

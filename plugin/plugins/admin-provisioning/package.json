@@ -1,0 +1,39 @@
+{
+  "name": "@plugin/plugin-admin-provisioning",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runtime admin provisioning — manual add of staff, students, relationships. Stands in for the SIS integration real districts would have. Thin plugin: contributes pages + nav; all writes go through directory + meetings actions.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-directory": "workspace:*",
+    "@plugin/plugin-meetings": "workspace:*",
+    "@plugin/plugin-meetings-config": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

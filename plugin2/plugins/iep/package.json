@@ -1,0 +1,36 @@
+{
+  "name": "@plugin/plugin-iep",
+  "version": "0.0.0",
+  "private": true,
+  "description": "IEP — Individualized Education Program. Central document type per temp/iep-document-design.md; ports the 8-state ardLifecycle from plugin/ as the IEP's own state machine.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/matter": "workspace:*",
+    "@plugin/plugin-breadcrumb": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "@plugin/workflow": "workspace:*",
+    "next": "^15.0.0",
+    "xstate": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

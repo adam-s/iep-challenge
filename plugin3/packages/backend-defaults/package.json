@@ -1,0 +1,34 @@
+{
+  "name": "@keystone/backend-defaults",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Default core-service implementations + createBackend. Console logger, object-backed config, a lifecycle controller, the Drizzle/better-sqlite3 database service (hybrid persistence), and a Hono-backed httpRouter mounting each plugin's sub-app under /api/<pluginId>. createBackend wires the defaults and serves the Hono app on Node via @hono/node-server.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-app-api": "workspace:*",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/config": "workspace:*",
+    "@keystone/config-schema": "workspace:*",
+    "@keystone/rights": "workspace:*",
+    "better-sqlite3": "^11.7.0",
+    "drizzle-orm": "^0.36.4",
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11"
+  }
+}

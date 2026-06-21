@@ -1,0 +1,136 @@
+{
+  "id": "admin-drafts-pwn-v1",
+  "title": "Admin sends a Prior Written Notice \u2014 family acknowledges",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-pwns",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/admin/pwns"
+    },
+    {
+      "id": "00c-cm-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00d-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00e-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "01-baseline-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "administrator",
+          "kind": "queue.contains",
+          "queueKind": "pwn-drafted"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.absent",
+          "queueKind": "pwn-delivered"
+        }
+      ]
+    },
+    {
+      "id": "02-admin-opens-pwn",
+      "kind": "act",
+      "actor": "administrator",
+      "act": {
+        "name": "pwn.open"
+      }
+    },
+    {
+      "id": "03-admin-sends-via-portal",
+      "kind": "act",
+      "actor": "administrator",
+      "act": {
+        "name": "pwn.send"
+      },
+      "values": {
+        "deliveryChannel": "portal"
+      }
+    },
+    {
+      "id": "04-everyone-renders-after-send",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "administrator",
+          "kind": "queue.contains",
+          "queueKind": "pwn-delivered"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.contains",
+          "queueKind": "pwn-delivered"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "pwn.sent"
+        }
+      ]
+    },
+    {
+      "id": "05-guardian-opens-pwn",
+      "kind": "act",
+      "actor": "guardian",
+      "act": {
+        "name": "pwn.open"
+      }
+    },
+    {
+      "id": "06-guardian-acknowledges",
+      "kind": "act",
+      "actor": "guardian",
+      "act": {
+        "name": "pwn.acknowledge"
+      }
+    },
+    {
+      "id": "07-final-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "administrator",
+          "kind": "queue.contains",
+          "queueKind": "pwn-acknowledged"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.contains",
+          "queueKind": "pwn-acknowledged"
+        },
+        {
+          "actor": "guardian",
+          "kind": "queue.absent",
+          "queueKind": "pwn-delivered"
+        }
+      ]
+    }
+  ]
+}

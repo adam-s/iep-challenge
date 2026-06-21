@@ -1,0 +1,28 @@
+{
+  "name": "@plugin/templates-module-markdown",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Markdown formatter module — contributes to plugin-templates's templateFormattersExtensionPoint. Converts the template body's Markdown (bold/italic/code/lists/links) to a minimal HTML string. Lifted from apps/messages/src/lib/markdown/render.tsx but emits string-HTML instead of React nodes.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-templates": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-templates": "workspace:*",
+    "@plugin/runtime": "workspace:*"
+  }
+}

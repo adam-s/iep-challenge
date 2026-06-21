@@ -1,0 +1,11 @@
+position: 7
+label: Contribute
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /contribute/generated-index
+  title: Contribute
+  description: Documentation standards and maintenance workflow.
+customProps:
+  description: Documentation standards and maintenance workflow.

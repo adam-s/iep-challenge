@@ -1,0 +1,35 @@
+/*
+ * CommentRail — collaborative-document comment thread.
+ *
+ * Audit alignment: card padding 16/18, radius 8, canvas-soft bg
+ * (audit §2.1 / §2.3 / §2.5). List gap 10 (intra-group).
+ */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--ui-canvas-soft);
+  border: 1px solid var(--ui-hairline);
+  border-radius: 8px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listItem {
+  list-style: none;
+}

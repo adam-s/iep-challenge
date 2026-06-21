@@ -1,0 +1,150 @@
+/*
+ * InboxPage — 320px thread list + flex-1 detail pane.
+ *
+ * Audit alignment:
+ *   list width 320 (audit §2.7), canvas-soft bg, hairline right border
+ *   detail padding 16/24 (gutter)
+ *   row padding 12/16, unread accent 3px left border (§2.4)
+ */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pageBody {
+  padding: 24px 24px 32px;
+}
+
+.shell {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.threadList {
+  width: 320px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--ui-hairline);
+  background: var(--ui-canvas-soft);
+  overflow-y: auto;
+}
+
+.threadListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ui-hairline);
+}
+
+.composeLink {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ui-accent-deep);
+  text-decoration: none;
+}
+
+.composeLink:hover {
+  text-decoration: underline;
+}
+
+.threadList__empty {
+  padding: 16px 18px;
+}
+
+.threadList__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threadRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ui-hairline);
+  border-left: 3px solid transparent;
+  color: var(--ui-ink);
+  text-decoration: none;
+}
+
+.threadRow--unread {
+  border-left-color: var(--ui-accent);
+}
+
+.threadRow--active {
+  background: var(--ui-accent-soft);
+}
+
+.threadRowTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Clamp the preview to two lines with an ellipsis so it never crops a
+   word mid-character at the column edge. */
+.threadRowPreview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.detailPane {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailPane__placeholder {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.threadDetailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.threadDetailTitle {
+  margin: 0;
+}
+
+.threadDetailBubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threadDetailFooter {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-hairline);
+}
+
+.threadActionLink {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ui-accent-deep);
+  text-decoration: none;
+}
+
+.threadActionLink:hover {
+  text-decoration: underline;
+}

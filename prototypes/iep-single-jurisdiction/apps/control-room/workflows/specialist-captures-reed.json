@@ -1,0 +1,136 @@
+{
+  "id": "specialist-captures-reed-v1",
+  "title": "Specialist captures the REED on Ada's initial FIE \u2014 case manager + admin see the badge",
+  "cast": [
+    "administrator",
+    "case_manager",
+    "teacher",
+    "guardian",
+    "specialist",
+    "auditor"
+  ],
+  "seed": "fresh-seed",
+  "steps": [
+    {
+      "id": "00-baseline",
+      "kind": "snapshot"
+    },
+    {
+      "id": "00b-admin-to-shell",
+      "kind": "navigate",
+      "actor": "administrator",
+      "path": "/admin"
+    },
+    {
+      "id": "00c-cm-to-shell",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager"
+    },
+    {
+      "id": "00d-teacher-to-shell",
+      "kind": "navigate",
+      "actor": "teacher",
+      "path": "/teacher"
+    },
+    {
+      "id": "00e-guardian-to-shell",
+      "kind": "navigate",
+      "actor": "guardian",
+      "path": "/parent"
+    },
+    {
+      "id": "00f-specialist-to-queue",
+      "kind": "navigate",
+      "actor": "specialist",
+      "path": "/specialist/reed-queue"
+    },
+    {
+      "id": "00g-auditor-to-shell",
+      "kind": "navigate",
+      "actor": "auditor",
+      "path": "/audit"
+    },
+    {
+      "id": "01-baseline-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "specialist",
+          "kind": "badge.absent",
+          "badgeKind": "reed-captured"
+        },
+        {
+          "actor": "case_manager",
+          "kind": "badge.absent",
+          "badgeKind": "reed-captured"
+        }
+      ]
+    },
+    {
+      "id": "02-specialist-to-reed-form",
+      "kind": "navigate",
+      "actor": "specialist",
+      "path": "/specialist/evaluations/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb/reed"
+    },
+    {
+      "id": "03-specialist-captures-reed",
+      "kind": "act",
+      "actor": "specialist",
+      "act": {
+        "name": "evaluation.record-reed"
+      },
+      "values": {
+        "conductedAt": "2026-05-15",
+        "parentInformedAt": "2026-05-10",
+        "attendeesRaw": "Sage Specialist (LSSP), Casey Manager (case manager), Grant Guardian (parent)",
+        "rationale": "Re-evaluation team reviewed existing data per \u00a7300.305 and recorded a per-area decision below.",
+        "area_cognitive_decision": "no_additional_data_needed",
+        "area_academic_decision": "additional_assessment_needed",
+        "area_behavioral_decision": "existing_data_sufficient_with_team_input",
+        "area_motor_decision": "no_additional_data_needed",
+        "area_communication_decision": "no_additional_data_needed",
+        "area_health_decision": "no_additional_data_needed",
+        "area_vocational_decision": "no_additional_data_needed"
+      }
+    },
+    {
+      "id": "04-specialist-back-to-queue",
+      "kind": "navigate",
+      "actor": "specialist",
+      "path": "/specialist/reed-queue"
+    },
+    {
+      "id": "05-cm-to-student",
+      "kind": "navigate",
+      "actor": "case_manager",
+      "path": "/case-manager/students/11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "id": "06-cascade-snapshot",
+      "kind": "snapshot",
+      "expect": [
+        {
+          "actor": "specialist",
+          "kind": "badge.contains",
+          "badgeKind": "reed-captured"
+        },
+        {
+          "actor": "case_manager",
+          "kind": "badge.contains",
+          "badgeKind": "reed-captured"
+        },
+        {
+          "actor": "administrator",
+          "kind": "badge.contains",
+          "badgeKind": "reed-captured"
+        },
+        {
+          "actor": "auditor",
+          "kind": "audit.contains",
+          "auditVerb": "reed.created"
+        }
+      ]
+    }
+  ]
+}

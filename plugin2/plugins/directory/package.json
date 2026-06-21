@@ -1,0 +1,39 @@
+{
+  "name": "@plugin/plugin-directory",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Directory plugin — owns the Party primitive. Provides DirectoryProvider for DevPersonaSwitcher (host's auth seam) and exposes a directoryApiRef for plugins that need to resolve parties by id.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./apiRefs": {
+      "types": "./src/apiRefs.ts",
+      "default": "./src/apiRefs.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/domain-rights": "workspace:*",
+    "@plugin/matter": "workspace:*",
+    "@plugin/plugin-breadcrumb": "workspace:*",
+    "@plugin/plugin-iep": "workspace:*",
+    "@plugin/runtime": "workspace:*",
+    "@plugin/ui": "workspace:*",
+    "drizzle-orm": "^0.36.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

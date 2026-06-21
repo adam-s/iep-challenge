@@ -1,0 +1,30 @@
+{
+  "name": "@plugin/plugin-modified-lesson",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Modified Lesson — the Waypoint differentiator. A version of tomorrow's lesson differentiated for one student's IEP. Each modification cites the IEP field that drove it.",
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/document": "workspace:*",
+    "@plugin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

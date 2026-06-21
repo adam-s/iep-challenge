@@ -1,0 +1,11 @@
+position: 5
+label: Plugins
+collapsible: true
+collapsed: false
+link:
+  type: generated-index
+  slug: /plugins/generated-index
+  title: Plugins
+  description: The plugins and modules that ship with the framework workspace.
+customProps:
+  description: The plugins and modules that ship with the framework workspace.

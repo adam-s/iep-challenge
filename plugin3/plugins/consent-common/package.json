@@ -1,0 +1,26 @@
+{
+  "name": "@keystone/plugin-consent-common",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared contract for the consent FLOW (§300.300 parent consent) — the purpose vocabulary, the consentFlow state vocabulary, the isomorphic consent.* policies (staff requests; family/student grant/refuse/revoke — all gated by matter access), and the zod tRPC inputs. Pure.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "common-library"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@keystone/plugin-matter-common": "workspace:*",
+    "@keystone/rights": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}

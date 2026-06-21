@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* Tailwind v4 scans the consuming app's project root by default, which
+   means utilities used *only* inside @iep/ui (e.g. bg-bg-surface,
+   shadow-elev-2 on SelectContent) never reach the generated stylesheet
+   unless an app file happens to repeat the class. That has shipped
+   transparent dropdowns more than once. Anchor the scan to this package
+   so every utility a primitive references is materialized. */
+@source "../**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status surface ladder — paired surface + foreground + border
+     for the three semantic kinds used by TrustSignal, status banners,
+     and DisclosureCard accents. Lifted from
+     prototypes/iep-case-management's token surface; the prototype's
+     naming scheme is preserved verbatim for grep-friendliness. */
+  --color-status-ok-surface: var(--status-ok-surface);
+  --color-status-ok-fg: var(--status-ok-fg);
+  --color-status-ok-border: var(--status-ok-border);
+  --color-status-info-surface: var(--status-info-surface);
+  --color-status-info-fg: var(--status-info-fg);
+  --color-status-info-border: var(--status-info-border);
+  --color-status-warning-surface: var(--status-warning-surface);
+  --color-status-warning-fg: var(--status-warning-fg);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-overdue-surface: var(--status-overdue-surface);
+  --color-status-overdue-fg: var(--status-overdue-fg);
+  --color-status-overdue-border: var(--status-overdue-border);
+
+  /* Surface ladder — `bg-bg-canvas` is the page, `bg-bg-surface` is a
+     card, `bg-bg-surface-muted` is a section divider / table header,
+     `bg-bg-surface-sunk` is a well / empty region. Routes use these;
+     primitives prefer them too. Per docs/design/visual-contract.md. */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-muted: var(--bg-surface-muted);
+  --color-bg-surface-sunk: var(--bg-surface-sunk);
+
+  /* Foreground ladder — body / caption / footnote. */
+  --color-fg-default: var(--fg-default);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  /* Border tokens — hairline is the default 1px divider; default is
+     the emphasized border around panels and form controls. */
+  --color-border-hairline: var(--border-hairline);
+  --color-border-default: var(--border-default);
+
+  /* Focus ring — every interactive primitive uses this. */
+  --color-ring-focus: var(--ring-focus);
+
+  /* Elevation — three steps. Shadow never encodes status. */
+  --shadow-elev-0: var(--elev-0);
+  --shadow-elev-1: var(--elev-1);
+  --shadow-elev-2: var(--elev-2);
+
+  /* Font families — Geist Sans / Geist Mono, per the Editorial
+     Minimalism family in CLAUDE.md. The host app loads them via
+     next/font and exposes --font-geist-sans / --font-geist-mono on
+     <html>. Inter is explicitly avoided (Anthropic frontend-aesthetics
+     guidance: "AI slop" default). */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-numeric: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Type scale — five sizes, no mid-tier noise.
+     Use text-micro / text-label / text-body / text-title / text-hero.
+     Anything outside this scale should be a new variant on a primitive,
+     not an arbitrary-value class at the call site. */
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.125rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+  --text-hero: 2rem;
+  --text-hero--line-height: 2.375rem;
+
+  /* Spacing scale — only these values appear in margins/paddings/gaps.
+     Use p-1 / p-2 / p-3 / p-4 / p-6 / p-8 / p-12 (and the m-, gap-,
+     space- equivalents). p-5, p-7, p-9 are outside the scale. */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  /* Brand accent — sapphire. One CSS var, repointed by --primary so it
+     ripples through every primary Button, link, and focus tone. */
+  --brand: oklch(0.45 0.18 250);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+  --status-ok-surface: oklch(0.965 0.045 145);
+  --status-ok-fg: oklch(0.38 0.11 145);
+  --status-ok-border: oklch(0.84 0.07 145);
+  --status-info-surface: oklch(0.965 0.038 240);
+  --status-info-fg: oklch(0.38 0.11 240);
+  --status-info-border: oklch(0.84 0.07 240);
+
+  /* status-warning — amber. Used for things that are due soon, draft,
+     or attention-needed but not yet a violation. */
+  --status-warning-surface: oklch(0.97 0.045 75);
+  --status-warning-fg: oklch(0.42 0.12 75);
+  --status-warning-border: oklch(0.85 0.08 75);
+
+  /* status-overdue — red. Used for missed deadlines, compliance
+     violations, and other escalations. */
+  --status-overdue-surface: oklch(0.96 0.06 25);
+  --status-overdue-fg: oklch(0.42 0.18 25);
+  --status-overdue-border: oklch(0.82 0.12 25);
+
+  /* Surface ladder — page < surface < surface-muted < surface-sunk.
+     Sunk is the inset/empty-region tone; muted is the section header
+     / table header / pill tone. */
+  --bg-canvas: oklch(0.985 0 0);
+  --bg-surface: oklch(1 0 0);
+  --bg-surface-muted: oklch(0.965 0 0);
+  --bg-surface-sunk: oklch(0.945 0 0);
+
+  /* Foreground ladder — default body, muted captions, subtle footnotes. */
+  --fg-default: oklch(0.16 0 0);
+  --fg-muted: oklch(0.42 0 0);
+  --fg-subtle: oklch(0.58 0 0);
+
+  /* Borders — hairline is the default 1px divider; default is for
+     emphasized borders around inputs and panel edges. */
+  --border-hairline: oklch(0.93 0 0);
+  --border-default: oklch(0.86 0 0);
+
+  /* Shell tint pairs — paired surface + foreground for the deadline
+     triage strip's intent palette. Each pair encodes one urgency level
+     so the strip's `palette()` switch can resolve everything through
+     CSS vars rather than hex literals at the call site. The strip is
+     the only consumer today; if a second consumer appears, generalize
+     the token namespace before reaching for another tint. */
+  --shell-tint-overdue-bg: #fdf6f4;
+  --shell-tint-overdue-fg: #a8362f;
+  --shell-tint-soon-bg: #fdfaf2;
+  --shell-tint-soon-fg: #7a5a17;
+  --shell-tint-month-bg: #fafaff;
+  --shell-tint-month-fg: #5e6ad2;
+  --shell-tint-pending-bg: #ffffff;
+  --shell-tint-pending-fg: #6b7280;
+  --shell-tint-ok-bg: #ffffff;
+  --shell-tint-ok-fg: #0f0f14;
+
+  /* Focus ring — neutral graphite that reads on every surface. */
+  --ring-focus: oklch(0.55 0 0);
+
+  /* Elevation — flat / card / floating. Designed to be subtle on
+     a light canvas; the page should not feel like it is floating. */
+  --elev-0: 0 0 0 0 transparent;
+  --elev-1: 0 1px 2px 0 oklch(0 0 0 / 0.04), 0 1px 1px 0 oklch(0 0 0 / 0.03);
+  --elev-2: 0 4px 12px -2px oklch(0 0 0 / 0.06), 0 2px 4px -1px oklch(0 0 0 / 0.04);
+
+  /* Font families. Defer to system fonts unless the running app
+     overrides them in its own layout. */
+  --font-family-heading: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-family-numeric: var(--font-geist-mono), ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Radix Themes overrides. Themes reads --default-font-family +
+     --heading-font-family + --code-font-family from :root and applies
+     them to every Themes primitive. Without these, Themes falls back
+     to its own font stack (Inter / Lato / system). Forcing Geist here
+     means every <Heading> / <Text> / <Button> / <Card> renders in the
+     editorial-minimalism family. */
+  --default-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --heading-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --code-font-family: var(--font-geist-mono), ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  /* Editorial Minimalism wants tighter letter spacing on display sizes. */
+  --heading-letter-spacing: -0.01em;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --status-warning-surface: oklch(0.28 0.08 75);
+  --status-warning-fg: oklch(0.92 0.1 85);
+  --status-warning-border: oklch(0.42 0.12 75);
+  --status-overdue-surface: oklch(0.28 0.11 25);
+  --status-overdue-fg: oklch(0.92 0.1 25);
+  --status-overdue-border: oklch(0.45 0.16 25);
+
+  --bg-canvas: oklch(0.14 0 0);
+  --bg-surface: oklch(0.185 0 0);
+  --bg-surface-muted: oklch(0.225 0 0);
+  --bg-surface-sunk: oklch(0.12 0 0);
+
+  --fg-default: oklch(0.96 0 0);
+  --fg-muted: oklch(0.74 0 0);
+  --fg-subtle: oklch(0.58 0 0);
+
+  --border-hairline: oklch(1 0 0 / 0.08);
+  --border-default: oklch(1 0 0 / 0.15);
+
+  --ring-focus: oklch(0.7 0 0);
+
+  --elev-0: 0 0 0 0 transparent;
+  --elev-1: 0 1px 2px 0 oklch(0 0 0 / 0.4), 0 1px 1px 0 oklch(0 0 0 / 0.3);
+  --elev-2: 0 4px 12px -2px oklch(0 0 0 / 0.5), 0 2px 4px -1px oklch(0 0 0 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+
+  /* Canvas atmosphere. A pure-white page is the AI-slop default —
+     Editorial Minimalism uses a near-white with a slight cool cast and
+     a barely-perceptible radial accent in the corner so the page has
+     depth without ornament. The body fills the viewport and the radial
+     decays well before the fold so card surfaces stay clean white. */
+  body {
+    background-color: #fcfcfd;
+    background-image:
+      radial-gradient(ellipse 70% 50% at 90% -10%, rgba(94, 106, 210, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 5% 0%, rgba(94, 106, 210, 0.04), transparent 55%);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Radix Themes accent override — pin the indigo scale to Linear's
+     accent. Themes' built-in indigo is purple-tilted; Linear's is
+     bluer-violet. The accent-9 / accent-a9 are the saturated steps
+     used by primary buttons, the focus ring, and link text; the others
+     scale around them so soft variants and hovers stay consistent. */
+  .radix-themes {
+    --accent-9: #5e6ad2;
+    --accent-10: #525ec0;
+    --accent-a9: #5e6ad2;
+    --accent-a10: #525ec0;
+    --accent-contrast: #ffffff;
+  }
+
+  /* Print rules — letter paper, no chrome. Print routes compose the
+     PrintArticle primitive from @iep/ui; this block flattens the page
+     body atmosphere and hides the app header / footer so what reaches
+     paper is the article alone. */
+  @page {
+    size: letter;
+    margin: 0.75in;
+  }
+  @media print {
+    body {
+      background: #ffffff !important;
+      background-image: none !important;
+    }
+    header,
+    nav,
+    [data-print-hide] {
+      display: none !important;
+    }
+  }
+}

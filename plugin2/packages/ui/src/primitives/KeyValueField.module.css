@@ -1,0 +1,48 @@
+/*
+ * KeyValueField — eyebrow label stacked above a value.
+ *
+ * Variants are picked by data-component-variant; the typography role
+ * (body vs prose) is bound per variant. The wrapper stays a small
+ * flex column with role-aware gap (2 default, 4 prose).
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.root[data-component-variant="default"],
+.root[data-component-variant="mono"] {
+  gap: 2px;
+}
+
+.root[data-component-variant="prose"] {
+  gap: 4px;
+}
+
+.value {
+  word-break: break-word;
+}
+
+.root[data-component-variant="default"] .value {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-ink);
+}
+
+.root[data-component-variant="mono"] .value {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-ink);
+  font-family: ui-monospace, monospace;
+}
+
+.root[data-component-variant="prose"] .value {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ui-ink-soft);
+  white-space: pre-wrap;
+}

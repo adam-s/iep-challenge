@@ -1,0 +1,27 @@
+{
+  "name": "@plugin/plugin-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Second example plugin. Consumes gatesApiRef from @plugin/plugin-example AND contributes a renderer to its gateRenderersExtensionPoint. Validates the cross-plugin contract.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@plugin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@plugin/core": "workspace:*",
+    "@plugin/plugin-example": "workspace:*",
+    "@plugin/runtime": "workspace:*"
+  }
+}

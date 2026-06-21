@@ -1,0 +1,746 @@
+[
+  {
+    "id": "wwc-31-teacher-delivered-behavioral-interventions-in-grades-k-5",
+    "wwcGuideId": "31",
+    "title": "Teacher-Delivered Behavioral Interventions in Grades K-5",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/31",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/behavioral-interventions-practice-guide_v3a_508a.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "behavior",
+      "elementary",
+      "intervention",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teacher-Delivered Behavioral Interventions in Grades K-5.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-30-preparing-young-children-for-school",
+    "wwcGuideId": "30",
+    "title": "Preparing Young Children for School",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/30",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/TO4_PRACTICE_GUIDE_Preparing-for-School_07222022_v6.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "evidence-based practice"
+    ],
+    "summary": "WWC Practice Guide: Preparing Young Children for School.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-29-providing-reading-interventions-for-students-in-grades-4-9",
+    "wwcGuideId": "29",
+    "title": "Providing Reading Interventions for Students in Grades 4–9",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/29",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC-practice-guide-reading-intervention-full-text.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "reading",
+      "intervention"
+    ],
+    "summary": "WWC Practice Guide: Providing Reading Interventions for Students in Grades 4–9.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-28-effective-advising-for-postsecondary-students",
+    "wwcGuideId": "28",
+    "title": "Effective Advising for Postsecondary Students",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/28",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC-practice-guide-advising-full-text-revised2.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "administrator",
+      "researcher"
+    ],
+    "topics": [
+      "secondary",
+      "postsecondary",
+      "college access"
+    ],
+    "summary": "WWC Practice Guide: Effective Advising for Postsecondary Students.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-27-designing-and-delivering-career-pathways-at-community-colleg",
+    "wwcGuideId": "27",
+    "title": "Designing and Delivering Career Pathways at Community Colleges",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/27",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC-PraxGuide-Career-Pathways-full-text-Final-508.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "administrator",
+      "researcher"
+    ],
+    "topics": [
+      "postsecondary"
+    ],
+    "summary": "WWC Practice Guide: Designing and Delivering Career Pathways at Community Colleges.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-26-assisting-students-struggling-with-mathematics-intervention-",
+    "wwcGuideId": "26",
+    "title": "Assisting Students Struggling with Mathematics: Intervention in the Elementary Grades",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/26",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC2021006-Math-PG.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "elementary",
+      "intervention"
+    ],
+    "summary": "WWC Practice Guide: Assisting Students Struggling with Mathematics: Intervention in the Elementary Grades.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-25-using-technology-to-support-postsecondary-student-learning",
+    "wwcGuideId": "25",
+    "title": "Using Technology to Support Postsecondary Student Learning",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/25",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/wwc-using-tech-postsecondary.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "administrator",
+      "researcher"
+    ],
+    "topics": [
+      "secondary",
+      "postsecondary"
+    ],
+    "summary": "WWC Practice Guide: Using Technology to Support Postsecondary Student Learning.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-24-preventing-dropout-in-secondary-schools",
+    "wwcGuideId": "24",
+    "title": "Preventing Dropout in Secondary Schools",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/24",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/wwc_dropout_092617.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "secondary"
+    ],
+    "summary": "WWC Practice Guide: Preventing Dropout in Secondary Schools.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-23-strategies-for-postsecondary-students-in-developmental-educa",
+    "wwcGuideId": "23",
+    "title": "Strategies for Postsecondary Students in Developmental Education–A Practice Guide for College and University Administrators, Advisors, and Faculty",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/23",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/wwc_dev_ed_112916.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "administrator",
+      "researcher"
+    ],
+    "topics": [
+      "secondary",
+      "postsecondary"
+    ],
+    "summary": "WWC Practice Guide: Strategies for Postsecondary Students in Developmental Education–A Practice Guide for College and University Administrators, Advisors, and Faculty.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-22-teaching-secondary-students-to-write-effectively",
+    "wwcGuideId": "22",
+    "title": "Teaching Secondary Students to Write Effectively",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/22",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/508_WWCPG_SecondaryWriting_122719.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "writing",
+      "secondary",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teaching Secondary Students to Write Effectively.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-21-foundational-skills-to-support-reading-for-understanding-in-",
+    "wwcGuideId": "21",
+    "title": "Foundational Skills to Support Reading for Understanding in Kindergarten Through 3rd Grade",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/21",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/wwc_foundationalreading_040717.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "reading",
+      "elementary",
+      "foundational reading"
+    ],
+    "summary": "WWC Practice Guide: Foundational Skills to Support Reading for Understanding in Kindergarten Through 3rd Grade.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-20-teaching-strategies-for-improving-algebra-knowledge-in-middl",
+    "wwcGuideId": "20",
+    "title": "Teaching Strategies for Improving Algebra Knowledge in Middle and High School Students",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/20",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC_Algebra_PG_Revised_02022018.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teaching Strategies for Improving Algebra Knowledge in Middle and High School Students.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-19-teaching-academic-content-and-literacy-to-english-learners-i",
+    "wwcGuideId": "19",
+    "title": "Teaching Academic Content and Literacy to English Learners in Elementary and Middle School",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/19",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/english_learners_pg_040114.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "english learners",
+      "elementary",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teaching Academic Content and Literacy to English Learners in Elementary and Middle School.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-18-teaching-math-to-young-children",
+    "wwcGuideId": "18",
+    "title": "Teaching Math to Young Children",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/18",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/early_math_pg_111313.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teaching Math to Young Children.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-17-teaching-elementary-school-students-to-be-effective-writers",
+    "wwcGuideId": "17",
+    "title": "Teaching Elementary School Students to Be Effective Writers",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/17",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC_Elem_Writing_PG_Dec182018.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "writing",
+      "elementary",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Teaching Elementary School Students to Be Effective Writers.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-16-improving-mathematical-problem-solving-in-grades-4-through-8",
+    "wwcGuideId": "16",
+    "title": "Improving Mathematical Problem Solving in Grades 4 Through 8",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/16",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/MPS_PG_043012.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "problem solving"
+    ],
+    "summary": "WWC Practice Guide: Improving Mathematical Problem Solving in Grades 4 Through 8.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-15-developing-effective-fractions-instruction-for-kindergarten-",
+    "wwcGuideId": "15",
+    "title": "Developing Effective Fractions Instruction for Kindergarten Through 8th Grade",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/15",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/fractions_pg_093010.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "elementary",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Developing Effective Fractions Instruction for Kindergarten Through 8th Grade.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-14-improving-reading-comprehension-in-kindergarten-through-3rd-",
+    "wwcGuideId": "14",
+    "title": "Improving Reading Comprehension in Kindergarten Through 3rd Grade",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/14",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/readingcomp_pg_092810.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "reading",
+      "elementary",
+      "foundational reading"
+    ],
+    "summary": "WWC Practice Guide: Improving Reading Comprehension in Kindergarten Through 3rd Grade.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-12-using-student-achievement-data-to-support-instructional-deci",
+    "wwcGuideId": "12",
+    "title": "Using Student Achievement Data to Support Instructional Decision Making",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/12",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/dddm_pg_092909.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "data-based decision making"
+    ],
+    "summary": "WWC Practice Guide: Using Student Achievement Data to Support Instructional Decision Making.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-11-helping-students-navigate-the-path-to-college-what-high-scho",
+    "wwcGuideId": "11",
+    "title": "Helping Students Navigate the Path to College: What High Schools Can Do",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/11",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/higher_ed_pg_091509.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "administrator",
+      "researcher"
+    ],
+    "topics": [
+      "postsecondary",
+      "college access"
+    ],
+    "summary": "WWC Practice Guide: Helping Students Navigate the Path to College: What High Schools Can Do.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-10-structuring-out-of-school-time-to-improve-academic-achieveme",
+    "wwcGuideId": "10",
+    "title": "Structuring Out-of-School Time to Improve Academic Achievement",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/10",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/ost_pg_072109.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "data-based decision making",
+      "out-of-school time"
+    ],
+    "summary": "WWC Practice Guide: Structuring Out-of-School Time to Improve Academic Achievement.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-2-assisting-students-struggling-with-mathematics-response-to-i",
+    "wwcGuideId": "2",
+    "title": "Assisting Students Struggling with Mathematics: Response to Intervention (RtI) for Elementary and Middle Schools",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/2",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/rti_math_pg_042109.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "elementary",
+      "intervention"
+    ],
+    "summary": "WWC Practice Guide: Assisting Students Struggling with Mathematics: Response to Intervention (RtI) for Elementary and Middle Schools.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-3-assisting-students-struggling-with-reading-response-to-inter",
+    "wwcGuideId": "3",
+    "title": "Assisting Students Struggling with Reading: Response to Intervention (RtI) and Multi-Tier Intervention in the Primary Grades",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/3",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/rti_reading_pg_021809.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "reading",
+      "intervention"
+    ],
+    "summary": "WWC Practice Guide: Assisting Students Struggling with Reading: Response to Intervention (RtI) and Multi-Tier Intervention in the Primary Grades.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-4-reducing-behavior-problems-in-the-elementary-school-classroo",
+    "wwcGuideId": "4",
+    "title": "Reducing Behavior Problems in the Elementary School Classroom",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/4",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/behavior_pg_092308.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "behavior",
+      "elementary"
+    ],
+    "summary": "WWC Practice Guide: Reducing Behavior Problems in the Elementary School Classroom.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-8-improving-adolescent-literacy-effective-classroom-and-interv",
+    "wwcGuideId": "8",
+    "title": "Improving Adolescent Literacy: Effective Classroom and Intervention Practices",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/8",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/adlit_pg_082608.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "intervention"
+    ],
+    "summary": "WWC Practice Guide: Improving Adolescent Literacy: Effective Classroom and Intervention Practices.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-9-dropout-prevention",
+    "wwcGuideId": "9",
+    "title": "Dropout Prevention",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/9",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/dp_pg_090308.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "secondary"
+    ],
+    "summary": "WWC Practice Guide: Dropout Prevention.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-7-turning-around-chronically-low-performing-schools",
+    "wwcGuideId": "7",
+    "title": "Turning Around Chronically Low-Performing Schools",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/7",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/Turnaround_pg_04181.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "school improvement"
+    ],
+    "summary": "WWC Practice Guide: Turning Around Chronically Low-Performing Schools.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-6-effective-literacy-and-english-language-instruction-for-engl",
+    "wwcGuideId": "6",
+    "title": "Effective Literacy and English Language Instruction for English Learners in the Elementary Grades",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/6",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20074011.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "english learners",
+      "elementary",
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Effective Literacy and English Language Instruction for English Learners in the Elementary Grades.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-1-organizing-instruction-and-study-to-improve-student-learning",
+    "wwcGuideId": "1",
+    "title": "Organizing Instruction and Study to Improve Student Learning",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/1",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "instruction"
+    ],
+    "summary": "WWC Practice Guide: Organizing Instruction and Study to Improve Student Learning.",
+    "dateHint": null,
+    "ingestPriority": 2
+  },
+  {
+    "id": "wwc-5-encouraging-girls-in-math-and-science",
+    "wwcGuideId": "5",
+    "title": "Encouraging Girls in Math and Science",
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/5",
+    "fullTextPdfUrl": "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072003.pdf",
+    "publisher": "Institute of Education Sciences / What Works Clearinghouse",
+    "jurisdiction": "US",
+    "authorityLevel": "evidence-guide",
+    "sourceType": "practice guide",
+    "rightsStatus": "public-domain",
+    "audiences": [
+      "teacher",
+      "administrator",
+      "parent",
+      "researcher"
+    ],
+    "topics": [
+      "mathematics",
+      "equity"
+    ],
+    "summary": "WWC Practice Guide: Encouraging Girls in Math and Science.",
+    "dateHint": null,
+    "ingestPriority": 2
+  }
+]

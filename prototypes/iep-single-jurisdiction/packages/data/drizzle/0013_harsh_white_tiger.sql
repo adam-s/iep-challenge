@@ -1,0 +1,3 @@
+CREATE UNIQUE INDEX "manifestations_one_pending_per_student" ON "manifestation_determinations" USING btree ("student_id") WHERE outcome = 'pending';--> statement-breakpoint
+ALTER TABLE "iaes_placements" ADD CONSTRAINT "iaes_end_after_start" CHECK ("iaes_placements"."end_date" >= "iaes_placements"."start_date");--> statement-breakpoint
+ALTER TABLE "manifestation_determinations" ADD CONSTRAINT "manifestations_deadline_after_decision" CHECK ("manifestation_determinations"."deadline_at" >= "manifestation_determinations"."placement_change_decision_at");

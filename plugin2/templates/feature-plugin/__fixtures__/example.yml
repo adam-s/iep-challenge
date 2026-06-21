@@ -1,0 +1,7 @@
+# Example seed fixture for tests. Drop into createTestHost via:
+#   layers: [["L", parsedYaml]]
+__NAME__:
+  - id: one
+    name: First
+  - id: two
+    name: Second

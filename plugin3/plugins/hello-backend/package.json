@@ -1,0 +1,36 @@
+{
+  "name": "@keystone/plugin-hello-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The hello plugin's backend — the paradigm backend plugin. createBackendPlugin wiring a tRPC router (status/greet/reset) that exercises every Phase-0 seam: identity (ctx.principal), access-control (isomorphic policy enforced), a greeter xstate machine + Drizzle snapshot store, audit emission, and a greetings ExtensionPoint a bundled module contributes to. Mounts its tRPC router on the Hono httpRouter.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "keystone": {
+    "role": "backend-plugin"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "^0.3.4",
+    "@keystone/backend-plugin-api": "workspace:*",
+    "@keystone/plugin-hello-common": "workspace:*",
+    "@keystone/state-machine": "workspace:*",
+    "drizzle-orm": "^0.36.4",
+    "hono": "^4.6.14",
+    "xstate": "^5.19.0"
+  },
+  "devDependencies": {
+    "@keystone/backend-test-utils": "workspace:*",
+    "@keystone/dev-tools": "workspace:*",
+    "@types/better-sqlite3": "^7.6.11",
+    "better-sqlite3": "^11.7.0"
+  }
+}
